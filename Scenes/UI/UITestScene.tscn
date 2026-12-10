@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://flp5s82xsvmt"]
+
+[ext_resource type="Texture2D" uid="uid://borhc31ykqrmx" path="res://Visuals/icon.svg" id="1_cxmxh"]
+
+[node name="UiTestScene" type="Control" unique_id=898313410]
+layout_mode = 3
+anchor_right = 1.2
+anchor_bottom = 1.2
+offset_right = -0.00012207031
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=358605311]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("1_cxmxh")
