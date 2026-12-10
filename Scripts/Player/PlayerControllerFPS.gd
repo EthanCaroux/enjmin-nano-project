@@ -4,8 +4,12 @@
 extends Node3D
 
 @export var head : Node3D
-@export_range(-90, 90, 0.1, "degrees") var max_pitch: float = 90
-@export_range(-90, 90, 0.1, "degrees") var min_pitch: float = -90
+
+@export_subgroup("Pitch", "pitch_")
+@export_range(-90, 90, 0.1, "degrees") var pitch_max: float = 90
+@export_range(-90, 90, 0.1, "degrees") var pitch_min: float = -90
+
+@export_subgroup("Mouse", "mouse_")
 
 ## How many degrees the camera rotates by each unit reported by the mouse.
 ## This should be an small value and depends on your intended exposed [member sensitivity]. [br][br]
@@ -69,10 +73,10 @@ func add_pitch(amount)->void:
 	head.orthonormalize()
 
 
-## Clamps the pitch between min_pitch and max_pitch.
+## Clamps the pitch between pitch_min and pitch_max.
 func clamp_pitch()->void:
-	if head.rotation.x > deg_to_rad(min_pitch) and head.rotation.x < deg_to_rad(max_pitch):
+	if head.rotation.x > deg_to_rad(pitch_min) and head.rotation.x < deg_to_rad(pitch_max):
 		return
 
-	head.rotation.x = clamp(head.rotation.x, deg_to_rad(min_pitch), deg_to_rad(max_pitch))
+	head.rotation.x = clamp(head.rotation.x, deg_to_rad(pitch_min), deg_to_rad(pitch_max))
 	head.orthonormalize()

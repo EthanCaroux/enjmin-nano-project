@@ -1,7 +1,17 @@
 [gd_scene format=3 uid="uid://cn8w0s602sa51"]
 
+[ext_resource type="PackedScene" uid="uid://1ge5b3unth3l" path="res://Prefabs/player_controller.tscn" id="1_vwlnn"]
+[ext_resource type="Script" uid="uid://dh5pdk1es4gjo" path="res://Scripts/Player/PlayerControllerFPS.gd" id="2_j18ph"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vwlnn"]
+sky_top_color = Color(0.09292873, 0.15647829, 0.22505194, 1)
+
+[sub_resource type="Sky" id="Sky_oumy2"]
+sky_material = SubResource("ProceduralSkyMaterial_vwlnn")
+
 [sub_resource type="Environment" id="Environment_3uc41"]
 background_mode = 2
+sky = SubResource("Sky_oumy2")
 
 [sub_resource type="BoxMesh" id="BoxMesh_3uc41"]
 
@@ -17,6 +27,12 @@ material = SubResource("StandardMaterial3D_3uc41")
 [sub_resource type="PrismMesh" id="PrismMesh_3uc41"]
 
 [node name="3dControllerTestScene" type="Node3D" unique_id=1045989738]
+
+[node name="PlayerController" parent="." unique_id=1863820526 instance=ExtResource("1_vwlnn")]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.99999976, 2.198261, 2.003288, -1.8908194)
+script = ExtResource("2_j18ph")
+mouse_degrees_per_unit = 0.09999999999999999
+mouse_sensitivity = 5.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=381026690]
 environment = SubResource("Environment_3uc41")
@@ -83,7 +99,7 @@ transform = Transform3D(-2.2351742e-08, 0, 0.24999997, 0, 1, 0, -0.24999997, 0, 
 mesh = SubResource("BoxMesh_vwlnn")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/Desk" unique_id=891315110]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 2.1409023, 0)
 mesh = SubResource("PrismMesh_3uc41")
 
 [node name="Door" type="MeshInstance3D" parent="Environment" unique_id=421818133]
