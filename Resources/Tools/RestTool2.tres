@@ -4,5 +4,7 @@
 
 [resource]
 script = ExtResource("1_mt7c2")
+VALUE = 40.0
+MONEY_GENERATED = 30.0
 COOLDOWN = 3.0
 metadata/_custom_type_script = "uid://cq412m1wlkw46"

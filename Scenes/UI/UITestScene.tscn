@@ -8,12 +8,14 @@
 [ext_resource type="Resource" uid="uid://d338kxg3ynj2y" path="res://Resources/Tools/BaseCleanTool.tres" id="4_oylfw"]
 [ext_resource type="Resource" uid="uid://b4dvftrrfiu5v" path="res://Resources/Tools/BaseFunTool.tres" id="5_xujji"]
 [ext_resource type="Resource" uid="uid://cypm65tys562" path="res://Resources/Tools/BaseRestTool.tres" id="6_jqxua"]
+[ext_resource type="Texture2D" uid="uid://bpt2x4d48s11t" path="res://Visuals/NanoGroupe5-Canva-PresentationDay1-v1.png" id="7_oylfw"]
 
 [node name="UiTestScene" type="Control" unique_id=898313410 node_paths=PackedStringArray("gameManager")]
 layout_mode = 3
 anchor_right = 1.2
 anchor_bottom = 1.2
-offset_right = -0.00012207031
+offset_right = -314.00012
+offset_bottom = -177.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0mwnr")
@@ -29,29 +31,33 @@ rest_tool = ExtResource("6_jqxua")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=358605311]
 layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
-texture = ExtResource("1_cxmxh")
+offset_right = 1598.0
+offset_bottom = 906.0
+texture = ExtResource("7_oylfw")
 
 [node name="Monster" type="TextureRect" parent="." unique_id=495093156]
 layout_mode = 0
-offset_left = 661.0
-offset_top = 422.0
-offset_right = 823.0
-offset_bottom = 583.0
+offset_left = 621.0
+offset_top = 268.0
+offset_right = 1043.0
+offset_bottom = 674.0
 texture = ExtResource("1_cxmxh")
 script = ExtResource("3_bfblu")
 
 [node name="Monster Stats" type="Control" parent="." unique_id=1584084345]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 1265.0
+offset_top = 291.0
+offset_right = 1305.0
+offset_bottom = 331.0
 
 [node name="Satisfaction" type="Label" parent="Monster Stats" unique_id=1308249245]
 layout_mode = 0
 offset_top = 33.0
 offset_right = 147.0
 offset_bottom = 69.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 26
 text = "Satisfaction"
 
@@ -59,6 +65,8 @@ text = "Satisfaction"
 layout_mode = 0
 offset_right = 94.0
 offset_bottom = 36.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 26
 text = "Growth"
 
@@ -67,6 +75,8 @@ layout_mode = 0
 offset_top = 65.0
 offset_right = 147.0
 offset_bottom = 101.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 26
 text = "Satisfaction"
 
@@ -75,6 +85,8 @@ layout_mode = 0
 offset_top = 94.0
 offset_right = 147.0
 offset_bottom = 130.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 26
 text = "Satisfaction"
 
@@ -83,6 +95,8 @@ layout_mode = 0
 offset_top = 123.0
 offset_right = 147.0
 offset_bottom = 159.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 26
 text = "Satisfaction"
 
@@ -91,6 +105,8 @@ layout_mode = 0
 offset_top = 150.0
 offset_right = 147.0
 offset_bottom = 186.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 26
 text = "Satisfaction"
 
@@ -102,49 +118,105 @@ offset_bottom = 40.0
 [node name="Money" type="Label" parent="General Stats" unique_id=812125146]
 layout_mode = 0
 offset_left = 645.0
+offset_top = 16.0
 offset_right = 792.0
-offset_bottom = 36.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 26
 text = "Money"
 
-[node name="FoodButton" type="Button" parent="." unique_id=291494984]
+[node name="ActionButtons" type="Control" parent="." unique_id=759883427]
+anchors_preset = 0
+offset_top = -191.0
+offset_right = 40.0
+offset_bottom = -151.0
+
+[node name="FoodButton" type="Button" parent="ActionButtons" unique_id=291494984]
 layout_mode = 0
-offset_left = 136.0
-offset_top = 675.0
-offset_right = 442.0
-offset_bottom = 867.0
+offset_left = 36.0
+offset_top = 419.0
+offset_right = 234.0
+offset_bottom = 543.0
 theme_override_font_sizes/font_size = 40
 text = "Food"
 
-[node name="CleanButton" type="Button" parent="." unique_id=1745024056]
+[node name="CleanButton" type="Button" parent="ActionButtons" unique_id=1745024056]
 layout_mode = 0
-offset_left = 472.0
-offset_top = 675.0
-offset_right = 778.0
-offset_bottom = 867.0
+offset_left = 36.0
+offset_top = 556.0
+offset_right = 234.0
+offset_bottom = 680.0
 theme_override_font_sizes/font_size = 40
 text = "Clean"
 
-[node name="FunButton" type="Button" parent="." unique_id=13054299]
+[node name="FunButton" type="Button" parent="ActionButtons" unique_id=13054299]
 layout_mode = 0
-offset_left = 829.0
-offset_top = 675.0
-offset_right = 1135.0
-offset_bottom = 867.0
+offset_left = 36.0
+offset_top = 696.0
+offset_right = 234.0
+offset_bottom = 820.0
 theme_override_font_sizes/font_size = 40
 text = "Fun
 "
 
-[node name="RestButton" type="Button" parent="." unique_id=624648292]
+[node name="RestButton" type="Button" parent="ActionButtons" unique_id=624648292]
 layout_mode = 0
-offset_left = 1175.0
-offset_top = 675.0
-offset_right = 1481.0
-offset_bottom = 867.0
+offset_left = 36.0
+offset_top = 833.0
+offset_right = 234.0
+offset_bottom = 957.0
 theme_override_font_sizes/font_size = 40
 text = "Rest"
 
-[connection signal="pressed" from="FoodButton" to="GameManager" method="use_tool" binds= [0]]
-[connection signal="pressed" from="CleanButton" to="GameManager" method="use_tool" binds= [1]]
-[connection signal="pressed" from="FunButton" to="GameManager" method="use_tool" binds= [2]]
-[connection signal="pressed" from="RestButton" to="GameManager" method="use_tool" binds= [3]]
+[node name="UpgradeButtons" type="Control" parent="." unique_id=789946759]
+anchors_preset = 0
+offset_top = 6.0
+offset_right = 40.0
+offset_bottom = 46.0
+
+[node name="UpgradeFoodButton" type="Button" parent="UpgradeButtons" unique_id=1898458930]
+layout_mode = 0
+offset_left = 247.0
+offset_top = 728.0
+offset_right = 525.0
+offset_bottom = 852.0
+theme_override_font_sizes/font_size = 40
+text = "Upgrade Food"
+
+[node name="UpgradeCleanButton" type="Button" parent="UpgradeButtons" unique_id=1372244813]
+layout_mode = 0
+offset_left = 537.0
+offset_top = 728.0
+offset_right = 829.0
+offset_bottom = 852.0
+theme_override_font_sizes/font_size = 40
+text = "Upgrade Clean"
+
+[node name="UpgradeFunButton" type="Button" parent="UpgradeButtons" unique_id=488752789]
+layout_mode = 0
+offset_left = 843.0
+offset_top = 728.0
+offset_right = 1121.0
+offset_bottom = 852.0
+theme_override_font_sizes/font_size = 40
+text = "Upgrade Fun
+"
+
+[node name="UpgradeRestButton" type="Button" parent="UpgradeButtons" unique_id=1213107179]
+layout_mode = 0
+offset_left = 1133.0
+offset_top = 728.0
+offset_right = 1411.0
+offset_bottom = 852.0
+theme_override_font_sizes/font_size = 40
+text = "Upgrade Rest"
+
+[connection signal="pressed" from="ActionButtons/FoodButton" to="GameManager" method="use_tool" binds= [0]]
+[connection signal="pressed" from="ActionButtons/CleanButton" to="GameManager" method="use_tool" binds= [1]]
+[connection signal="pressed" from="ActionButtons/FunButton" to="GameManager" method="use_tool" binds= [2]]
+[connection signal="pressed" from="ActionButtons/RestButton" to="GameManager" method="use_tool" binds= [3]]
+[connection signal="pressed" from="UpgradeButtons/UpgradeFoodButton" to="GameManager" method="upgrade_tool" binds= [0]]
+[connection signal="pressed" from="UpgradeButtons/UpgradeCleanButton" to="GameManager" method="upgrade_tool" binds= [1]]
+[connection signal="pressed" from="UpgradeButtons/UpgradeFunButton" to="GameManager" method="upgrade_tool" binds= [2]]
+[connection signal="pressed" from="UpgradeButtons/UpgradeRestButton" to="GameManager" method="upgrade_tool" binds= [3]]
