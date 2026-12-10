@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Tool" format=3 uid="uid://dimx4vtcy25d3"]
+
+[ext_resource type="Script" uid="uid://cq412m1wlkw46" path="res://Scripts/Tool.gd" id="1_n2nna"]
+
+[resource]
+script = ExtResource("1_n2nna")
+COOLDOWN = 3.0
+metadata/_custom_type_script = "uid://cq412m1wlkw46"

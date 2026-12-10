@@ -1,17 +1,150 @@
 [gd_scene format=3 uid="uid://flp5s82xsvmt"]
 
+[ext_resource type="Script" uid="uid://bsu2ly8pchkd3" path="res://Scripts/DebugUI.gd" id="1_0mwnr"]
 [ext_resource type="Texture2D" uid="uid://borhc31ykqrmx" path="res://Visuals/icon.svg" id="1_cxmxh"]
+[ext_resource type="Script" uid="uid://c3wqle8qxw3m4" path="res://GameManager.gd" id="2_dm71j"]
+[ext_resource type="Script" uid="uid://dagt88wxtrl7l" path="res://Scripts/Monster/Monster.gd" id="3_bfblu"]
+[ext_resource type="Resource" uid="uid://3uydebteb78r" path="res://Resources/Tools/BaseFoodTool.tres" id="3_s0d4v"]
+[ext_resource type="Resource" uid="uid://d338kxg3ynj2y" path="res://Resources/Tools/BaseCleanTool.tres" id="4_oylfw"]
+[ext_resource type="Resource" uid="uid://b4dvftrrfiu5v" path="res://Resources/Tools/BaseFunTool.tres" id="5_xujji"]
+[ext_resource type="Resource" uid="uid://cypm65tys562" path="res://Resources/Tools/BaseRestTool.tres" id="6_jqxua"]
 
-[node name="UiTestScene" type="Control" unique_id=898313410]
+[node name="UiTestScene" type="Control" unique_id=898313410 node_paths=PackedStringArray("gameManager")]
 layout_mode = 3
 anchor_right = 1.2
 anchor_bottom = 1.2
 offset_right = -0.00012207031
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_0mwnr")
+gameManager = NodePath("GameManager")
+
+[node name="GameManager" type="Node" parent="." unique_id=1979590018 node_paths=PackedStringArray("monster")]
+script = ExtResource("2_dm71j")
+monster = NodePath("../Monster")
+food_tool = ExtResource("3_s0d4v")
+clean_tool = ExtResource("4_oylfw")
+fun_tool = ExtResource("5_xujji")
+rest_tool = ExtResource("6_jqxua")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=358605311]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 texture = ExtResource("1_cxmxh")
+
+[node name="Monster" type="TextureRect" parent="." unique_id=495093156]
+layout_mode = 0
+offset_left = 661.0
+offset_top = 422.0
+offset_right = 823.0
+offset_bottom = 583.0
+texture = ExtResource("1_cxmxh")
+script = ExtResource("3_bfblu")
+
+[node name="Monster Stats" type="Control" parent="." unique_id=1584084345]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Satisfaction" type="Label" parent="Monster Stats" unique_id=1308249245]
+layout_mode = 0
+offset_top = 33.0
+offset_right = 147.0
+offset_bottom = 69.0
+theme_override_font_sizes/font_size = 26
+text = "Satisfaction"
+
+[node name="Growth" type="Label" parent="Monster Stats" unique_id=1048571904]
+layout_mode = 0
+offset_right = 94.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 26
+text = "Growth"
+
+[node name="Satiation" type="Label" parent="Monster Stats" unique_id=597627491]
+layout_mode = 0
+offset_top = 65.0
+offset_right = 147.0
+offset_bottom = 101.0
+theme_override_font_sizes/font_size = 26
+text = "Satisfaction"
+
+[node name="Cleanliness" type="Label" parent="Monster Stats" unique_id=1565915127]
+layout_mode = 0
+offset_top = 94.0
+offset_right = 147.0
+offset_bottom = 130.0
+theme_override_font_sizes/font_size = 26
+text = "Satisfaction"
+
+[node name="Fun" type="Label" parent="Monster Stats" unique_id=836474151]
+layout_mode = 0
+offset_top = 123.0
+offset_right = 147.0
+offset_bottom = 159.0
+theme_override_font_sizes/font_size = 26
+text = "Satisfaction"
+
+[node name="Restfulness" type="Label" parent="Monster Stats" unique_id=1643684263]
+layout_mode = 0
+offset_top = 150.0
+offset_right = 147.0
+offset_bottom = 186.0
+theme_override_font_sizes/font_size = 26
+text = "Satisfaction"
+
+[node name="General Stats" type="Control" parent="." unique_id=2033401800]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Money" type="Label" parent="General Stats" unique_id=812125146]
+layout_mode = 0
+offset_left = 645.0
+offset_right = 792.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 26
+text = "Money"
+
+[node name="FoodButton" type="Button" parent="." unique_id=291494984]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 675.0
+offset_right = 442.0
+offset_bottom = 867.0
+theme_override_font_sizes/font_size = 40
+text = "Food"
+
+[node name="CleanButton" type="Button" parent="." unique_id=1745024056]
+layout_mode = 0
+offset_left = 472.0
+offset_top = 675.0
+offset_right = 778.0
+offset_bottom = 867.0
+theme_override_font_sizes/font_size = 40
+text = "Clean"
+
+[node name="FunButton" type="Button" parent="." unique_id=13054299]
+layout_mode = 0
+offset_left = 829.0
+offset_top = 675.0
+offset_right = 1135.0
+offset_bottom = 867.0
+theme_override_font_sizes/font_size = 40
+text = "Fun
+"
+
+[node name="RestButton" type="Button" parent="." unique_id=624648292]
+layout_mode = 0
+offset_left = 1175.0
+offset_top = 675.0
+offset_right = 1481.0
+offset_bottom = 867.0
+theme_override_font_sizes/font_size = 40
+text = "Rest"
+
+[connection signal="pressed" from="FoodButton" to="GameManager" method="use_tool" binds= [0]]
+[connection signal="pressed" from="CleanButton" to="GameManager" method="use_tool" binds= [1]]
+[connection signal="pressed" from="FunButton" to="GameManager" method="use_tool" binds= [2]]
+[connection signal="pressed" from="RestButton" to="GameManager" method="use_tool" binds= [3]]

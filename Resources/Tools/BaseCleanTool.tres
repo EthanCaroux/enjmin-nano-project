@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Tool" format=3 uid="uid://d338kxg3ynj2y"]
+
+[ext_resource type="Script" uid="uid://cq412m1wlkw46" path="res://Scripts/Tool.gd" id="1_3c6n5"]
+[ext_resource type="Resource" uid="uid://dimx4vtcy25d3" path="res://Resources/Tools/CleanTool2.tres" id="1_h1qm0"]
+
+[resource]
+script = ExtResource("1_3c6n5")
+COOLDOWN = 5.0
+TOOL_UPGRADE = ExtResource("1_h1qm0")
+metadata/_custom_type_script = "uid://cq412m1wlkw46"
