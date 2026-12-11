@@ -41,6 +41,17 @@ project/assembly_name="enjmin-nano-project"
 
 enabled=PackedStringArray("res://addons/easy-compositor/plugin.cfg", "res://addons/fmod/plugin.cfg", "res://addons/godot-motion-blur/plugin.cfg")
 
+[file_customization]
+
+folder_colors={
+"res://Audio/": "teal",
+"res://Prefabs/": "orange",
+"res://Resources/": "yellow",
+"res://Scenes/": "purple",
+"res://Scripts/": "blue",
+"res://Visuals/": "pink"
+}
+
 [gui]
 
 theme/default_font_hinting=2
