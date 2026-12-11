@@ -1,17 +1,6 @@
 [gd_scene format=3 uid="uid://cn8w0s602sa51"]
 
 [ext_resource type="PackedScene" uid="uid://1ge5b3unth3l" path="res://Prefabs/player_controller.tscn" id="1_vwlnn"]
-[ext_resource type="Script" uid="uid://dh5pdk1es4gjo" path="res://Scripts/Player/PlayerControllerFPS.gd" id="2_j18ph"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vwlnn"]
-sky_top_color = Color(0.09292873, 0.15647829, 0.22505194, 1)
-
-[sub_resource type="Sky" id="Sky_oumy2"]
-sky_material = SubResource("ProceduralSkyMaterial_vwlnn")
-
-[sub_resource type="Environment" id="Environment_3uc41"]
-background_mode = 2
-sky = SubResource("Sky_oumy2")
 
 [sub_resource type="BoxMesh" id="BoxMesh_3uc41"]
 
@@ -26,27 +15,17 @@ material = SubResource("StandardMaterial3D_3uc41")
 
 [sub_resource type="PrismMesh" id="PrismMesh_3uc41"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vwlnn"]
+sky_top_color = Color(0.09292873, 0.15647829, 0.22505194, 1)
+
+[sub_resource type="Sky" id="Sky_oumy2"]
+sky_material = SubResource("ProceduralSkyMaterial_vwlnn")
+
+[sub_resource type="Environment" id="Environment_3uc41"]
+background_mode = 2
+sky = SubResource("Sky_oumy2")
+
 [node name="3dControllerTestScene" type="Node3D" unique_id=1045989738]
-
-[node name="PlayerController" parent="." unique_id=1863820526 instance=ExtResource("1_vwlnn")]
-transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.99999976, 2.198261, 2.003288, -1.8908194)
-script = ExtResource("2_j18ph")
-mouse_degrees_per_unit = 0.09999999999999999
-mouse_sensitivity = 5.0
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=381026690]
-environment = SubResource("Environment_3uc41")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1749975576]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
-light_energy = 0.01
-shadow_enabled = true
-
-[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1031468840]
-transform = Transform3D(0.7947779, 0.40103018, 0.45552516, 0.29098803, -0.91048026, 0.29385695, 0.53259194, -0.100998595, -0.84032434, 2.9065616, 2.2480776, -4.977423)
-light_energy = 2.0
-shadow_enabled = true
-spot_range = 26.54429
 
 [node name="Environment" type="Node3D" parent="." unique_id=1769125877]
 
@@ -107,9 +86,41 @@ transform = Transform3D(0.1, 0, 0, 0, 2, 0, 0, 0, 1.5, -4.9753747, 1.4526371, 0)
 mesh = SubResource("BoxMesh_oumy2")
 
 [node name="Door2" type="MeshInstance3D" parent="Environment" unique_id=1390595202]
-transform = Transform3D(0.1, 0, 0, 0, 2, 0, 0, 0, 1.5, 4.7730093, 2.5885406, -2.0272691)
+transform = Transform3D(0.1, 0, 0, 0, 2, 0, 0, 0, 1.5, 4.7730093, 2.5885406, 2.096691)
 mesh = SubResource("BoxMesh_oumy2")
 
 [node name="Door3" type="MeshInstance3D" parent="Environment" unique_id=2049396971]
-transform = Transform3D(0, 0, -1.5, 0, 2, 0, 0.099999994, 0, 0, 2.5230093, 2.5885406, -4.9547157)
+transform = Transform3D(0, 0, -1.5, 0, 2, 0, 0.099999994, 0, 0, -2.2405853, 2.5885406, -4.9547157)
 mesh = SubResource("BoxMesh_oumy2")
+
+[node name="Lighting" type="Node3D" parent="." unique_id=1286344281]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Lighting" unique_id=381026690]
+environment = SubResource("Environment_3uc41")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lighting" unique_id=1749975576]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+light_energy = 0.01
+shadow_enabled = true
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Lighting" unique_id=1031468840]
+transform = Transform3D(0.79477787, 0.40103012, 0.455525, 0.29098803, -0.91048014, 0.29385686, 0.53259194, -0.100998595, -0.84032446, 2.9065616, 2.2480776, -4.977423)
+light_energy = 2.0
+shadow_enabled = true
+spot_range = 26.54429
+
+[node name="PlayerController" parent="." unique_id=1863820526 node_paths=PackedStringArray("camera_positions") instance=ExtResource("1_vwlnn")]
+transform = Transform3D(-0.64728135, -0.32624608, 0.6889051, 0, 0.9037771, 0.42800343, -0.76225114, 0.27703863, -0.58499813, 1.9695672, 2.686775, -1.6966193)
+camera_positions = [NodePath("../CameraPositions/CamPosLeft"), NodePath("../CameraPositions/CamPosDesk"), NodePath("../CameraPositions/CamPosRight")]
+default_camera_position = 1
+
+[node name="CameraPositions" type="Node3D" parent="." unique_id=1281760282]
+
+[node name="CamPosDesk" type="Node3D" parent="CameraPositions" unique_id=701548277]
+transform = Transform3D(-0.6472813, -0.32624608, 0.68890494, 0, 0.9037771, 0.4280033, -0.762251, 0.27703863, -0.58499795, 1.9695672, 2.686775, -1.6966193)
+
+[node name="CamPosLeft" type="Node3D" parent="CameraPositions" unique_id=966541908]
+transform = Transform3D(-0.89706886, 0.05710447, -0.43818516, 0.07256759, 0.99719, -0.01860883, 0.43589127, -0.04849149, -0.89869195, 3.609581, 2.5972593, -1.6061279)
+
+[node name="CamPosRight" type="Node3D" parent="CameraPositions" unique_id=606488419]
+transform = Transform3D(0.62127787, 0.05710446, 0.78150654, -0.07351416, 0.9971899, -0.014422402, -0.7801341, -0.04849149, 0.6237302, 0.75998676, 2.6963913, -2.923292)

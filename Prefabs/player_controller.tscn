@@ -2,18 +2,9 @@
 
 [ext_resource type="Script" uid="uid://3gwup65f3tq8" path="res://Scripts/Player/PlayerController.gd" id="1_cs8a0"]
 
-[node name="PlayerController" type="Node3D" unique_id=1863820526 node_paths=PackedStringArray("head")]
+[node name="PlayerController" type="Camera3D" unique_id=1407059981]
 transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.99999976, 0, 0, 0)
-script = ExtResource("1_cs8a0")
-head = NodePath("Camera3D")
-pitch_max = 45.0
-pitch_min = -45.0
-yaw_max = 135.0
-yaw_min = -135.0
-mouse_screen_border_size = 200
-mouse_degrees_per_unit = 0.5
-mouse_sensitivity = Vector2(5, 2.5)
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1187002953]
-transform = Transform3D(-0.7325428, -0.13454948, 0.66729116, 0, 0.98027116, 0.19765736, -0.68072087, 0.14479247, -0.7180907, 3.2567522e-16, 0.48394442, -3.7252903e-09)
 fov = 60.0
+script = ExtResource("1_cs8a0")
+mouse_screen_border_size = 375
+lerp_speed = 7.5
