@@ -6,7 +6,7 @@ var money : float = 0
 @export var monster : Monster
 
 var tick_timer : float
-var tick_cooldown : float = 0.5
+@export var tick_cooldown : float = 1
 
 #Tools
 @export var food_tool : Tool
