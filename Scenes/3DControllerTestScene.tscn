@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://cn8w0s602sa51"]
+
+[ext_resource type="PackedScene" uid="uid://1ge5b3unth3l" path="res://Prefabs/player_controller.tscn" id="1_vwlnn"]
+[ext_resource type="Script" uid="uid://dh5pdk1es4gjo" path="res://Scripts/Player/PlayerControllerFPS.gd" id="2_j18ph"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vwlnn"]
+sky_top_color = Color(0.09292873, 0.15647829, 0.22505194, 1)
+
+[sub_resource type="Sky" id="Sky_oumy2"]
+sky_material = SubResource("ProceduralSkyMaterial_vwlnn")
+
+[sub_resource type="Environment" id="Environment_3uc41"]
+background_mode = 2
+sky = SubResource("Sky_oumy2")
+
+[sub_resource type="BoxMesh" id="BoxMesh_3uc41"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3uc41"]
+albedo_color = Color(0.13319641, 0.13319641, 0.13319638, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oumy2"]
+material = SubResource("StandardMaterial3D_3uc41")
+
+[sub_resource type="BoxMesh" id="BoxMesh_vwlnn"]
+material = SubResource("StandardMaterial3D_3uc41")
+
+[sub_resource type="PrismMesh" id="PrismMesh_3uc41"]
+
+[node name="3dControllerTestScene" type="Node3D" unique_id=1045989738]
+
+[node name="PlayerController" parent="." unique_id=1863820526 instance=ExtResource("1_vwlnn")]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.99999976, 2.198261, 2.003288, -1.8908194)
+script = ExtResource("2_j18ph")
+mouse_degrees_per_unit = 0.09999999999999999
+mouse_sensitivity = 5.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=381026690]
+environment = SubResource("Environment_3uc41")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1749975576]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+light_energy = 0.01
+shadow_enabled = true
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1031468840]
+transform = Transform3D(0.7947779, 0.40103018, 0.45552516, 0.29098803, -0.91048026, 0.29385695, 0.53259194, -0.100998595, -0.84032434, 2.9065616, 2.2480776, -4.977423)
+light_energy = 2.0
+shadow_enabled = true
+spot_range = 26.54429
+
+[node name="Environment" type="Node3D" parent="." unique_id=1769125877]
+
+[node name="Room" type="Node3D" parent="Environment" unique_id=513772322]
+
+[node name="Floor" type="MeshInstance3D" parent="Environment/Room" unique_id=1794430169]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0, 0)
+mesh = SubResource("BoxMesh_3uc41")
+
+[node name="Wall" type="MeshInstance3D" parent="Environment/Room" unique_id=517496263]
+transform = Transform3D(10, 0, 0, 0, 5, 0, 0, 0, 1, 0, 2, -5.5)
+mesh = SubResource("BoxMesh_3uc41")
+
+[node name="Wall2" type="MeshInstance3D" parent="Environment/Room" unique_id=1645756791]
+transform = Transform3D(10, 0, 0, 0, 5, 0, 0, 0, 1, 0, 2, 5.5)
+mesh = SubResource("BoxMesh_3uc41")
+
+[node name="Wall3" type="MeshInstance3D" parent="Environment/Room" unique_id=1688770128]
+transform = Transform3D(-5.2453663e-07, 0, 1, 0, 5, 0, -12, 0, -4.371139e-08, -5.5, 2, 0)
+mesh = SubResource("BoxMesh_3uc41")
+
+[node name="Wall4" type="MeshInstance3D" parent="Environment/Room" unique_id=769099082]
+transform = Transform3D(-5.2453663e-07, 0, 1, 0, 5, 0, -12, 0, -4.371139e-08, 5.5, 2, 0)
+mesh = SubResource("BoxMesh_3uc41")
+
+[node name="Desk" type="Node3D" parent="Environment" unique_id=1785644106]
+transform = Transform3D(0.76901776, 0, 0.6392274, 0, 1, 0, -0.6392274, 0, 0.76901776, 0.76901776, -0.1857661, -0.6392274)
+
+[node name="Model" type="Node3D" parent="Environment/Desk" unique_id=1326717740]
+transform = Transform3D(1.0000001, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000001, 0, 0, 0)
+
+[node name="DeskTop" type="MeshInstance3D" parent="Environment/Desk/Model" unique_id=298081491]
+transform = Transform3D(-1.1920929e-07, 0, 1.2499998, 0, 0.2, 0, -2.9999995, 0, -1.1920929e-07, 0, 1.765, 0)
+mesh = SubResource("BoxMesh_oumy2")
+
+[node name="DeskLeg" type="MeshInstance3D" parent="Environment/Desk/Model" unique_id=1470282005]
+transform = Transform3D(-2.2351742e-08, 0, 0.24999997, 0, 1, 0, -0.24999997, 0, -2.2351742e-08, 0.5, 1.175, 1.3749998)
+mesh = SubResource("BoxMesh_vwlnn")
+
+[node name="DeskLeg2" type="MeshInstance3D" parent="Environment/Desk/Model" unique_id=1743792409]
+transform = Transform3D(-2.2351742e-08, 0, 0.24999997, 0, 1, 0, -0.24999997, 0, -2.2351742e-08, 0.49999988, 1.175, -1.375)
+mesh = SubResource("BoxMesh_vwlnn")
+
+[node name="DeskLeg3" type="MeshInstance3D" parent="Environment/Desk/Model" unique_id=1608466748]
+transform = Transform3D(-2.2351742e-08, 0, 0.24999997, 0, 1, 0, -0.24999997, 0, -2.2351742e-08, -0.5, 1.175, -1.3749998)
+mesh = SubResource("BoxMesh_vwlnn")
+
+[node name="DeskLeg4" type="MeshInstance3D" parent="Environment/Desk/Model" unique_id=601814989]
+transform = Transform3D(-2.2351742e-08, 0, 0.24999997, 0, 1, 0, -0.24999997, 0, -2.2351742e-08, -0.49999988, 1.175, 1.3749998)
+mesh = SubResource("BoxMesh_vwlnn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/Desk" unique_id=891315110]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 2.1409023, 0)
+mesh = SubResource("PrismMesh_3uc41")
+
+[node name="Door" type="MeshInstance3D" parent="Environment" unique_id=421818133]
+transform = Transform3D(0.1, 0, 0, 0, 2, 0, 0, 0, 1.5, -4.9753747, 1.4526371, 0)
+mesh = SubResource("BoxMesh_oumy2")
+
+[node name="Door2" type="MeshInstance3D" parent="Environment" unique_id=1390595202]
+transform = Transform3D(0.1, 0, 0, 0, 2, 0, 0, 0, 1.5, 4.7730093, 2.5885406, -2.0272691)
+mesh = SubResource("BoxMesh_oumy2")
+
+[node name="Door3" type="MeshInstance3D" parent="Environment" unique_id=2049396971]
+transform = Transform3D(0, 0, -1.5, 0, 2, 0, 0.099999994, 0, 0, 2.5230093, 2.5885406, -4.9547157)
+mesh = SubResource("BoxMesh_oumy2")

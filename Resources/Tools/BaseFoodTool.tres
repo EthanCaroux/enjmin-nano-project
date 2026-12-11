@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Tool" format=3 uid="uid://3uydebteb78r"]
+
+[ext_resource type="Script" uid="uid://cq412m1wlkw46" path="res://Scripts/Tool.gd" id="1_gmgjb"]
+[ext_resource type="Resource" uid="uid://tjp0wh21dx4i" path="res://Resources/Tools/FoodTool2.tres" id="1_vm38q"]
+
+[resource]
+script = ExtResource("1_gmgjb")
+COOLDOWN = 5.0
+TOOL_UPGRADE = ExtResource("1_vm38q")
+metadata/_custom_type_script = "uid://cq412m1wlkw46"
