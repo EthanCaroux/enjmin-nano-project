@@ -297,6 +297,44 @@ event_guid = "{8aa84855-4277-44e4-9bd9-8b27a8d17f1c}"
 [node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=768391616]
 bank_paths = ["res://Audio/FMODBanks/Desktop/Master.bank"]
 
+[node name="AudioToLink" type="Control" parent="." unique_id=1572819005]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScoreUP" type="Node3D" parent="AudioToLink" unique_id=600655235]
+script = ExtResource("22_bcjlv")
+
+[node name="ScoreUP" type="FmodEventEmitter3D" parent="AudioToLink/ScoreUP" unique_id=1374778748]
+event_name = "event:/UI/Minigame/Feed"
+event_guid = "{eb9f4c4a-1a58-4e5a-b105-652f4fca4d2c}"
+
+[node name="ScoreDown" type="Node3D" parent="AudioToLink" unique_id=1791532349]
+script = ExtResource("22_bcjlv")
+
+[node name="ScoreDown" type="FmodEventEmitter3D" parent="AudioToLink/ScoreDown" unique_id=1846803246]
+event_name = "event:/UI/Minigame/Need/ScoreDown"
+event_guid = "{ab226c1e-e461-4534-88b4-cb7ef594fe2e}"
+
+[node name="Needs" type="Node3D" parent="AudioToLink" unique_id=1575041864]
+script = ExtResource("22_bcjlv")
+
+[node name="NeedFood" type="FmodEventEmitter3D" parent="AudioToLink/Needs" unique_id=1575643990]
+event_name = "event:/UI/Minigame/Need/NeedFood"
+event_guid = "{d445973e-eea6-4412-b87c-94b9f414efce}"
+
+[node name="NeedSleep" type="FmodEventEmitter3D" parent="AudioToLink/Needs" unique_id=618909899]
+event_name = "event:/UI/Minigame/Need/NeedSleep"
+event_guid = "{91085535-0f1d-4858-ba29-69363b6ac3d9}"
+
+[node name="NeedPlay" type="FmodEventEmitter3D" parent="AudioToLink/Needs" unique_id=820587224]
+event_name = "event:/UI/Minigame/Need/NeedPlay"
+event_guid = "{a969795f-cbd4-4682-b19a-2222e4fa37b1}"
+
+[node name="NeedClean" type="FmodEventEmitter3D" parent="AudioToLink/Needs" unique_id=331552418]
+event_name = "event:/UI/Minigame/Need/NeedClean"
+event_guid = "{10b0e790-5c77-4497-bd95-58a0baf14188}"
+
 [connection signal="pressed" from="ActionButtons/FoodButton" to="GameManager" method="use_tool" binds= [0]]
 [connection signal="pressed" from="ActionButtons/CleanButton" to="GameManager" method="use_tool" binds= [1]]
 [connection signal="pressed" from="ActionButtons/FunButton" to="GameManager" method="use_tool" binds= [2]]
