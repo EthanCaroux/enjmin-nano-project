@@ -8,6 +8,10 @@
 
 config_version=5
 
+[Fmod]
+
+General/banks_path="res://Audio/FMODBanks/Desktop"
+
 [application]
 
 config/name="enjmin-nano-project"
