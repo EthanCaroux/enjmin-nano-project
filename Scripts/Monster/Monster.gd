@@ -36,7 +36,8 @@ var satisfaction_decay : float
 @export var money_boost_over_satisfaction_curve : Curve
 
 func _ready() -> void:
-	pass
+	for stat in MonsterHealthStats.values():
+		stat.reset()
 
 # Similar to process; but instead of being called every frame it's called depending on game speed
 func _tick(delta : float) -> void:

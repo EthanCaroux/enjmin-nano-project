@@ -8,7 +8,7 @@ extends Node3D
 #@onready var EnableP1 = $EnableP1
 #@onready var EnableP2 = $EnableP2
 #@onready var DisableP1 = $DisableP1
-@onready var Click : FmodEventEmitter3D = $Click
+@onready var Sound : FmodEventEmitter3D = $Sound
 
 
 
@@ -21,5 +21,5 @@ extends Node3D
 
 
 func _input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("ui_accept"):
-		Click.play()
+	if event is InputEventMouseButton and event.pressed:
+		Sound.play()
