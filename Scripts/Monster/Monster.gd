@@ -34,7 +34,7 @@ var satisfaction_decay : float
 @export var restfulness_decay_over_growth : Curve
 
 @export_group("Decay Values over stats")
-@export var satisfaction_decay_over_satiation_curve : Curve
+@export var satisfaction_decay_over_satiation_curve : HealthStatCurve
 @export var satisfaction_decay_over_cleanliness_curve : Curve
 @export var satisfaction_decay_over_fun_curve : Curve
 @export var satisfaction_decay_over_restfulness_curve : Curve
@@ -59,7 +59,7 @@ func _tick(delta : float) -> void:
 	
 	satisfaction_decay = (
 		base_satisfaction_decay_value +
-		satisfaction_decay_over_satiation_curve.sample(satiation) +
+		satisfaction_decay_over_satiation_curve.DECAY_CURVE.sample(satiation) +
 		satisfaction_decay_over_cleanliness_curve.sample(cleanliness) +
 		satisfaction_decay_over_fun_curve.sample(fun) + 
 		satisfaction_decay_over_restfulness_curve.sample(restfulness)

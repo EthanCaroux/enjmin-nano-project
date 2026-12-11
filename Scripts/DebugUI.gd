@@ -11,3 +11,10 @@ func _process(delta: float) -> void:
 	$"Monster Stats/Restfulness".text = "Restfulness : %d" % gameManager.monster.restfulness
 	
 	$"General Stats/Money".text = "Money : %d" % gameManager.money
+	
+	monster_health_stats_state_feedback()
+
+func monster_health_stats_state_feedback() -> void:
+	for truc in gameManager.monster.satisfaction_decay_over_satiation_curve.FEEDBACKS :
+		if(gameManager.monster.satiation <=  truc.VALUE) :
+			$"Monster Stats/Satiation".set("theme_override_colors/font_color",truc.COLOR)

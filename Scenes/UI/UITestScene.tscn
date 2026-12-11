@@ -11,7 +11,6 @@
 [ext_resource type="Texture2D" uid="uid://bpt2x4d48s11t" path="res://Visuals/NanoGroupe5-Canva-PresentationDay1-v1.png" id="7_oylfw"]
 [ext_resource type="Curve" uid="uid://d177j2h47hj8n" path="res://Resources/Curves/GrowthCurveOverTime.tres" id="10_ottc7"]
 [ext_resource type="Curve" uid="uid://b0yhg7kci6v33" path="res://Resources/Curves/SatisfactionDecay/SatisfactionBaseDecayOverGrowthCurve.tres" id="11_w6l1r"]
-[ext_resource type="Curve" uid="uid://cjvss1lhhy7xn" path="res://Resources/Curves/SatisfactionDecay/SatiationSatisfactionDecayCurve.tres" id="12_4sui8"]
 [ext_resource type="Curve" uid="uid://bq2vke86mq6cp" path="res://Resources/Curves/MoneyBaseOverGrowthCurve.tres" id="12_w6l1r"]
 [ext_resource type="Curve" uid="uid://cp6ungf73a62v" path="res://Resources/Curves/SatisfactionDecay/CleanlinessSatisfactionDecayCurve.tres" id="13_8g8mk"]
 [ext_resource type="Curve" uid="uid://cnppsr7f1k5gb" path="res://Resources/Curves/StatsDecayOverGrowth/SatiationDecayOverGrowthCurve.tres" id="13_bpq11"]
@@ -20,6 +19,7 @@
 [ext_resource type="Curve" uid="uid://cqs33o2dq276b" path="res://Resources/Curves/StatsDecayOverGrowth/FunDecayOverGrowthCurve.tres" id="15_bcjlv"]
 [ext_resource type="Curve" uid="uid://ck40nyua0oflp" path="res://Resources/Curves/SatisfactionDecay/RestfulnessSatisfactionDecayCurve.tres" id="15_bpq11"]
 [ext_resource type="Curve" uid="uid://dhyn8ck58bl48" path="res://Resources/Curves/StatsDecayOverGrowth/RestfulnessDecayOverGrowthCurve.tres" id="16_nxw12"]
+[ext_resource type="Resource" uid="uid://b27mdi0lk0b4g" path="res://Resources/HealthStatCurves/SatiationStat.tres" id="17_65ss1"]
 [ext_resource type="Curve" uid="uid://fpqxbvute8xe" path="res://Resources/Curves/MoneyMultiplierOverSatisfaction.tres" id="21_65ss1"]
 
 [node name="UiTestScene" type="Control" unique_id=898313410 node_paths=PackedStringArray("gameManager")]
@@ -62,7 +62,7 @@ satiation_decay_over_growth = ExtResource("13_bpq11")
 cleanliness_decay_over_growth = ExtResource("14_65ss1")
 fun_decay_over_growth = ExtResource("15_bcjlv")
 restfulness_decay_over_growth = ExtResource("16_nxw12")
-satisfaction_decay_over_satiation_curve = ExtResource("12_4sui8")
+satisfaction_decay_over_satiation_curve = ExtResource("17_65ss1")
 satisfaction_decay_over_cleanliness_curve = ExtResource("13_8g8mk")
 satisfaction_decay_over_fun_curve = ExtResource("14_qnwef")
 satisfaction_decay_over_restfulness_curve = ExtResource("15_bpq11")

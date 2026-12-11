@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="HealthStatCurve" format=3 uid="uid://b27mdi0lk0b4g"]
+
+[ext_resource type="Script" uid="uid://dwq3alheu7pny" path="res://Scripts/CurveEvents/HealthStatValueFeedback.gd" id="1_3jup7"]
+[ext_resource type="Curve" uid="uid://cjvss1lhhy7xn" path="res://Resources/Curves/SatisfactionDecay/SatiationSatisfactionDecayCurve.tres" id="1_u72rn"]
+[ext_resource type="Script" uid="uid://cmnk2j1jtv3y6" path="res://Scripts/CurveEvents/HealthStatCurve.gd" id="2_u72rn"]
+
+[sub_resource type="Resource" id="Resource_bcjlv"]
+script = ExtResource("1_3jup7")
+VALUE = 100.0
+COLOR = Color(1, 1, 1, 1)
+metadata/_custom_type_script = "uid://dwq3alheu7pny"
+
+[sub_resource type="Resource" id="Resource_65ss1"]
+script = ExtResource("1_3jup7")
+VALUE = 50.0
+COLOR = Color(0.8106919, 0.40987885, 0, 1)
+metadata/_custom_type_script = "uid://dwq3alheu7pny"
+
+[sub_resource type="Resource" id="Resource_3j32g"]
+script = ExtResource("1_3jup7")
+VALUE = 20.0
+COLOR = Color(1, 0, 0, 1)
+metadata/_custom_type_script = "uid://dwq3alheu7pny"
+
+[resource]
+script = ExtResource("2_u72rn")
+DECAY_CURVE = ExtResource("1_u72rn")
+FEEDBACKS = Array[ExtResource("1_3jup7")]([SubResource("Resource_bcjlv"), SubResource("Resource_65ss1"), SubResource("Resource_3j32g")])
+metadata/_custom_type_script = "uid://cmnk2j1jtv3y6"
