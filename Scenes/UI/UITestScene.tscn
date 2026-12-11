@@ -17,7 +17,6 @@
 [ext_resource type="Curve" uid="uid://cnppsr7f1k5gb" path="res://Resources/Curves/StatsDecayOverGrowth/SatiationDecayOverGrowthCurve.tres" id="13_bpq11"]
 [ext_resource type="Curve" uid="uid://b0ggaqahkaxxo" path="res://Resources/Curves/StatsDecayOverGrowth/CleanlinessDecayOverGrowthCurve.tres" id="14_65ss1"]
 [ext_resource type="Curve" uid="uid://c0qiy7d6h4y4o" path="res://Resources/Curves/SatisfactionDecay/FunSatisfactionDecayCurve.tres" id="14_qnwef"]
-[ext_resource type="Curve" uid="uid://cqs33o2dq276b" path="res://Resources/Curves/StatsDecayOverGrowth/FunDecayOverGrowthCurve.tres" id="15_bcjlv"]
 [ext_resource type="Curve" uid="uid://ck40nyua0oflp" path="res://Resources/Curves/SatisfactionDecay/RestfulnessSatisfactionDecayCurve.tres" id="15_bpq11"]
 [ext_resource type="Curve" uid="uid://dhyn8ck58bl48" path="res://Resources/Curves/StatsDecayOverGrowth/RestfulnessDecayOverGrowthCurve.tres" id="16_nxw12"]
 [ext_resource type="Curve" uid="uid://fpqxbvute8xe" path="res://Resources/Curves/MoneyMultiplierOverSatisfaction.tres" id="21_65ss1"]
@@ -60,7 +59,7 @@ base_satisfaction_decay_over_growth_curve = ExtResource("11_w6l1r")
 base_money_over_growth_curve = ExtResource("12_w6l1r")
 satiation_decay_over_growth = ExtResource("13_bpq11")
 cleanliness_decay_over_growth = ExtResource("14_65ss1")
-fun_decay_over_growth = ExtResource("15_bcjlv")
+fun_decay_over_growth = ExtResource("13_bpq11")
 restfulness_decay_over_growth = ExtResource("16_nxw12")
 satisfaction_decay_over_satiation_curve = ExtResource("12_4sui8")
 satisfaction_decay_over_cleanliness_curve = ExtResource("13_8g8mk")
