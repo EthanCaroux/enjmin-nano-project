@@ -7,4 +7,4 @@ transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.99999976, 0, 0, 0)
 fov = 60.0
 script = ExtResource("1_cs8a0")
 mouse_screen_border_size = 375
-lerp_speed = 7.5
+lerp_speed = 5.0
