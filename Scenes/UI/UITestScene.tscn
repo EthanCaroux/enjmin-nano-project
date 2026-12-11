@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bsu2ly8pchkd3" path="res://Scripts/DebugUI.gd" id="1_0mwnr"]
 [ext_resource type="Texture2D" uid="uid://borhc31ykqrmx" path="res://Visuals/icon.svg" id="1_cxmxh"]
 [ext_resource type="Script" uid="uid://c3wqle8qxw3m4" path="res://Scripts/Incremental/GameManager.gd" id="2_dm71j"]
+[ext_resource type="Script" uid="uid://cq412m1wlkw46" path="res://Scripts/Tool.gd" id="3_8g8mk"]
 [ext_resource type="Script" uid="uid://dagt88wxtrl7l" path="res://Scripts/Monster/Monster.gd" id="3_bfblu"]
 [ext_resource type="Resource" uid="uid://3uydebteb78r" path="res://Resources/Tools/BaseFoodTool.tres" id="3_s0d4v"]
 [ext_resource type="Resource" uid="uid://d338kxg3ynj2y" path="res://Resources/Tools/BaseCleanTool.tres" id="4_oylfw"]
@@ -10,16 +11,13 @@
 [ext_resource type="Resource" uid="uid://cypm65tys562" path="res://Resources/Tools/BaseRestTool.tres" id="6_jqxua"]
 [ext_resource type="Texture2D" uid="uid://bpt2x4d48s11t" path="res://Visuals/NanoGroupe5-Canva-PresentationDay1-v1.png" id="7_oylfw"]
 [ext_resource type="Curve" uid="uid://d177j2h47hj8n" path="res://Resources/Curves/GrowthCurveOverTime.tres" id="10_ottc7"]
+[ext_resource type="Script" uid="uid://cmnk2j1jtv3y6" path="res://Scripts/CurveEvents/MonsterStat.gd" id="10_ylxku"]
+[ext_resource type="Resource" uid="uid://d02po047q5gim" path="res://Resources/MonsterHealthStats/SatiationStat.tres" id="11_8g8mk"]
 [ext_resource type="Curve" uid="uid://b0yhg7kci6v33" path="res://Resources/Curves/SatisfactionDecay/SatisfactionBaseDecayOverGrowthCurve.tres" id="11_w6l1r"]
+[ext_resource type="Resource" uid="uid://csl4c61dcbdj7" path="res://Resources/MonsterHealthStats/CleanlinessStat.tres" id="12_qnwef"]
 [ext_resource type="Curve" uid="uid://bq2vke86mq6cp" path="res://Resources/Curves/MoneyBaseOverGrowthCurve.tres" id="12_w6l1r"]
-[ext_resource type="Curve" uid="uid://cp6ungf73a62v" path="res://Resources/Curves/SatisfactionDecay/CleanlinessSatisfactionDecayCurve.tres" id="13_8g8mk"]
-[ext_resource type="Curve" uid="uid://cnppsr7f1k5gb" path="res://Resources/Curves/StatsDecayOverGrowth/SatiationDecayOverGrowthCurve.tres" id="13_bpq11"]
-[ext_resource type="Curve" uid="uid://b0ggaqahkaxxo" path="res://Resources/Curves/StatsDecayOverGrowth/CleanlinessDecayOverGrowthCurve.tres" id="14_65ss1"]
-[ext_resource type="Curve" uid="uid://c0qiy7d6h4y4o" path="res://Resources/Curves/SatisfactionDecay/FunSatisfactionDecayCurve.tres" id="14_qnwef"]
-[ext_resource type="Curve" uid="uid://cqs33o2dq276b" path="res://Resources/Curves/StatsDecayOverGrowth/FunDecayOverGrowthCurve.tres" id="15_bcjlv"]
-[ext_resource type="Curve" uid="uid://ck40nyua0oflp" path="res://Resources/Curves/SatisfactionDecay/RestfulnessSatisfactionDecayCurve.tres" id="15_bpq11"]
-[ext_resource type="Curve" uid="uid://dhyn8ck58bl48" path="res://Resources/Curves/StatsDecayOverGrowth/RestfulnessDecayOverGrowthCurve.tres" id="16_nxw12"]
-[ext_resource type="Resource" uid="uid://b27mdi0lk0b4g" path="res://Resources/HealthStatCurves/SatiationStat.tres" id="17_65ss1"]
+[ext_resource type="Resource" uid="uid://crpynnsbqt7uv" path="res://Resources/MonsterHealthStats/FunStat.tres" id="13_bpq11"]
+[ext_resource type="Resource" uid="uid://dkoglatjclycg" path="res://Resources/MonsterHealthStats/RestfulnessStat.tres" id="14_65ss1"]
 [ext_resource type="Curve" uid="uid://fpqxbvute8xe" path="res://Resources/Curves/MoneyMultiplierOverSatisfaction.tres" id="21_65ss1"]
 
 [node name="UiTestScene" type="Control" unique_id=898313410 node_paths=PackedStringArray("gameManager")]
@@ -36,10 +34,12 @@ gameManager = NodePath("GameManager")
 [node name="GameManager" type="Node" parent="." unique_id=1979590018 node_paths=PackedStringArray("monster")]
 script = ExtResource("2_dm71j")
 monster = NodePath("../Monster")
-food_tool = ExtResource("3_s0d4v")
-clean_tool = ExtResource("4_oylfw")
-fun_tool = ExtResource("5_xujji")
-rest_tool = ExtResource("6_jqxua")
+MonsterStatTools = Dictionary[int, ExtResource("3_8g8mk")]({
+0: ExtResource("3_s0d4v"),
+1: ExtResource("4_oylfw"),
+2: ExtResource("5_xujji"),
+3: ExtResource("6_jqxua")
+})
 
 [node name="Background" type="TextureRect" parent="." unique_id=358605311]
 layout_mode = 0
@@ -55,17 +55,15 @@ offset_right = 1043.0
 offset_bottom = 674.0
 texture = ExtResource("1_cxmxh")
 script = ExtResource("3_bfblu")
+MonsterHealthStats = Dictionary[int, ExtResource("10_ylxku")]({
+0: ExtResource("11_8g8mk"),
+1: ExtResource("12_qnwef"),
+2: ExtResource("13_bpq11"),
+3: ExtResource("14_65ss1")
+})
 growth_over_time_curve = ExtResource("10_ottc7")
 base_satisfaction_decay_over_growth_curve = ExtResource("11_w6l1r")
 base_money_over_growth_curve = ExtResource("12_w6l1r")
-satiation_decay_over_growth = ExtResource("13_bpq11")
-cleanliness_decay_over_growth = ExtResource("14_65ss1")
-fun_decay_over_growth = ExtResource("15_bcjlv")
-restfulness_decay_over_growth = ExtResource("16_nxw12")
-satisfaction_decay_over_satiation_curve = ExtResource("17_65ss1")
-satisfaction_decay_over_cleanliness_curve = ExtResource("13_8g8mk")
-satisfaction_decay_over_fun_curve = ExtResource("14_qnwef")
-satisfaction_decay_over_restfulness_curve = ExtResource("15_bpq11")
 money_boost_over_satisfaction_curve = ExtResource("21_65ss1")
 
 [node name="Monster Stats" type="Control" parent="." unique_id=1584084345]
