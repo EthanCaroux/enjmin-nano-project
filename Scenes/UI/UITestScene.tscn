@@ -20,6 +20,7 @@
 [ext_resource type="Curve" uid="uid://cqs33o2dq276b" path="res://Resources/Curves/StatsDecayOverGrowth/FunDecayOverGrowthCurve.tres" id="15_bcjlv"]
 [ext_resource type="Curve" uid="uid://ck40nyua0oflp" path="res://Resources/Curves/SatisfactionDecay/RestfulnessSatisfactionDecayCurve.tres" id="15_bpq11"]
 [ext_resource type="Curve" uid="uid://dhyn8ck58bl48" path="res://Resources/Curves/StatsDecayOverGrowth/RestfulnessDecayOverGrowthCurve.tres" id="16_nxw12"]
+[ext_resource type="Curve" uid="uid://fpqxbvute8xe" path="res://Resources/Curves/MoneyMultiplierOverSatisfaction.tres" id="21_65ss1"]
 
 [node name="UiTestScene" type="Control" unique_id=898313410 node_paths=PackedStringArray("gameManager")]
 layout_mode = 3
@@ -65,6 +66,7 @@ satisfaction_decay_over_satiation_curve = ExtResource("12_4sui8")
 satisfaction_decay_over_cleanliness_curve = ExtResource("13_8g8mk")
 satisfaction_decay_over_fun_curve = ExtResource("14_qnwef")
 satisfaction_decay_over_restfulness_curve = ExtResource("15_bpq11")
+money_boost_over_satisfaction_curve = ExtResource("21_65ss1")
 
 [node name="Monster Stats" type="Control" parent="." unique_id=1584084345]
 anchors_preset = 0
