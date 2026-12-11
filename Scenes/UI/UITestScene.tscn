@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bsu2ly8pchkd3" path="res://Scripts/DebugUI.gd" id="1_0mwnr"]
 [ext_resource type="Texture2D" uid="uid://borhc31ykqrmx" path="res://Visuals/icon.svg" id="1_cxmxh"]
-[ext_resource type="Script" uid="uid://c3wqle8qxw3m4" path="res://GameManager.gd" id="2_dm71j"]
+[ext_resource type="Script" uid="uid://c3wqle8qxw3m4" path="res://Scripts/Incremental/GameManager.gd" id="2_dm71j"]
 [ext_resource type="Script" uid="uid://dagt88wxtrl7l" path="res://Scripts/Monster/Monster.gd" id="3_bfblu"]
 [ext_resource type="Resource" uid="uid://3uydebteb78r" path="res://Resources/Tools/BaseFoodTool.tres" id="3_s0d4v"]
 [ext_resource type="Resource" uid="uid://d338kxg3ynj2y" path="res://Resources/Tools/BaseCleanTool.tres" id="4_oylfw"]
@@ -40,7 +40,7 @@ clean_tool = ExtResource("4_oylfw")
 fun_tool = ExtResource("5_xujji")
 rest_tool = ExtResource("6_jqxua")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=358605311]
+[node name="Background" type="TextureRect" parent="." unique_id=358605311]
 layout_mode = 0
 offset_right = 1598.0
 offset_bottom = 906.0
