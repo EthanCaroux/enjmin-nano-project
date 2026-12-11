@@ -21,6 +21,7 @@
 [ext_resource type="Curve" uid="uid://ck40nyua0oflp" path="res://Resources/Curves/SatisfactionDecay/RestfulnessSatisfactionDecayCurve.tres" id="15_bpq11"]
 [ext_resource type="Curve" uid="uid://dhyn8ck58bl48" path="res://Resources/Curves/StatsDecayOverGrowth/RestfulnessDecayOverGrowthCurve.tres" id="16_nxw12"]
 [ext_resource type="Curve" uid="uid://fpqxbvute8xe" path="res://Resources/Curves/MoneyMultiplierOverSatisfaction.tres" id="21_65ss1"]
+[ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="22_bcjlv"]
 
 [node name="UiTestScene" type="Control" unique_id=898313410 node_paths=PackedStringArray("gameManager")]
 layout_mode = 3
@@ -166,6 +167,13 @@ offset_bottom = 543.0
 theme_override_font_sizes/font_size = 40
 text = "Food"
 
+[node name="ButtonAudio" type="Node3D" parent="ActionButtons/FoodButton" unique_id=916565878]
+script = ExtResource("22_bcjlv")
+
+[node name="Feed" type="FmodEventEmitter3D" parent="ActionButtons/FoodButton/ButtonAudio" unique_id=1267318492]
+event_name = "event:/UI/Minigame/Feed"
+event_guid = "{eb9f4c4a-1a58-4e5a-b105-652f4fca4d2c}"
+
 [node name="CleanButton" type="Button" parent="ActionButtons" unique_id=1745024056]
 layout_mode = 0
 offset_left = 36.0
@@ -174,6 +182,13 @@ offset_right = 234.0
 offset_bottom = 680.0
 theme_override_font_sizes/font_size = 40
 text = "Clean"
+
+[node name="ButtonAudio" type="Node3D" parent="ActionButtons/CleanButton" unique_id=1973077875]
+script = ExtResource("22_bcjlv")
+
+[node name="Clean" type="FmodEventEmitter3D" parent="ActionButtons/CleanButton/ButtonAudio" unique_id=1961974303]
+event_name = "event:/UI/Minigame/Clean"
+event_guid = "{2967376b-6915-4b52-aef2-984bb6538ef7}"
 
 [node name="FunButton" type="Button" parent="ActionButtons" unique_id=13054299]
 layout_mode = 0
@@ -185,6 +200,13 @@ theme_override_font_sizes/font_size = 40
 text = "Fun
 "
 
+[node name="ButtonAudio" type="Node3D" parent="ActionButtons/FunButton" unique_id=276380029]
+script = ExtResource("22_bcjlv")
+
+[node name="Fun" type="FmodEventEmitter3D" parent="ActionButtons/FunButton/ButtonAudio" unique_id=1072992635]
+event_name = "event:/UI/Minigame/Play"
+event_guid = "{946df4a3-3138-442d-a53f-27d91dc534b3}"
+
 [node name="RestButton" type="Button" parent="ActionButtons" unique_id=624648292]
 layout_mode = 0
 offset_left = 36.0
@@ -193,6 +215,13 @@ offset_right = 234.0
 offset_bottom = 957.0
 theme_override_font_sizes/font_size = 40
 text = "Rest"
+
+[node name="ButtonAudio" type="Node3D" parent="ActionButtons/RestButton" unique_id=447403528]
+script = ExtResource("22_bcjlv")
+
+[node name="Rest" type="FmodEventEmitter3D" parent="ActionButtons/RestButton/ButtonAudio" unique_id=971515544]
+event_name = "event:/UI/Minigame/Sleep"
+event_guid = "{b4fd4524-b8dc-4fa1-a4ee-903a60a6d5bf}"
 
 [node name="UpgradeButtons" type="Control" parent="." unique_id=789946759]
 anchors_preset = 0
@@ -209,6 +238,13 @@ offset_bottom = 852.0
 theme_override_font_sizes/font_size = 40
 text = "Upgrade Food"
 
+[node name="ButtonAudio" type="Node3D" parent="UpgradeButtons/UpgradeFoodButton" unique_id=953410245]
+script = ExtResource("22_bcjlv")
+
+[node name="Upgrade" type="FmodEventEmitter3D" parent="UpgradeButtons/UpgradeFoodButton/ButtonAudio" unique_id=867181499]
+event_name = "event:/UI/Minigame/BuyUpgrade"
+event_guid = "{8aa84855-4277-44e4-9bd9-8b27a8d17f1c}"
+
 [node name="UpgradeCleanButton" type="Button" parent="UpgradeButtons" unique_id=1372244813]
 layout_mode = 0
 offset_left = 537.0
@@ -217,6 +253,13 @@ offset_right = 829.0
 offset_bottom = 852.0
 theme_override_font_sizes/font_size = 40
 text = "Upgrade Clean"
+
+[node name="ButtonAudio" type="Node3D" parent="UpgradeButtons/UpgradeCleanButton" unique_id=526731193]
+script = ExtResource("22_bcjlv")
+
+[node name="Upgrade" type="FmodEventEmitter3D" parent="UpgradeButtons/UpgradeCleanButton/ButtonAudio" unique_id=1283564855]
+event_name = "event:/UI/Minigame/BuyUpgrade"
+event_guid = "{8aa84855-4277-44e4-9bd9-8b27a8d17f1c}"
 
 [node name="UpgradeFunButton" type="Button" parent="UpgradeButtons" unique_id=488752789]
 layout_mode = 0
@@ -228,6 +271,13 @@ theme_override_font_sizes/font_size = 40
 text = "Upgrade Fun
 "
 
+[node name="ButtonAudio" type="Node3D" parent="UpgradeButtons/UpgradeFunButton" unique_id=568890192]
+script = ExtResource("22_bcjlv")
+
+[node name="Upgrade" type="FmodEventEmitter3D" parent="UpgradeButtons/UpgradeFunButton/ButtonAudio" unique_id=362854669]
+event_name = "event:/UI/Minigame/BuyUpgrade"
+event_guid = "{8aa84855-4277-44e4-9bd9-8b27a8d17f1c}"
+
 [node name="UpgradeRestButton" type="Button" parent="UpgradeButtons" unique_id=1213107179]
 layout_mode = 0
 offset_left = 1133.0
@@ -236,6 +286,16 @@ offset_right = 1411.0
 offset_bottom = 852.0
 theme_override_font_sizes/font_size = 40
 text = "Upgrade Rest"
+
+[node name="ButtonAudio" type="Node3D" parent="UpgradeButtons/UpgradeRestButton" unique_id=1579694927]
+script = ExtResource("22_bcjlv")
+
+[node name="Upgrade" type="FmodEventEmitter3D" parent="UpgradeButtons/UpgradeRestButton/ButtonAudio" unique_id=1291906161]
+event_name = "event:/UI/Minigame/BuyUpgrade"
+event_guid = "{8aa84855-4277-44e4-9bd9-8b27a8d17f1c}"
+
+[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=768391616]
+bank_paths = ["res://Audio/FMODBanks/Desktop/Master.bank"]
 
 [connection signal="pressed" from="ActionButtons/FoodButton" to="GameManager" method="use_tool" binds= [0]]
 [connection signal="pressed" from="ActionButtons/CleanButton" to="GameManager" method="use_tool" binds= [1]]
