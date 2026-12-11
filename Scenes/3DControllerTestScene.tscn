@@ -3023,6 +3023,5 @@ transform = Transform3D(-0.858286, -0.024639398, -0.51257986, -0.086739786, 0.99
 
 [node name="PlayerController" parent="." unique_id=1863820526 node_paths=PackedStringArray("camera_positions") instance=ExtResource("1_vwlnn")]
 transform = Transform3D(0.95559365, -0.06575355, 0.28725794, 0.14163464, 0.9572968, -0.25203654, -0.25841874, 0.2815303, 0.9240998, -0.44584087, 1.7232008, -2.3647766)
-lerp_speed = 7.5
 camera_positions = [NodePath("../CameraPositions/CamPosDoor"), NodePath("../CameraPositions/CamPosBed"), NodePath("../CameraPositions/CamPosDesk"), NodePath("../CameraPositions/CamPosBack")]
-default_camera_position = 2
+default_camera_position = 1
