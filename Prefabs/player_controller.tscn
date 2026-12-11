@@ -1,19 +1,54 @@
 [gd_scene format=3 uid="uid://1ge5b3unth3l"]
 
+[ext_resource type="RDShaderFile" uid="uid://dbt0noaywafgs" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_sphynx_blur.glsl" id="1_c5xtw"]
 [ext_resource type="Script" uid="uid://3gwup65f3tq8" path="res://Scripts/Player/PlayerController.gd" id="1_cs8a0"]
+[ext_resource type="RDShaderFile" uid="uid://bn88jkvr17x4j" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_neighbor_max.glsl" id="2_bjdcw"]
+[ext_resource type="RDShaderFile" uid="uid://i6rnwhmss334" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_overlay.glsl" id="3_cb8ik"]
+[ext_resource type="RDShaderFile" uid="uid://bxoh2vy6m4s83" path="res://addons/godot-motion-blur/pre_blur_processing/shader_stages/pre_blur_processor.glsl" id="4_v4trq"]
+[ext_resource type="Script" uid="uid://c5jewnyvlca7j" path="res://addons/godot-motion-blur/guertin/guertin_motion_blur.gd" id="5_r3nf5"]
+[ext_resource type="RDShaderFile" uid="uid://d0s5upcgm7r6l" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_tile_max_x.glsl" id="6_tsuf7"]
+[ext_resource type="RDShaderFile" uid="uid://ceetvitdbio4l" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_tile_max_y.glsl" id="7_8fo1w"]
 
-[node name="PlayerController" type="Node3D" unique_id=1863820526 node_paths=PackedStringArray("head")]
+[sub_resource type="CompositorEffect" id="CompositorEffect_pmmta"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = true
+needs_normal_roughness = false
+script = ExtResource("5_r3nf5")
+multiplier_camera_rotation = 1.0
+activation_threshold = 0.0
+activation_smoothing = 2.0
+metadata/_custom_type_script = "uid://c5jewnyvlca7j"
+
+[sub_resource type="Compositor" id="Compositor_wxcyd"]
+compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_pmmta")])
+
+[node name="PlayerController" type="Camera3D" unique_id=1407059981]
 transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.99999976, 0, 0, 0)
-script = ExtResource("1_cs8a0")
-head = NodePath("Camera3D")
-pitch_max = 45.0
-pitch_min = -45.0
-yaw_max = 135.0
-yaw_min = -135.0
-mouse_screen_border_size = 200
-mouse_degrees_per_unit = 0.5
-mouse_sensitivity = Vector2(5, 2.5)
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1187002953]
-transform = Transform3D(-0.7325428, -0.13454948, 0.66729116, 0, 0.98027116, 0.19765736, -0.68072087, 0.14479247, -0.7180907, 3.2567522e-16, 0.48394442, -3.7252903e-09)
+compositor = SubResource("Compositor_wxcyd")
 fov = 60.0
+script = ExtResource("1_cs8a0")
+mouse_screen_border_size = 250
+lerp_speed = 5.0
+wrap_around = true
+
+[node name="HUD" type="Control" parent="." unique_id=928942040]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD" unique_id=313151268]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 300.0
+offset_bottom = -50.0
+grow_vertical = 2
