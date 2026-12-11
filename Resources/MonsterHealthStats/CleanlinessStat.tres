@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MonsterHealthStat" format=3 uid="uid://csl4c61dcbdj7"]
+
+[ext_resource type="Curve" uid="uid://b0ggaqahkaxxo" path="res://Resources/Curves/StatsDecayOverGrowth/CleanlinessDecayOverGrowthCurve.tres" id="1_ys4q2"]
+[ext_resource type="Curve" uid="uid://ck40nyua0oflp" path="res://Resources/Curves/SatisfactionDecay/RestfulnessSatisfactionDecayCurve.tres" id="2_bwwip"]
+[ext_resource type="Script" uid="uid://cmnk2j1jtv3y6" path="res://Scripts/CurveEvents/MonsterStat.gd" id="3_35j04"]
+
+[resource]
+script = ExtResource("3_35j04")
+NAME = "Cleanliness"
+DECAY_CURVE_OVER_GROWTH = ExtResource("1_ys4q2")
+SATISFACTION_DECAY_CURVE_OVER_STAT = ExtResource("2_bwwip")
+metadata/_custom_type_script = "uid://cmnk2j1jtv3y6"
