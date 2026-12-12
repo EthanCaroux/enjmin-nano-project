@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://flp5s82xsvmt"]
 
-[ext_resource type="Script" uid="uid://bsu2ly8pchkd3" path="res://Scripts/DebugUI.gd" id="1_0mwnr"]
+[ext_resource type="Script" uid="uid://bsu2ly8pchkd3" path="res://Scripts/UI/DebugUI.gd" id="1_0mwnr"]
 [ext_resource type="Texture2D" uid="uid://borhc31ykqrmx" path="res://Visuals/icon.svg" id="1_cxmxh"]
 [ext_resource type="Script" uid="uid://c3wqle8qxw3m4" path="res://Scripts/Incremental/GameManager.gd" id="2_dm71j"]
 [ext_resource type="Script" uid="uid://cq412m1wlkw46" path="res://Scripts/Tool.gd" id="3_8g8mk"]
@@ -11,14 +11,16 @@
 [ext_resource type="Resource" uid="uid://cypm65tys562" path="res://Resources/Tools/BaseRestTool.tres" id="6_jqxua"]
 [ext_resource type="Texture2D" uid="uid://bpt2x4d48s11t" path="res://Visuals/NanoGroupe5-Canva-PresentationDay1-v1.png" id="7_oylfw"]
 [ext_resource type="Curve" uid="uid://d177j2h47hj8n" path="res://Resources/Curves/GrowthCurveOverTime.tres" id="10_ottc7"]
-[ext_resource type="Script" uid="uid://cmnk2j1jtv3y6" path="res://Scripts/CurveEvents/MonsterStat.gd" id="10_ylxku"]
+[ext_resource type="Script" uid="uid://cmnk2j1jtv3y6" path="res://Scripts/CurveEvents/MonsterHealthStat.gd" id="10_ylxku"]
 [ext_resource type="Resource" uid="uid://d02po047q5gim" path="res://Resources/MonsterHealthStats/SatiationStat.tres" id="11_8g8mk"]
 [ext_resource type="Curve" uid="uid://b0yhg7kci6v33" path="res://Resources/Curves/SatisfactionDecay/SatisfactionBaseDecayOverGrowthCurve.tres" id="11_w6l1r"]
 [ext_resource type="Resource" uid="uid://csl4c61dcbdj7" path="res://Resources/MonsterHealthStats/CleanlinessStat.tres" id="12_qnwef"]
 [ext_resource type="Curve" uid="uid://bq2vke86mq6cp" path="res://Resources/Curves/MoneyBaseOverGrowthCurve.tres" id="12_w6l1r"]
 [ext_resource type="Resource" uid="uid://crpynnsbqt7uv" path="res://Resources/MonsterHealthStats/FunStat.tres" id="13_bpq11"]
 [ext_resource type="Resource" uid="uid://dkoglatjclycg" path="res://Resources/MonsterHealthStats/RestfulnessStat.tres" id="14_65ss1"]
+[ext_resource type="Script" uid="uid://bb633njvjx7iy" path="res://Scripts/UI/MonsterStatsUI.gd" id="20_65ss1"]
 [ext_resource type="Curve" uid="uid://fpqxbvute8xe" path="res://Resources/Curves/MoneyMultiplierOverSatisfaction.tres" id="21_65ss1"]
+[ext_resource type="Script" uid="uid://ckkf0u6bkhbd0" path="res://Scripts/UI/HealthStatUI.gd" id="21_bcjlv"]
 [ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="22_bcjlv"]
 
 [node name="UiTestScene" type="Control" unique_id=898313410 node_paths=PackedStringArray("gameManager")]
@@ -48,7 +50,7 @@ offset_right = 1598.0
 offset_bottom = 906.0
 texture = ExtResource("7_oylfw")
 
-[node name="Monster" type="TextureRect" parent="." unique_id=495093156]
+[node name="Monster" type="TextureRect" parent="." unique_id=495093156 node_paths=PackedStringArray("MonsterUI")]
 layout_mode = 0
 offset_left = 621.0
 offset_top = 268.0
@@ -56,6 +58,7 @@ offset_right = 1043.0
 offset_bottom = 674.0
 texture = ExtResource("1_cxmxh")
 script = ExtResource("3_bfblu")
+MonsterUI = NodePath("../Monster Stats")
 MonsterHealthStats = Dictionary[int, ExtResource("10_ylxku")]({
 0: ExtResource("11_8g8mk"),
 1: ExtResource("12_qnwef"),
@@ -67,12 +70,19 @@ base_satisfaction_decay_over_growth_curve = ExtResource("11_w6l1r")
 base_money_over_growth_curve = ExtResource("12_w6l1r")
 money_boost_over_satisfaction_curve = ExtResource("21_65ss1")
 
-[node name="Monster Stats" type="Control" parent="." unique_id=1584084345]
+[node name="Monster Stats" type="Control" parent="." unique_id=1584084345 node_paths=PackedStringArray("MonsterHealthStatsUI")]
 anchors_preset = 0
 offset_left = 1265.0
 offset_top = 291.0
 offset_right = 1305.0
 offset_bottom = 331.0
+script = ExtResource("20_65ss1")
+MonsterHealthStatsUI = {
+0: NodePath("Satiation"),
+1: NodePath("Cleanliness"),
+2: NodePath("Fun"),
+3: NodePath("Restfulness")
+}
 
 [node name="Growth" type="Label" parent="Monster Stats" unique_id=1048571904]
 layout_mode = 0
@@ -94,7 +104,7 @@ theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
 text = "Satisfaction"
 
-[node name="Satiation" type="Label" parent="Monster Stats" unique_id=597627491]
+[node name="Satiation" type="Label" parent="Monster Stats" unique_id=597627491 node_paths=PackedStringArray("label")]
 layout_mode = 0
 offset_top = 19.0
 offset_right = 192.0
@@ -103,8 +113,10 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
 text = "Satisfaction"
+script = ExtResource("21_bcjlv")
+label = NodePath(".")
 
-[node name="Cleanliness" type="Label" parent="Monster Stats" unique_id=1565915127]
+[node name="Cleanliness" type="Label" parent="Monster Stats" unique_id=1565915127 node_paths=PackedStringArray("label")]
 layout_mode = 0
 offset_top = 67.0
 offset_right = 192.0
@@ -113,8 +125,10 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
 text = "Satisfaction"
+script = ExtResource("21_bcjlv")
+label = NodePath(".")
 
-[node name="Fun" type="Label" parent="Monster Stats" unique_id=836474151]
+[node name="Fun" type="Label" parent="Monster Stats" unique_id=836474151 node_paths=PackedStringArray("label")]
 layout_mode = 0
 offset_top = 107.0
 offset_right = 192.0
@@ -123,8 +137,10 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
 text = "Satisfaction"
+script = ExtResource("21_bcjlv")
+label = NodePath(".")
 
-[node name="Restfulness" type="Label" parent="Monster Stats" unique_id=1643684263]
+[node name="Restfulness" type="Label" parent="Monster Stats" unique_id=1643684263 node_paths=PackedStringArray("label")]
 layout_mode = 0
 offset_top = 150.0
 offset_right = 147.0
@@ -133,6 +149,8 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
 text = "Satisfaction"
+script = ExtResource("21_bcjlv")
+label = NodePath(".")
 
 [node name="General Stats" type="Control" parent="." unique_id=2033401800]
 anchors_preset = 0

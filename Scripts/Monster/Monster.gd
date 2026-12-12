@@ -1,6 +1,8 @@
 class_name Monster
 extends Node
 
+@export var MonsterUI : MonsterStatsUI
+
 var time_passed : float = 0
 var growth : float
 
@@ -38,6 +40,8 @@ var satisfaction_decay : float
 func _ready() -> void:
 	for stat in MonsterHealthStats.values():
 		stat.reset()
+	
+	MonsterUI.initialize_attributes(MonsterHealthStats)
 
 # Similar to process; but instead of being called every frame it's called depending on game speed
 func _tick(delta : float) -> void:
@@ -61,6 +65,7 @@ func _tick(delta : float) -> void:
 	
 	tick_stats()
 	decay_satisfaction()
+	MonsterUI._tick(delta)
 
 #stats decay increases as growth increases
 func tick_stats() -> void : 
