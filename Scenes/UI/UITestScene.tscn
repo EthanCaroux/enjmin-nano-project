@@ -19,7 +19,7 @@
 [ext_resource type="Resource" uid="uid://crpynnsbqt7uv" path="res://Resources/MonsterHealthStats/FunStat.tres" id="13_bpq11"]
 [ext_resource type="Resource" uid="uid://dkoglatjclycg" path="res://Resources/MonsterHealthStats/RestfulnessStat.tres" id="14_65ss1"]
 [ext_resource type="Curve" uid="uid://fpqxbvute8xe" path="res://Resources/Curves/MoneyMultiplierOverSatisfaction.tres" id="21_65ss1"]
-[ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="22_bcjlv"]
+[ext_resource type="Script" uid="uid://c3eox3rdhralw" path="res://addons/fmod/AUDIOButtonPlay.gd" id="22_bcjlv"]
 
 [node name="UiTestScene" type="Control" unique_id=898313410 node_paths=PackedStringArray("gameManager")]
 layout_mode = 3

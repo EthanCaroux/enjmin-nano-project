@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="MonsterHealthStat" format=3 uid="uid://dkoglatjclycg"]
 
 [ext_resource type="Curve" uid="uid://dhyn8ck58bl48" path="res://Resources/Curves/StatsDecayOverGrowth/RestfulnessDecayOverGrowthCurve.tres" id="1_hd2ge"]
-[ext_resource type="Curve" uid="uid://ck40nyua0oflp" path="res://Resources/Curves/SatisfactionDecay/RestfulnessSatisfactionDecayCurve.tres" id="2_cdg48"]
+[ext_resource type="Curve" uid="uid://cvlom7rmem5s4" path="res://Resources/Curves/SatisfactionDecay/RestfulnessSatisfactionDecayCurve.tres" id="2_cdg48"]
 [ext_resource type="Script" uid="uid://cmnk2j1jtv3y6" path="res://Scripts/CurveEvents/MonsterStat.gd" id="3_b38n7"]
 
 [resource]
