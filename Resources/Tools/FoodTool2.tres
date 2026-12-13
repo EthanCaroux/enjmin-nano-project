@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Tool" format=3 uid="uid://tjp0wh21dx4i"]
+
+[ext_resource type="Script" uid="uid://cq412m1wlkw46" path="res://Scripts/Tool.gd" id="1_7lb6p"]
+
+[resource]
+script = ExtResource("1_7lb6p")
+VALUE = 40.0
+MONEY_GENERATED = 30.0
+COOLDOWN = 3.0
+metadata/_custom_type_script = "uid://cq412m1wlkw46"

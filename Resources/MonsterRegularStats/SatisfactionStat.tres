@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="MonsterStat" format=3 uid="uid://cg84s46h2ag0p"]
+
+[ext_resource type="Script" uid="uid://j8rqrq144ceb" path="res://Scripts/CurveEvents/MonsterStat.gd" id="1_cftet"]
+
+[resource]
+script = ExtResource("1_cftet")
+NAME = "Satisfaction"
+metadata/_custom_type_script = "uid://j8rqrq144ceb"
