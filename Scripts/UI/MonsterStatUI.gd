@@ -1,4 +1,4 @@
-class_name HealthStatUI
+class_name MonsterStatUI
 extends Node
 
 @export var label : Label
@@ -6,12 +6,12 @@ extends Node
 @export var WARNING_COLOR : Color = Color.ORANGE
 @export var DANGER_COLOR : Color = Color.RED
 
-var stat : MonsterHealthStat
+var stat : MonsterStat
 
 var last_value : float
 var last_int_value : int
 
-func initialize_attributes(statToDisplay : MonsterHealthStat) -> void :
+func initialize_attributes(statToDisplay : MonsterStat) -> void :
 	stat = statToDisplay
 	_tick(0)
 	

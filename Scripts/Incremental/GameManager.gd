@@ -10,12 +10,14 @@ var tick_timer : float
 
 #Tools
 @export var MonsterStatTools: Dictionary[Monster.MonsterStatType, Tool]
-@export var ActionButtonsUI : ActionButtonsUI 
+@export var ToolButtonsUI : ActionButtonsUI
+
+@export var MoneyDisplay : MoneyUI
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	tick_timer = tick_cooldown
-	ActionButtonsUI.initialize_attributes(MonsterStatTools)
+	ToolButtonsUI.initialize_attributes(MonsterStatTools)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -30,6 +32,7 @@ func _process(delta: float) -> void:
 		monster._tick(tick_cooldown)
 		
 		gain_money(monster.get_money_value())
+		MoneyDisplay._tick(tick_cooldown,money)
 		tick_timer = tick_cooldown
 
 func gain_money(value : float) -> void :

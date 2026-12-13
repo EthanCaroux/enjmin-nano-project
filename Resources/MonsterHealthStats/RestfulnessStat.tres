@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("3_b38n7")
-NAME = "Restfulness"
 DECAY_CURVE_OVER_GROWTH = ExtResource("1_hd2ge")
 SATISFACTION_DECAY_CURVE_OVER_STAT = ExtResource("2_cdg48")
+NAME = "Restfulness"
 metadata/_custom_type_script = "uid://cmnk2j1jtv3y6"

@@ -13,18 +13,21 @@
 [ext_resource type="Curve" uid="uid://d177j2h47hj8n" path="res://Resources/Curves/GrowthCurveOverTime.tres" id="10_ottc7"]
 [ext_resource type="Script" uid="uid://cmnk2j1jtv3y6" path="res://Scripts/CurveEvents/MonsterHealthStat.gd" id="10_ylxku"]
 [ext_resource type="Resource" uid="uid://d02po047q5gim" path="res://Resources/MonsterHealthStats/SatiationStat.tres" id="11_8g8mk"]
+[ext_resource type="Script" uid="uid://j8rqrq144ceb" path="res://Scripts/CurveEvents/MonsterStat.gd" id="11_seu67"]
 [ext_resource type="Curve" uid="uid://b0yhg7kci6v33" path="res://Resources/Curves/SatisfactionDecay/SatisfactionBaseDecayOverGrowthCurve.tres" id="11_w6l1r"]
 [ext_resource type="Resource" uid="uid://csl4c61dcbdj7" path="res://Resources/MonsterHealthStats/CleanlinessStat.tres" id="12_qnwef"]
 [ext_resource type="Curve" uid="uid://bq2vke86mq6cp" path="res://Resources/Curves/MoneyBaseOverGrowthCurve.tres" id="12_w6l1r"]
+[ext_resource type="Resource" uid="uid://cg84s46h2ag0p" path="res://Resources/MonsterRegularStats/SatisfactionStat.tres" id="12_yqlp8"]
 [ext_resource type="Resource" uid="uid://crpynnsbqt7uv" path="res://Resources/MonsterHealthStats/FunStat.tres" id="13_bpq11"]
 [ext_resource type="Resource" uid="uid://dkoglatjclycg" path="res://Resources/MonsterHealthStats/RestfulnessStat.tres" id="14_65ss1"]
 [ext_resource type="Script" uid="uid://bb633njvjx7iy" path="res://Scripts/UI/MonsterStatsUI.gd" id="20_65ss1"]
 [ext_resource type="Curve" uid="uid://fpqxbvute8xe" path="res://Resources/Curves/MoneyMultiplierOverSatisfaction.tres" id="21_65ss1"]
-[ext_resource type="Script" uid="uid://ckkf0u6bkhbd0" path="res://Scripts/UI/HealthStatUI.gd" id="21_bcjlv"]
+[ext_resource type="Script" uid="uid://ckkf0u6bkhbd0" path="res://Scripts/UI/MonsterStatUI.gd" id="21_bcjlv"]
 [ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="22_bcjlv"]
 [ext_resource type="Script" uid="uid://d0l678thp680y" path="res://Scripts/UI/ToolButtonUI.gd" id="22_islx7"]
 [ext_resource type="Script" uid="uid://my84no4r257k" path="res://Scripts/UI/ActionButtonsUI.gd" id="22_pox5h"]
 [ext_resource type="PackedScene" uid="uid://bypvjwsyd8k7d" path="res://Prefabs/tool_cooldown_bar.tscn" id="23_nxw12"]
+[ext_resource type="Script" uid="uid://cqvp0iwdhvele" path="res://Scripts/UI/MoneyUI.gd" id="24_yqlp8"]
 
 [node name="UiTestScene" type="Control" unique_id=898313410 node_paths=PackedStringArray("gameManager")]
 layout_mode = 3
@@ -37,7 +40,7 @@ grow_vertical = 2
 script = ExtResource("1_0mwnr")
 gameManager = NodePath("GameManager")
 
-[node name="GameManager" type="Node" parent="." unique_id=1979590018 node_paths=PackedStringArray("monster", "ActionButtonsUI")]
+[node name="GameManager" type="Node" parent="." unique_id=1979590018 node_paths=PackedStringArray("monster", "ToolButtonsUI", "MoneyDisplay")]
 script = ExtResource("2_dm71j")
 monster = NodePath("../Monster")
 MonsterStatTools = Dictionary[int, ExtResource("3_8g8mk")]({
@@ -46,7 +49,8 @@ MonsterStatTools = Dictionary[int, ExtResource("3_8g8mk")]({
 2: ExtResource("5_xujji"),
 3: ExtResource("6_jqxua")
 })
-ActionButtonsUI = NodePath("../ActionButtons")
+ToolButtonsUI = NodePath("../ActionButtons")
+MoneyDisplay = NodePath("../General Stats/Money")
 
 [node name="Background" type="TextureRect" parent="." unique_id=358605311]
 layout_mode = 0
@@ -63,6 +67,9 @@ offset_bottom = 674.0
 texture = ExtResource("1_cxmxh")
 script = ExtResource("3_bfblu")
 MonsterUI = NodePath("../Monster Stats")
+MonsterRegularStats = Dictionary[int, ExtResource("11_seu67")]({
+4: ExtResource("12_yqlp8")
+})
 MonsterHealthStats = Dictionary[int, ExtResource("10_ylxku")]({
 0: ExtResource("11_8g8mk"),
 1: ExtResource("12_qnwef"),
@@ -74,18 +81,19 @@ base_satisfaction_decay_over_growth_curve = ExtResource("11_w6l1r")
 base_money_over_growth_curve = ExtResource("12_w6l1r")
 money_boost_over_satisfaction_curve = ExtResource("21_65ss1")
 
-[node name="Monster Stats" type="Control" parent="." unique_id=1584084345 node_paths=PackedStringArray("MonsterHealthStatsUI")]
+[node name="Monster Stats" type="Control" parent="." unique_id=1584084345 node_paths=PackedStringArray("MonsterAllStatsUI")]
 anchors_preset = 0
 offset_left = 1265.0
 offset_top = 291.0
 offset_right = 1305.0
 offset_bottom = 331.0
 script = ExtResource("20_65ss1")
-MonsterHealthStatsUI = {
+MonsterAllStatsUI = {
 0: NodePath("Satiation"),
 1: NodePath("Cleanliness"),
 2: NodePath("Fun"),
-3: NodePath("Restfulness")
+3: NodePath("Restfulness"),
+4: NodePath("Satisfaction")
 }
 
 [node name="Growth" type="Label" parent="Monster Stats" unique_id=1048571904]
@@ -98,7 +106,7 @@ theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
 text = "Growth"
 
-[node name="Satisfaction" type="Label" parent="Monster Stats" unique_id=1308249245]
+[node name="Satisfaction" type="Label" parent="Monster Stats" unique_id=1308249245 node_paths=PackedStringArray("label", "number_pop_position")]
 layout_mode = 0
 offset_top = -105.0
 offset_right = 192.0
@@ -107,6 +115,18 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
 text = "Satisfaction"
+script = ExtResource("21_bcjlv")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
+
+[node name="PopPosition" type="Control" parent="Monster Stats/Satisfaction" unique_id=778076260]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
 
 [node name="Satiation" type="Label" parent="Monster Stats" unique_id=597627491 node_paths=PackedStringArray("label", "number_pop_position")]
 layout_mode = 0
@@ -204,7 +224,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Money" type="Label" parent="General Stats" unique_id=812125146]
+[node name="Money" type="Label" parent="General Stats" unique_id=812125146 node_paths=PackedStringArray("label", "number_pop_position")]
 layout_mode = 0
 offset_left = 645.0
 offset_top = 16.0
@@ -214,6 +234,19 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
 text = "Money"
+script = ExtResource("24_yqlp8")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
+
+[node name="PopPosition" type="Control" parent="General Stats/Money" unique_id=407546735]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+offset_transform_position = Vector2(51.81, 0)
 
 [node name="ActionButtons" type="Control" parent="." unique_id=759883427 node_paths=PackedStringArray("MonsterStatToolsUI")]
 anchors_preset = 0
