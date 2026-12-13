@@ -6,6 +6,9 @@ extends Resource
 @export var SATISFACTION_DECAY_CURVE_OVER_STAT : Curve
 @export var STARTING_VALUE : float = 100
 
+@export var WARNING_ZONE : int = 50
+@export var DANGER_ZONE : int = 20
+
 var current_value : float = 0
 
 func reset() -> void:
