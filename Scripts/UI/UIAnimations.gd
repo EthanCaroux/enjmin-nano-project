@@ -10,14 +10,14 @@ func display_number(value : int, position: Vector2):
 	
 	var color = Color.BLACK
 	if(value > 0):
-		color = Color.GREEN
+		color = Color.WEB_GREEN
 	if(value < 0):
 		color = Color.RED
 	
 	number.label_settings.font_color = color
-	number.label_settings.font_size = 18
+	number.label_settings.font_size = 20
 	number.label_settings.outline_color = Color.WHITE
-	number.label_settings.outline_size = 2
+	number.label_settings.outline_size = 5
 	
 	call_deferred("add_child", number)
 	
