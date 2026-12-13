@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://flp5s82xsvmt"]
 
-[ext_resource type="Script" uid="uid://bsu2ly8pchkd3" path="res://Scripts/DebugUI.gd" id="1_0mwnr"]
+[ext_resource type="Script" uid="uid://bsu2ly8pchkd3" path="res://Scripts/UI/DebugUI.gd" id="1_0mwnr"]
 [ext_resource type="Texture2D" uid="uid://borhc31ykqrmx" path="res://Visuals/icon.svg" id="1_cxmxh"]
 [ext_resource type="Script" uid="uid://c3wqle8qxw3m4" path="res://Scripts/Incremental/GameManager.gd" id="2_dm71j"]
 [ext_resource type="Script" uid="uid://cq412m1wlkw46" path="res://Scripts/Tool.gd" id="3_8g8mk"]
@@ -11,15 +11,23 @@
 [ext_resource type="Resource" uid="uid://cypm65tys562" path="res://Resources/Tools/BaseRestTool.tres" id="6_jqxua"]
 [ext_resource type="Texture2D" uid="uid://bpt2x4d48s11t" path="res://Visuals/NanoGroupe5-Canva-PresentationDay1-v1.png" id="7_oylfw"]
 [ext_resource type="Curve" uid="uid://d177j2h47hj8n" path="res://Resources/Curves/GrowthCurveOverTime.tres" id="10_ottc7"]
-[ext_resource type="Script" uid="uid://cmnk2j1jtv3y6" path="res://Scripts/CurveEvents/MonsterStat.gd" id="10_ylxku"]
+[ext_resource type="Script" uid="uid://cmnk2j1jtv3y6" path="res://Scripts/CurveEvents/MonsterHealthStat.gd" id="10_ylxku"]
 [ext_resource type="Resource" uid="uid://d02po047q5gim" path="res://Resources/MonsterHealthStats/SatiationStat.tres" id="11_8g8mk"]
+[ext_resource type="Script" uid="uid://j8rqrq144ceb" path="res://Scripts/CurveEvents/MonsterStat.gd" id="11_seu67"]
 [ext_resource type="Curve" uid="uid://b0yhg7kci6v33" path="res://Resources/Curves/SatisfactionDecay/SatisfactionBaseDecayOverGrowthCurve.tres" id="11_w6l1r"]
 [ext_resource type="Resource" uid="uid://csl4c61dcbdj7" path="res://Resources/MonsterHealthStats/CleanlinessStat.tres" id="12_qnwef"]
 [ext_resource type="Curve" uid="uid://bq2vke86mq6cp" path="res://Resources/Curves/MoneyBaseOverGrowthCurve.tres" id="12_w6l1r"]
+[ext_resource type="Resource" uid="uid://cg84s46h2ag0p" path="res://Resources/MonsterRegularStats/SatisfactionStat.tres" id="12_yqlp8"]
 [ext_resource type="Resource" uid="uid://crpynnsbqt7uv" path="res://Resources/MonsterHealthStats/FunStat.tres" id="13_bpq11"]
 [ext_resource type="Resource" uid="uid://dkoglatjclycg" path="res://Resources/MonsterHealthStats/RestfulnessStat.tres" id="14_65ss1"]
+[ext_resource type="Script" uid="uid://bb633njvjx7iy" path="res://Scripts/UI/MonsterStatsUI.gd" id="20_65ss1"]
 [ext_resource type="Curve" uid="uid://fpqxbvute8xe" path="res://Resources/Curves/MoneyMultiplierOverSatisfaction.tres" id="21_65ss1"]
-[ext_resource type="Script" uid="uid://c3eox3rdhralw" path="res://addons/fmod/AUDIOButtonPlay.gd" id="22_bcjlv"]
+[ext_resource type="Script" uid="uid://ckkf0u6bkhbd0" path="res://Scripts/UI/MonsterStatUI.gd" id="21_bcjlv"]
+[ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="22_bcjlv"]
+[ext_resource type="Script" uid="uid://d0l678thp680y" path="res://Scripts/UI/ToolButtonUI.gd" id="22_islx7"]
+[ext_resource type="Script" uid="uid://my84no4r257k" path="res://Scripts/UI/ActionButtonsUI.gd" id="22_pox5h"]
+[ext_resource type="PackedScene" uid="uid://bypvjwsyd8k7d" path="res://Prefabs/tool_cooldown_bar.tscn" id="23_nxw12"]
+[ext_resource type="Script" uid="uid://cqvp0iwdhvele" path="res://Scripts/UI/MoneyUI.gd" id="24_yqlp8"]
 
 [node name="UiTestScene" type="Control" unique_id=898313410 node_paths=PackedStringArray("gameManager")]
 layout_mode = 3
@@ -32,7 +40,7 @@ grow_vertical = 2
 script = ExtResource("1_0mwnr")
 gameManager = NodePath("GameManager")
 
-[node name="GameManager" type="Node" parent="." unique_id=1979590018 node_paths=PackedStringArray("monster")]
+[node name="GameManager" type="Node" parent="." unique_id=1979590018 node_paths=PackedStringArray("monster", "ToolButtonsUI", "MoneyDisplay")]
 script = ExtResource("2_dm71j")
 monster = NodePath("../Monster")
 MonsterStatTools = Dictionary[int, ExtResource("3_8g8mk")]({
@@ -41,6 +49,8 @@ MonsterStatTools = Dictionary[int, ExtResource("3_8g8mk")]({
 2: ExtResource("5_xujji"),
 3: ExtResource("6_jqxua")
 })
+ToolButtonsUI = NodePath("../ActionButtons")
+MoneyDisplay = NodePath("../General Stats/Money")
 
 [node name="Background" type="TextureRect" parent="." unique_id=358605311]
 layout_mode = 0
@@ -48,7 +58,7 @@ offset_right = 1598.0
 offset_bottom = 906.0
 texture = ExtResource("7_oylfw")
 
-[node name="Monster" type="TextureRect" parent="." unique_id=495093156]
+[node name="Monster" type="TextureRect" parent="." unique_id=495093156 node_paths=PackedStringArray("MonsterUI")]
 layout_mode = 0
 offset_left = 621.0
 offset_top = 268.0
@@ -56,6 +66,10 @@ offset_right = 1043.0
 offset_bottom = 674.0
 texture = ExtResource("1_cxmxh")
 script = ExtResource("3_bfblu")
+MonsterUI = NodePath("../Monster Stats")
+MonsterRegularStats = Dictionary[int, ExtResource("11_seu67")]({
+4: ExtResource("12_yqlp8")
+})
 MonsterHealthStats = Dictionary[int, ExtResource("10_ylxku")]({
 0: ExtResource("11_8g8mk"),
 1: ExtResource("12_qnwef"),
@@ -67,12 +81,20 @@ base_satisfaction_decay_over_growth_curve = ExtResource("11_w6l1r")
 base_money_over_growth_curve = ExtResource("12_w6l1r")
 money_boost_over_satisfaction_curve = ExtResource("21_65ss1")
 
-[node name="Monster Stats" type="Control" parent="." unique_id=1584084345]
+[node name="Monster Stats" type="Control" parent="." unique_id=1584084345 node_paths=PackedStringArray("MonsterAllStatsUI")]
 anchors_preset = 0
 offset_left = 1265.0
 offset_top = 291.0
 offset_right = 1305.0
 offset_bottom = 331.0
+script = ExtResource("20_65ss1")
+MonsterAllStatsUI = {
+0: NodePath("Satiation"),
+1: NodePath("Cleanliness"),
+2: NodePath("Fun"),
+3: NodePath("Restfulness"),
+4: NodePath("Satisfaction")
+}
 
 [node name="Growth" type="Label" parent="Monster Stats" unique_id=1048571904]
 layout_mode = 0
@@ -84,7 +106,7 @@ theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
 text = "Growth"
 
-[node name="Satisfaction" type="Label" parent="Monster Stats" unique_id=1308249245]
+[node name="Satisfaction" type="Label" parent="Monster Stats" unique_id=1308249245 node_paths=PackedStringArray("label", "number_pop_position")]
 layout_mode = 0
 offset_top = -105.0
 offset_right = 192.0
@@ -93,8 +115,20 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
 text = "Satisfaction"
+script = ExtResource("21_bcjlv")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
 
-[node name="Satiation" type="Label" parent="Monster Stats" unique_id=597627491]
+[node name="PopPosition" type="Control" parent="Monster Stats/Satisfaction" unique_id=778076260]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Satiation" type="Label" parent="Monster Stats" unique_id=597627491 node_paths=PackedStringArray("label", "number_pop_position")]
 layout_mode = 0
 offset_top = 19.0
 offset_right = 192.0
@@ -102,9 +136,21 @@ offset_bottom = 66.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
-text = "Satisfaction"
+text = "Satiation : 100"
+script = ExtResource("21_bcjlv")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
 
-[node name="Cleanliness" type="Label" parent="Monster Stats" unique_id=1565915127]
+[node name="PopPosition" type="Control" parent="Monster Stats/Satiation" unique_id=1902089517]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Cleanliness" type="Label" parent="Monster Stats" unique_id=1565915127 node_paths=PackedStringArray("label", "number_pop_position")]
 layout_mode = 0
 offset_top = 67.0
 offset_right = 192.0
@@ -112,9 +158,21 @@ offset_bottom = 114.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
-text = "Satisfaction"
+text = "Cleanliness : 100"
+script = ExtResource("21_bcjlv")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
 
-[node name="Fun" type="Label" parent="Monster Stats" unique_id=836474151]
+[node name="PopPosition" type="Control" parent="Monster Stats/Cleanliness" unique_id=1469819604]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Fun" type="Label" parent="Monster Stats" unique_id=836474151 node_paths=PackedStringArray("label", "number_pop_position")]
 layout_mode = 0
 offset_top = 107.0
 offset_right = 192.0
@@ -122,9 +180,23 @@ offset_bottom = 154.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
-text = "Satisfaction"
+text = "Fun : 100"
+script = ExtResource("21_bcjlv")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
 
-[node name="Restfulness" type="Label" parent="Monster Stats" unique_id=1643684263]
+[node name="PopPosition" type="Control" parent="Monster Stats/Fun" unique_id=1890416979]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -82.0
+offset_top = 4.0
+offset_right = -42.0
+offset_bottom = 44.0
+grow_horizontal = 0
+
+[node name="Restfulness" type="Label" parent="Monster Stats" unique_id=1643684263 node_paths=PackedStringArray("label", "number_pop_position")]
 layout_mode = 0
 offset_top = 150.0
 offset_right = 147.0
@@ -132,14 +204,27 @@ offset_bottom = 186.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
-text = "Satisfaction"
+text = "Restfulness : 95"
+script = ExtResource("21_bcjlv")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
+
+[node name="PopPosition" type="Control" parent="Monster Stats/Restfulness" unique_id=215870249]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+offset_transform_position = Vector2(51.81, 0)
 
 [node name="General Stats" type="Control" parent="." unique_id=2033401800]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Money" type="Label" parent="General Stats" unique_id=812125146]
+[node name="Money" type="Label" parent="General Stats" unique_id=812125146 node_paths=PackedStringArray("label", "number_pop_position")]
 layout_mode = 0
 offset_left = 645.0
 offset_top = 16.0
@@ -149,14 +234,34 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
 text = "Money"
+script = ExtResource("24_yqlp8")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
 
-[node name="ActionButtons" type="Control" parent="." unique_id=759883427]
+[node name="PopPosition" type="Control" parent="General Stats/Money" unique_id=407546735]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+offset_transform_position = Vector2(51.81, 0)
+
+[node name="ActionButtons" type="Control" parent="." unique_id=759883427 node_paths=PackedStringArray("MonsterStatToolsUI")]
 anchors_preset = 0
 offset_top = -191.0
 offset_right = 40.0
 offset_bottom = -151.0
+script = ExtResource("22_pox5h")
+MonsterStatToolsUI = {
+0: NodePath("FoodButton"),
+1: NodePath("CleanButton"),
+2: NodePath("FunButton"),
+3: NodePath("RestButton")
+}
 
-[node name="FoodButton" type="Button" parent="ActionButtons" unique_id=291494984]
+[node name="FoodButton" type="Button" parent="ActionButtons" unique_id=291494984 node_paths=PackedStringArray("cooldown_bar")]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 419.0
@@ -164,6 +269,11 @@ offset_right = 234.0
 offset_bottom = 543.0
 theme_override_font_sizes/font_size = 40
 text = "Food"
+script = ExtResource("22_islx7")
+cooldown_bar = NodePath("ToolCooldownBar")
+
+[node name="ToolCooldownBar" parent="ActionButtons/FoodButton" unique_id=1292087603 instance=ExtResource("23_nxw12")]
+layout_mode = 0
 
 [node name="ButtonAudio" type="Node3D" parent="ActionButtons/FoodButton" unique_id=916565878]
 script = ExtResource("22_bcjlv")
@@ -172,7 +282,7 @@ script = ExtResource("22_bcjlv")
 event_name = "event:/UI/Minigame/Feed"
 event_guid = "{eb9f4c4a-1a58-4e5a-b105-652f4fca4d2c}"
 
-[node name="CleanButton" type="Button" parent="ActionButtons" unique_id=1745024056]
+[node name="CleanButton" type="Button" parent="ActionButtons" unique_id=1745024056 node_paths=PackedStringArray("cooldown_bar")]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 556.0
@@ -180,6 +290,8 @@ offset_right = 234.0
 offset_bottom = 680.0
 theme_override_font_sizes/font_size = 40
 text = "Clean"
+script = ExtResource("22_islx7")
+cooldown_bar = NodePath("ToolCooldownBar")
 
 [node name="ButtonAudio" type="Node3D" parent="ActionButtons/CleanButton" unique_id=1973077875]
 script = ExtResource("22_bcjlv")
@@ -188,7 +300,10 @@ script = ExtResource("22_bcjlv")
 event_name = "event:/UI/Minigame/Clean"
 event_guid = "{2967376b-6915-4b52-aef2-984bb6538ef7}"
 
-[node name="FunButton" type="Button" parent="ActionButtons" unique_id=13054299]
+[node name="ToolCooldownBar" parent="ActionButtons/CleanButton" unique_id=703669663 instance=ExtResource("23_nxw12")]
+layout_mode = 0
+
+[node name="FunButton" type="Button" parent="ActionButtons" unique_id=13054299 node_paths=PackedStringArray("cooldown_bar")]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 696.0
@@ -197,6 +312,8 @@ offset_bottom = 820.0
 theme_override_font_sizes/font_size = 40
 text = "Fun
 "
+script = ExtResource("22_islx7")
+cooldown_bar = NodePath("ToolCooldownBar")
 
 [node name="ButtonAudio" type="Node3D" parent="ActionButtons/FunButton" unique_id=276380029]
 script = ExtResource("22_bcjlv")
@@ -205,7 +322,10 @@ script = ExtResource("22_bcjlv")
 event_name = "event:/UI/Minigame/Play"
 event_guid = "{946df4a3-3138-442d-a53f-27d91dc534b3}"
 
-[node name="RestButton" type="Button" parent="ActionButtons" unique_id=624648292]
+[node name="ToolCooldownBar" parent="ActionButtons/FunButton" unique_id=760234562 instance=ExtResource("23_nxw12")]
+layout_mode = 0
+
+[node name="RestButton" type="Button" parent="ActionButtons" unique_id=624648292 node_paths=PackedStringArray("cooldown_bar")]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 833.0
@@ -213,6 +333,8 @@ offset_right = 234.0
 offset_bottom = 957.0
 theme_override_font_sizes/font_size = 40
 text = "Rest"
+script = ExtResource("22_islx7")
+cooldown_bar = NodePath("ToolCooldownBar")
 
 [node name="ButtonAudio" type="Node3D" parent="ActionButtons/RestButton" unique_id=447403528]
 script = ExtResource("22_bcjlv")
@@ -220,6 +342,9 @@ script = ExtResource("22_bcjlv")
 [node name="Rest" type="FmodEventEmitter3D" parent="ActionButtons/RestButton/ButtonAudio" unique_id=971515544]
 event_name = "event:/UI/Minigame/Sleep"
 event_guid = "{b4fd4524-b8dc-4fa1-a4ee-903a60a6d5bf}"
+
+[node name="ToolCooldownBar" parent="ActionButtons/RestButton" unique_id=1792716869 instance=ExtResource("23_nxw12")]
+layout_mode = 0
 
 [node name="UpgradeButtons" type="Control" parent="." unique_id=789946759]
 anchors_preset = 0

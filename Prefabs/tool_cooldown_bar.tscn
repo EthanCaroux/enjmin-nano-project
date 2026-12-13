@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bypvjwsyd8k7d"]
+
+[ext_resource type="Texture2D" uid="uid://d0acooktq1xjm" path="res://Visuals/fullblack.png" id="1_o4j1p"]
+[ext_resource type="Texture2D" uid="uid://cgunpwx241gi0" path="res://Visuals/fullgreen.png" id="2_ifwg0"]
+
+[node name="ToolCooldownBar" type="TextureProgressBar" unique_id=1292087603]
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(2.05, 0.55)
+texture_under = ExtResource("1_o4j1p")
+texture_progress = ExtResource("2_ifwg0")
