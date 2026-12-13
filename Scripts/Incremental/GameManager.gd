@@ -29,9 +29,7 @@ func _process(delta: float) -> void:
 
 func gain_money(value : float) -> void :
 	money += value
-
-func lose_money(value : float) -> void :
-	money = maxf(money - value, 0)
+	money = maxf(money, 0)
 
 func use_tool(statAffected : Monster.MonsterStatType) -> void : 
 	var toolToUse = MonsterStatTools[statAffected]
@@ -43,5 +41,6 @@ func use_tool(statAffected : Monster.MonsterStatType) -> void :
 func upgrade_tool(statAffected : Monster.MonsterStatType) -> void : 
 	var toolToUse = MonsterStatTools[statAffected]
 	if(money >= toolToUse.UPGRADE_COST and toolToUse.TOOL_UPGRADE != null):
-		lose_money(toolToUse.UPGRADE_COST)
+		gain_money(-toolToUse.UPGRADE_COST)
 		toolToUse = toolToUse.TOOL_UPGRADE
+		

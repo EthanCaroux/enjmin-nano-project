@@ -104,7 +104,7 @@ theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
 text = "Satisfaction"
 
-[node name="Satiation" type="Label" parent="Monster Stats" unique_id=597627491 node_paths=PackedStringArray("label")]
+[node name="Satiation" type="Label" parent="Monster Stats" unique_id=597627491 node_paths=PackedStringArray("label", "number_pop_position")]
 layout_mode = 0
 offset_top = 19.0
 offset_right = 192.0
@@ -112,11 +112,21 @@ offset_bottom = 66.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
-text = "Satisfaction"
+text = "Satiation : 100"
 script = ExtResource("21_bcjlv")
 label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
 
-[node name="Cleanliness" type="Label" parent="Monster Stats" unique_id=1565915127 node_paths=PackedStringArray("label")]
+[node name="PopPosition" type="Control" parent="Monster Stats/Satiation" unique_id=1902089517]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Cleanliness" type="Label" parent="Monster Stats" unique_id=1565915127 node_paths=PackedStringArray("label", "number_pop_position")]
 layout_mode = 0
 offset_top = 67.0
 offset_right = 192.0
@@ -124,11 +134,21 @@ offset_bottom = 114.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
-text = "Satisfaction"
+text = "Cleanliness : 100"
 script = ExtResource("21_bcjlv")
 label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
 
-[node name="Fun" type="Label" parent="Monster Stats" unique_id=836474151 node_paths=PackedStringArray("label")]
+[node name="PopPosition" type="Control" parent="Monster Stats/Cleanliness" unique_id=1469819604]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Fun" type="Label" parent="Monster Stats" unique_id=836474151 node_paths=PackedStringArray("label", "number_pop_position")]
 layout_mode = 0
 offset_top = 107.0
 offset_right = 192.0
@@ -136,11 +156,23 @@ offset_bottom = 154.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
-text = "Satisfaction"
+text = "Fun : 100"
 script = ExtResource("21_bcjlv")
 label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
 
-[node name="Restfulness" type="Label" parent="Monster Stats" unique_id=1643684263 node_paths=PackedStringArray("label")]
+[node name="PopPosition" type="Control" parent="Monster Stats/Fun" unique_id=1890416979]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -82.0
+offset_top = 4.0
+offset_right = -42.0
+offset_bottom = 44.0
+grow_horizontal = 0
+
+[node name="Restfulness" type="Label" parent="Monster Stats" unique_id=1643684263 node_paths=PackedStringArray("label", "number_pop_position")]
 layout_mode = 0
 offset_top = 150.0
 offset_right = 147.0
@@ -148,9 +180,20 @@ offset_bottom = 186.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
-text = "Satisfaction"
+text = "Restfulness : 95"
 script = ExtResource("21_bcjlv")
 label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
+
+[node name="PopPosition" type="Control" parent="Monster Stats/Restfulness" unique_id=215870249]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+offset_transform_position = Vector2(51.81, 0)
 
 [node name="General Stats" type="Control" parent="." unique_id=2033401800]
 anchors_preset = 0

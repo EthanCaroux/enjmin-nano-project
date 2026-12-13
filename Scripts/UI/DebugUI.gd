@@ -7,8 +7,3 @@ func _process(delta: float) -> void:
 	$"Monster Stats/Growth".text = "Growth : %d" % gameManager.monster.growth
 	
 	$"General Stats/Money".text = "Money : %d" % gameManager.money
-	
-	monster_health_stats_state_feedback()
-
-func monster_health_stats_state_feedback() -> void:
-	pass
