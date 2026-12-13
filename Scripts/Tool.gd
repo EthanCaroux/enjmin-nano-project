@@ -11,9 +11,10 @@ var tool_timer : float = 0
 
 func _ready() -> void:
 	pass
-
-func _tick(delta : float) -> void:
-	tool_timer = maxf(tool_timer - delta, 0)
+	
+func _tick(delta: float) -> void:
+	if(tool_timer > 0):
+		tool_timer = maxf(tool_timer - delta, 0)
 
 func start_cooldown() -> void:
 	tool_timer = COOLDOWN

@@ -22,6 +22,9 @@
 [ext_resource type="Curve" uid="uid://fpqxbvute8xe" path="res://Resources/Curves/MoneyMultiplierOverSatisfaction.tres" id="21_65ss1"]
 [ext_resource type="Script" uid="uid://ckkf0u6bkhbd0" path="res://Scripts/UI/HealthStatUI.gd" id="21_bcjlv"]
 [ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="22_bcjlv"]
+[ext_resource type="Script" uid="uid://d0l678thp680y" path="res://Scripts/UI/ToolButtonUI.gd" id="22_islx7"]
+[ext_resource type="Script" uid="uid://my84no4r257k" path="res://Scripts/UI/ActionButtonsUI.gd" id="22_pox5h"]
+[ext_resource type="PackedScene" uid="uid://bypvjwsyd8k7d" path="res://Prefabs/tool_cooldown_bar.tscn" id="23_nxw12"]
 
 [node name="UiTestScene" type="Control" unique_id=898313410 node_paths=PackedStringArray("gameManager")]
 layout_mode = 3
@@ -34,7 +37,7 @@ grow_vertical = 2
 script = ExtResource("1_0mwnr")
 gameManager = NodePath("GameManager")
 
-[node name="GameManager" type="Node" parent="." unique_id=1979590018 node_paths=PackedStringArray("monster")]
+[node name="GameManager" type="Node" parent="." unique_id=1979590018 node_paths=PackedStringArray("monster", "ActionButtonsUI")]
 script = ExtResource("2_dm71j")
 monster = NodePath("../Monster")
 MonsterStatTools = Dictionary[int, ExtResource("3_8g8mk")]({
@@ -43,6 +46,7 @@ MonsterStatTools = Dictionary[int, ExtResource("3_8g8mk")]({
 2: ExtResource("5_xujji"),
 3: ExtResource("6_jqxua")
 })
+ActionButtonsUI = NodePath("../ActionButtons")
 
 [node name="Background" type="TextureRect" parent="." unique_id=358605311]
 layout_mode = 0
@@ -211,13 +215,20 @@ theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
 text = "Money"
 
-[node name="ActionButtons" type="Control" parent="." unique_id=759883427]
+[node name="ActionButtons" type="Control" parent="." unique_id=759883427 node_paths=PackedStringArray("MonsterStatToolsUI")]
 anchors_preset = 0
 offset_top = -191.0
 offset_right = 40.0
 offset_bottom = -151.0
+script = ExtResource("22_pox5h")
+MonsterStatToolsUI = {
+0: NodePath("FoodButton"),
+1: NodePath("CleanButton"),
+2: NodePath("FunButton"),
+3: NodePath("RestButton")
+}
 
-[node name="FoodButton" type="Button" parent="ActionButtons" unique_id=291494984]
+[node name="FoodButton" type="Button" parent="ActionButtons" unique_id=291494984 node_paths=PackedStringArray("cooldown_bar")]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 419.0
@@ -225,6 +236,11 @@ offset_right = 234.0
 offset_bottom = 543.0
 theme_override_font_sizes/font_size = 40
 text = "Food"
+script = ExtResource("22_islx7")
+cooldown_bar = NodePath("ToolCooldownBar")
+
+[node name="ToolCooldownBar" parent="ActionButtons/FoodButton" unique_id=1292087603 instance=ExtResource("23_nxw12")]
+layout_mode = 0
 
 [node name="ButtonAudio" type="Node3D" parent="ActionButtons/FoodButton" unique_id=916565878]
 script = ExtResource("22_bcjlv")
@@ -233,7 +249,7 @@ script = ExtResource("22_bcjlv")
 event_name = "event:/UI/Minigame/Feed"
 event_guid = "{eb9f4c4a-1a58-4e5a-b105-652f4fca4d2c}"
 
-[node name="CleanButton" type="Button" parent="ActionButtons" unique_id=1745024056]
+[node name="CleanButton" type="Button" parent="ActionButtons" unique_id=1745024056 node_paths=PackedStringArray("cooldown_bar")]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 556.0
@@ -241,6 +257,8 @@ offset_right = 234.0
 offset_bottom = 680.0
 theme_override_font_sizes/font_size = 40
 text = "Clean"
+script = ExtResource("22_islx7")
+cooldown_bar = NodePath("ToolCooldownBar")
 
 [node name="ButtonAudio" type="Node3D" parent="ActionButtons/CleanButton" unique_id=1973077875]
 script = ExtResource("22_bcjlv")
@@ -249,7 +267,10 @@ script = ExtResource("22_bcjlv")
 event_name = "event:/UI/Minigame/Clean"
 event_guid = "{2967376b-6915-4b52-aef2-984bb6538ef7}"
 
-[node name="FunButton" type="Button" parent="ActionButtons" unique_id=13054299]
+[node name="ToolCooldownBar" parent="ActionButtons/CleanButton" unique_id=703669663 instance=ExtResource("23_nxw12")]
+layout_mode = 0
+
+[node name="FunButton" type="Button" parent="ActionButtons" unique_id=13054299 node_paths=PackedStringArray("cooldown_bar")]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 696.0
@@ -258,6 +279,8 @@ offset_bottom = 820.0
 theme_override_font_sizes/font_size = 40
 text = "Fun
 "
+script = ExtResource("22_islx7")
+cooldown_bar = NodePath("ToolCooldownBar")
 
 [node name="ButtonAudio" type="Node3D" parent="ActionButtons/FunButton" unique_id=276380029]
 script = ExtResource("22_bcjlv")
@@ -266,7 +289,10 @@ script = ExtResource("22_bcjlv")
 event_name = "event:/UI/Minigame/Play"
 event_guid = "{946df4a3-3138-442d-a53f-27d91dc534b3}"
 
-[node name="RestButton" type="Button" parent="ActionButtons" unique_id=624648292]
+[node name="ToolCooldownBar" parent="ActionButtons/FunButton" unique_id=760234562 instance=ExtResource("23_nxw12")]
+layout_mode = 0
+
+[node name="RestButton" type="Button" parent="ActionButtons" unique_id=624648292 node_paths=PackedStringArray("cooldown_bar")]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 833.0
@@ -274,6 +300,8 @@ offset_right = 234.0
 offset_bottom = 957.0
 theme_override_font_sizes/font_size = 40
 text = "Rest"
+script = ExtResource("22_islx7")
+cooldown_bar = NodePath("ToolCooldownBar")
 
 [node name="ButtonAudio" type="Node3D" parent="ActionButtons/RestButton" unique_id=447403528]
 script = ExtResource("22_bcjlv")
@@ -281,6 +309,9 @@ script = ExtResource("22_bcjlv")
 [node name="Rest" type="FmodEventEmitter3D" parent="ActionButtons/RestButton/ButtonAudio" unique_id=971515544]
 event_name = "event:/UI/Minigame/Sleep"
 event_guid = "{b4fd4524-b8dc-4fa1-a4ee-903a60a6d5bf}"
+
+[node name="ToolCooldownBar" parent="ActionButtons/RestButton" unique_id=1792716869 instance=ExtResource("23_nxw12")]
+layout_mode = 0
 
 [node name="UpgradeButtons" type="Control" parent="." unique_id=789946759]
 anchors_preset = 0
