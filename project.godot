@@ -23,6 +23,7 @@ config/icon="res://Visuals/icon.svg"
 [autoload]
 
 FmodManager="*uid://cds10pm7hwn3p"
+UiAnimations="*uid://cxvlprr6uyofg"
 
 [display]
 
