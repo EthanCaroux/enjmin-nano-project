@@ -50,5 +50,6 @@ func upgrade_tool(statAffected : Monster.MonsterStatType) -> void :
 	var toolToUse = MonsterStatTools[statAffected]
 	if(money >= toolToUse.UPGRADE_COST and toolToUse.TOOL_UPGRADE != null):
 		gain_money(-toolToUse.UPGRADE_COST)
-		toolToUse = toolToUse.TOOL_UPGRADE
+		MonsterStatTools[statAffected] = toolToUse.TOOL_UPGRADE
+		ToolButtonsUI.update(statAffected,toolToUse.TOOL_UPGRADE)
 		
