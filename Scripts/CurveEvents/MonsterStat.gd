@@ -12,7 +12,6 @@ func reset() -> void:
 	current_value = STARTING_VALUE
 
 func _tick(offset : float) -> void:
-	print_debug("bad call")
 	decay(offset)
 	
 func decay(offset : float) -> void:
