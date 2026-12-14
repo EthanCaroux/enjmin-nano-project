@@ -27,8 +27,8 @@ UiAnimations="*uid://cxvlprr6uyofg"
 
 [display]
 
-window/size/viewport_width=1600
-window/size/viewport_height=900
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 window/size/resizable=false
 window/size/borderless=true
 window/stretch/mode="canvas_items"

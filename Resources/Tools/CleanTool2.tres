@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_n2nna")
+NAME = "CleanTool2"
 VALUE = 40.0
 MONEY_GENERATED = 30.0
 COOLDOWN = 3.0
