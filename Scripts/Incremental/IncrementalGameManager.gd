@@ -1,5 +1,5 @@
 # GameManager.gd
-class_name GameManager
+class_name IncrementalGameManager
 extends Node
 
 var money : float = 0
@@ -8,10 +8,16 @@ var money : float = 0
 var tick_timer : float
 @export var tick_cooldown : float = 1
 
+#Items
+var StationaryItems : Array[StationaryBuffItem]
+
 #Tools
 @export var MonsterStatTools: Dictionary[Monster.MonsterStatType, Tool]
-@export var ToolButtonsUI : ActionButtonsUI
 
+
+@export_group("UI Elements")
+@export var ToolButtonsUI : ActionButtonsUI
+@export var ItemsObtainedUI : ItemsDisplayUI
 @export var MoneyDisplay : MoneyUI
 
 # Called when the node enters the scene tree for the first time.
@@ -29,9 +35,15 @@ func _process(delta: float) -> void:
 	tick_timer = maxf(tick_timer - delta, 0)
 	
 	if(tick_timer <= 0):
+		use_stationary_items(tick_cooldown)
+		gain_money(monster.get_money_value())
+		
 		monster._tick(tick_cooldown)
 		
-		gain_money(monster.get_money_value())
+		
+		
+		
+		
 		MoneyDisplay._tick(tick_cooldown,money)
 		tick_timer = tick_cooldown
 
@@ -53,3 +65,17 @@ func upgrade_tool(statAffected : Monster.MonsterStatType) -> void :
 		MonsterStatTools[statAffected] = toolToUse.TOOL_UPGRADE
 		ToolButtonsUI.update(statAffected,toolToUse.TOOL_UPGRADE)
 		
+func use_stationary_items(delta : float) -> void:
+	for item in StationaryItems:
+		item._tick(delta)
+		print_debug("do we have any")
+		if(item.ready_to_use()):
+			print_debug("are we even using it")
+			gain_money(item.MONEY_GENERATED_PER_COOLDOWN)
+			monster.get_stat_by_type(item.STAT_TO_AFFECT).add(item.VALUE_TO_ADD)
+			item.start_cooldown()
+			
+func add_stationary_item(item : StationaryBuffItem) -> void:
+	StationaryItems.append(item)
+	ItemsObtainedUI.assign_item(item, StationaryItems.size() - 1)
+	item.start_cooldown()

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bsu2ly8pchkd3" path="res://Scripts/UI/DebugUI.gd" id="1_0mwnr"]
 [ext_resource type="Texture2D" uid="uid://borhc31ykqrmx" path="res://Visuals/icon.svg" id="1_cxmxh"]
-[ext_resource type="Script" uid="uid://c3wqle8qxw3m4" path="res://Scripts/Incremental/GameManager.gd" id="2_dm71j"]
+[ext_resource type="Script" uid="uid://c3wqle8qxw3m4" path="res://Scripts/Incremental/IncrementalGameManager.gd" id="2_dm71j"]
 [ext_resource type="Script" uid="uid://cq412m1wlkw46" path="res://Scripts/Tool.gd" id="3_8g8mk"]
 [ext_resource type="Script" uid="uid://dagt88wxtrl7l" path="res://Scripts/Monster/Monster.gd" id="3_bfblu"]
 [ext_resource type="Resource" uid="uid://3uydebteb78r" path="res://Resources/Tools/BaseFoodTool.tres" id="3_s0d4v"]
@@ -24,10 +24,15 @@
 [ext_resource type="Curve" uid="uid://fpqxbvute8xe" path="res://Resources/Curves/MoneyMultiplierOverSatisfaction.tres" id="21_65ss1"]
 [ext_resource type="Script" uid="uid://ckkf0u6bkhbd0" path="res://Scripts/UI/MonsterStatUI.gd" id="21_bcjlv"]
 [ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="22_bcjlv"]
+[ext_resource type="Script" uid="uid://djkyb0p2mu2t8" path="res://Scripts/UI/ItemsDisplayUI.gd" id="22_bpsyq"]
 [ext_resource type="Script" uid="uid://d0l678thp680y" path="res://Scripts/UI/ToolButtonUI.gd" id="22_islx7"]
 [ext_resource type="Script" uid="uid://my84no4r257k" path="res://Scripts/UI/ActionButtonsUI.gd" id="22_pox5h"]
 [ext_resource type="PackedScene" uid="uid://bypvjwsyd8k7d" path="res://Prefabs/tool_cooldown_bar.tscn" id="23_nxw12"]
 [ext_resource type="Script" uid="uid://cqvp0iwdhvele" path="res://Scripts/UI/MoneyUI.gd" id="24_yqlp8"]
+[ext_resource type="Script" uid="uid://cc8t2iwhfcmfw" path="res://Scripts/Incremental/Shop.gd" id="29_tfljs"]
+[ext_resource type="Script" uid="uid://chkv3wx6i0tcc" path="res://Scripts/Incremental/StationaryBuffItem.gd" id="30_c5qls"]
+[ext_resource type="Resource" uid="uid://bqtc1o03eu1py" path="res://Resources/StationaryItems/TestFoodItem.tres" id="31_bpsyq"]
+[ext_resource type="Script" uid="uid://c11egj43a6c8x" path="res://Scripts/UI/ShopUI.gd" id="32_c5qls"]
 
 [node name="UiTestScene" type="Control" unique_id=898313410 node_paths=PackedStringArray("gameManager")]
 layout_mode = 3
@@ -40,7 +45,7 @@ grow_vertical = 2
 script = ExtResource("1_0mwnr")
 gameManager = NodePath("GameManager")
 
-[node name="GameManager" type="Node" parent="." unique_id=1979590018 node_paths=PackedStringArray("monster", "ToolButtonsUI", "MoneyDisplay")]
+[node name="GameManager" type="Node" parent="." unique_id=1979590018 node_paths=PackedStringArray("monster", "ToolButtonsUI", "ItemsObtainedUI", "MoneyDisplay")]
 script = ExtResource("2_dm71j")
 monster = NodePath("../Monster")
 MonsterStatTools = Dictionary[int, ExtResource("3_8g8mk")]({
@@ -50,6 +55,7 @@ MonsterStatTools = Dictionary[int, ExtResource("3_8g8mk")]({
 3: ExtResource("6_jqxua")
 })
 ToolButtonsUI = NodePath("../ActionButtons")
+ItemsObtainedUI = NodePath("../ItemsDisplayed")
 MoneyDisplay = NodePath("../General Stats/Money")
 
 [node name="Background" type="TextureRect" parent="." unique_id=358605311]
@@ -80,6 +86,55 @@ growth_over_time_curve = ExtResource("10_ottc7")
 base_satisfaction_decay_over_growth_curve = ExtResource("11_w6l1r")
 base_money_over_growth_curve = ExtResource("12_w6l1r")
 money_boost_over_satisfaction_curve = ExtResource("21_65ss1")
+
+[node name="ItemsDisplayed" type="Control" parent="." unique_id=2140309096 node_paths=PackedStringArray("displayLabels")]
+anchors_preset = 0
+offset_top = 6.0
+offset_right = 40.0
+offset_bottom = 46.0
+script = ExtResource("22_bpsyq")
+displayLabels = [NodePath("ItemObtained1"), NodePath("ItemObtained2"), NodePath("ItemObtained3")]
+
+[node name="Items" type="Label" parent="ItemsDisplayed" unique_id=1123528162]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 55.0
+offset_right = 1273.0
+offset_bottom = 125.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "Items Obtained:"
+
+[node name="ItemObtained1" type="Label" parent="ItemsDisplayed" unique_id=2013346147]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 94.0
+offset_right = 1273.0
+offset_bottom = 164.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained2" type="Label" parent="ItemsDisplayed" unique_id=375132130]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 133.0
+offset_right = 1273.0
+offset_bottom = 203.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained3" type="Label" parent="ItemsDisplayed" unique_id=2056642539]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 166.0
+offset_right = 1273.0
+offset_bottom = 236.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
 
 [node name="Monster Stats" type="Control" parent="." unique_id=1584084345 node_paths=PackedStringArray("MonsterAllStatsUI")]
 anchors_preset = 0
@@ -417,6 +472,60 @@ script = ExtResource("22_bcjlv")
 event_name = "event:/UI/Minigame/BuyUpgrade"
 event_guid = "{8aa84855-4277-44e4-9bd9-8b27a8d17f1c}"
 
+[node name="ShopButtons" type="Control" parent="." unique_id=2003257677]
+anchors_preset = 0
+offset_top = 6.0
+offset_right = 40.0
+offset_bottom = 46.0
+
+[node name="ShopButton" type="Button" parent="ShopButtons" unique_id=1359634005]
+layout_mode = 0
+offset_left = 1263.0
+offset_top = 532.0
+offset_right = 1541.0
+offset_bottom = 656.0
+theme_override_font_sizes/font_size = 40
+text = "Shop"
+
+[node name="Shop" type="Control" parent="ShopButtons" unique_id=1695050834 node_paths=PackedStringArray("incrementalGameManager")]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("29_tfljs")
+incrementalGameManager = NodePath("../../GameManager")
+ITEMS_ON_SALE = Array[ExtResource("30_c5qls")]([ExtResource("31_bpsyq")])
+
+[node name="ShopDisplay" type="Control" parent="ShopButtons/Shop" unique_id=707489345]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("32_c5qls")
+
+[node name="Background" type="TextureRect" parent="ShopButtons/Shop/ShopDisplay" unique_id=997687323]
+layout_mode = 0
+offset_right = 1598.0
+offset_bottom = 906.0
+texture = ExtResource("1_cxmxh")
+
+[node name="BuyItemButton" type="Button" parent="ShopButtons/Shop/ShopDisplay" unique_id=630079523]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 657.0
+offset_right = 431.0
+offset_bottom = 816.0
+theme_override_font_sizes/font_size = 40
+text = "ItemToBuy"
+
+[node name="BackButton" type="Button" parent="ShopButtons/Shop/ShopDisplay" unique_id=691172343]
+layout_mode = 0
+offset_left = 1195.0
+offset_top = 41.0
+offset_right = 1563.0
+offset_bottom = 200.0
+theme_override_font_sizes/font_size = 40
+text = "Back To Tama"
+
 [node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=768391616]
 bank_paths = ["res://Audio/FMODBanks/Desktop/Master.bank"]
 
@@ -463,3 +572,6 @@ event_guid = "{10b0e790-5c77-4497-bd95-58a0baf14188}"
 [connection signal="pressed" from="UpgradeButtons/UpgradeCleanButton" to="GameManager" method="upgrade_tool" binds= [1]]
 [connection signal="pressed" from="UpgradeButtons/UpgradeFunButton" to="GameManager" method="upgrade_tool" binds= [2]]
 [connection signal="pressed" from="UpgradeButtons/UpgradeRestButton" to="GameManager" method="upgrade_tool" binds= [3]]
+[connection signal="pressed" from="ShopButtons/ShopButton" to="ShopButtons/Shop/ShopDisplay" method="_on_back_button_pressed"]
+[connection signal="pressed" from="ShopButtons/Shop/ShopDisplay/BuyItemButton" to="ShopButtons/Shop" method="try_buy_item" binds= [0]]
+[connection signal="pressed" from="ShopButtons/Shop/ShopDisplay/BackButton" to="ShopButtons/Shop/ShopDisplay" method="_on_back_button_pressed"]

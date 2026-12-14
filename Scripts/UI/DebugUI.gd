@@ -1,6 +1,6 @@
 extends Control
 
-@export var gameManager : GameManager
+@export var gameManager : IncrementalGameManager
 
 func _process(delta: float) -> void:
 	#$"Monster Stats/Satisfaction".text = "Satisfaction : %d" % gameManager.monster.satisfaction
