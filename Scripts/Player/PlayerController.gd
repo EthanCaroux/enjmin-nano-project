@@ -1,16 +1,23 @@
 extends Camera3D
 
+class_name PlayerController
+
 enum TouchedEdge {
 	NONE,
 	LEFT,
 	RIGHT
 }
 
+@export var playerHUD : PlayerHUD
+
+@export_category("Mouse")
 @export_range(25, 500, 5) var mouse_screen_border_size : int  = 100
-@export_range(0.5, 50, 0.5) var lerp_speed : float = 10
+
+@export_category("Camera")
+@export_range(0.5, 50, 0.5) var camera_lerp_speed : float = 10
+@export var camera_default_position : int
+@export var camera_wrap_around : bool
 @export var camera_positions : Array[Node3D]
-@export var default_camera_position : int
-@export var wrap_around : bool
 
 var current_camera_position : int
 var viewport_size : Vector2
@@ -19,7 +26,7 @@ var last_touched_edge : TouchedEdge
 func _ready() -> void:
 	Input.set_use_accumulated_input(false)
 	viewport_size = get_viewport().get_visible_rect().size
-	current_camera_position = clampi(default_camera_position, 0, camera_positions.size()-1)
+	current_camera_position = clampi(camera_default_position, 0, camera_positions.size()-1)
 
 func _unhandled_input(event) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
@@ -48,7 +55,7 @@ func _process(delta : float) -> void:
 
 func update_camera(delta : float) -> void:
 	var target : Node3D = camera_positions[current_camera_position] 
-	var weight : float = clampf(delta * lerp_speed, 0.0, 1.0)
+	var weight : float = clampf(delta * camera_lerp_speed, 0.0, 1.0)
 	transform = transform.interpolate_with(target.transform, weight)
 
 func on_touched_edge(touched_edge: TouchedEdge) -> void:
@@ -57,7 +64,7 @@ func on_touched_edge(touched_edge: TouchedEdge) -> void:
 		return
 
 	# Adding size before the modulo keeps the result positive when going below 0
-	if wrap_around:
+	if camera_wrap_around:
 		if touched_edge == TouchedEdge.LEFT:
 			current_camera_position = (current_camera_position - 1 + size) % size
 		elif touched_edge == TouchedEdge.RIGHT:
@@ -67,6 +74,11 @@ func on_touched_edge(touched_edge: TouchedEdge) -> void:
 			current_camera_position = clampi(current_camera_position - 1, 0, size-1)
 		elif touched_edge == TouchedEdge.RIGHT:
 			current_camera_position = clampi(current_camera_position + 1, 0, size-1)
+		
+		# Update HUD to reflect
+		var visible_left : bool = current_camera_position > 0
+		var visible_right : bool = current_camera_position < size-1
+		playerHUD.update_edges_available(visible_left, visible_right)
 	
 	last_touched_edge = touched_edge
 

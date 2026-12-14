@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://c5jewnyvlca7j" path="res://addons/godot-motion-blur/guertin/guertin_motion_blur.gd" id="5_r3nf5"]
 [ext_resource type="RDShaderFile" uid="uid://d0s5upcgm7r6l" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_tile_max_x.glsl" id="6_tsuf7"]
 [ext_resource type="RDShaderFile" uid="uid://ceetvitdbio4l" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_tile_max_y.glsl" id="7_8fo1w"]
+[ext_resource type="Script" uid="uid://cva718iewnn7s" path="res://Scripts/Player/PlayerHUD.gd" id="9_bjdcw"]
 
 [sub_resource type="CompositorEffect" id="CompositorEffect_pmmta"]
 resource_local_to_scene = false
@@ -25,30 +26,77 @@ metadata/_custom_type_script = "uid://c5jewnyvlca7j"
 [sub_resource type="Compositor" id="Compositor_wxcyd"]
 compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_pmmta")])
 
-[node name="PlayerController" type="Camera3D" unique_id=1407059981]
+[sub_resource type="LabelSettings" id="LabelSettings_3uc41"]
+font_size = 120
+font_color = Color(1, 1, 1, 0.05882353)
+
+[node name="PlayerController" type="Camera3D" unique_id=1407059981 node_paths=PackedStringArray("playerHUD")]
 transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.99999976, 0, 0, 0)
 compositor = SubResource("Compositor_wxcyd")
 fov = 60.0
 script = ExtResource("1_cs8a0")
-mouse_screen_border_size = 250
-lerp_speed = 5.0
-wrap_around = true
+playerHUD = NodePath("PlayerHUD")
+mouse_screen_border_size = 275
 
-[node name="HUD" type="Control" parent="." unique_id=928942040]
-visible = false
+[node name="PlayerHUD" type="Control" parent="." unique_id=928942040 node_paths=PackedStringArray("mouse_edge_left", "mouse_edge_right")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("9_bjdcw")
+mouse_edge_left = NodePath("MouseEdge_Left")
+mouse_edge_right = NodePath("MouseEdge_Right")
 
-[node name="ColorRect" type="ColorRect" parent="HUD" unique_id=313151268]
+[node name="MouseEdge_Left" type="ColorRect" parent="PlayerHUD" unique_id=313151268]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
-offset_left = 50.0
-offset_top = 50.0
-offset_right = 300.0
-offset_bottom = -50.0
+offset_left = 25.0
+offset_top = 25.0
+offset_right = 275.0
+offset_bottom = -25.0
 grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.05882353)
+
+[node name="ArrowLabel_Left" type="Label" parent="PlayerHUD/MouseEdge_Left" unique_id=1573561501]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "🢀"
+label_settings = SubResource("LabelSettings_3uc41")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MouseEdge_Right" type="ColorRect" parent="PlayerHUD" unique_id=1606491431]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -275.0
+offset_top = 25.0
+offset_right = -25.0
+offset_bottom = -25.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.05882353)
+
+[node name="ArrowLabel_Left2" type="Label" parent="PlayerHUD/MouseEdge_Right" unique_id=656965246]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "🢂"
+label_settings = SubResource("LabelSettings_3uc41")
+horizontal_alignment = 1
+vertical_alignment = 1
