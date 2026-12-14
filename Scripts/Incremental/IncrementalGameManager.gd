@@ -71,7 +71,12 @@ func start_tool(statAffected : Monster.MonsterStatType) -> void :
 
 func upgrade_tool(statAffected : Monster.MonsterStatType) -> void :
 	if(!MonsterStatTools.keys().has(statAffected)) :
-		return
+		if(statAffected == 3) :
+			if(money >= light_tool.UPGRADE_COST and light_tool.TOOL_UPGRADE != null):
+				gain_money(-light_tool.UPGRADE_COST)
+				light_tool = light_tool.TOOL_UPGRADE
+				LightToolDisplay.light = light_tool
+		
 	var toolToUse = MonsterStatTools[statAffected]
 	if(money >= toolToUse.UPGRADE_COST and toolToUse.TOOL_UPGRADE != null):
 		gain_money(-toolToUse.UPGRADE_COST)
