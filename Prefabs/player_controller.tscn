@@ -9,6 +9,7 @@
 [ext_resource type="RDShaderFile" uid="uid://d0s5upcgm7r6l" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_tile_max_x.glsl" id="6_tsuf7"]
 [ext_resource type="RDShaderFile" uid="uid://ceetvitdbio4l" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_tile_max_y.glsl" id="7_8fo1w"]
 [ext_resource type="Script" uid="uid://cva718iewnn7s" path="res://Scripts/Player/PlayerHUD.gd" id="9_bjdcw"]
+[ext_resource type="Script" uid="uid://cpmshiqcpsqic" path="res://Scripts/Interactions/PlayerInteractor.gd" id="9_cb8ik"]
 
 [sub_resource type="CompositorEffect" id="CompositorEffect_pmmta"]
 resource_local_to_scene = false
@@ -38,6 +39,10 @@ script = ExtResource("1_cs8a0")
 playerHUD = NodePath("PlayerHUD")
 mouse_screen_border_size = 275
 sound_switchangle = NodePath("Sound/Event_SwitchAngle")
+
+[node name="PlayerInteractor" type="Node3D" parent="." unique_id=1381877545 node_paths=PackedStringArray("camera")]
+script = ExtResource("9_cb8ik")
+camera = NodePath("..")
 
 [node name="PlayerHUD" type="Control" parent="." unique_id=928942040 node_paths=PackedStringArray("mouse_edge_left", "mouse_edge_right")]
 layout_mode = 3
