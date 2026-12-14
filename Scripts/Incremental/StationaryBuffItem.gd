@@ -2,6 +2,7 @@ class_name StationaryBuffItem
 extends Resource
 
 @export var NAME : String
+@export var EFFECT : String
 @export var STAT_TO_AFFECT: Monster.MonsterStatType
 @export var COST : int = 20.0
 @export var VALUE_TO_ADD : float = 20.0

@@ -3,17 +3,15 @@ extends Node3D
 @export var camera : Camera3D
 var RAY_LENGTH : float = 1000
 
-func _ready() -> void:
-	pass
-
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		try_interact()
 
 func _process(delta: float) -> void:
-	pass
+	var result = probe()
+	change_cursor(result)
 
-func try_interact():
+func probe() -> Dictionary:
 	var space_state = get_world_3d().direct_space_state
 	var mousepos = get_viewport().get_mouse_position()
 
@@ -22,10 +20,16 @@ func try_interact():
 	var query = PhysicsRayQueryParameters3D.create(origin, end)
 	query.collide_with_areas = true
 
-	var result = space_state.intersect_ray(query)
-	if not result.is_empty():
-		var hit = result.collider
-		if hit is Interactable:
-			hit.interact()
-		
-		print("Hit: ", hit.name)
+	return space_state.intersect_ray(query)
+
+func change_cursor(result : Dictionary) -> void:
+	if not result.is_empty() and result.collider is Interactable:
+		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+	else:
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+
+func try_interact() -> void:
+	var result = probe()
+	if not result.is_empty() and result.collider is Interactable:
+		result.collider.interact()
+		print("Hit: ", result.collider.name)

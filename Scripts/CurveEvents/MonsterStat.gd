@@ -14,6 +14,7 @@ func reset() -> void:
 func _tick(offset : float) -> void:
 	print_debug("bad call")
 	decay(offset)
+	current_value = minf(current_value, 100)
 	
 func decay(offset : float) -> void:
 	current_value = maxf(current_value - offset, 0)

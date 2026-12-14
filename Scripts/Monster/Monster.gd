@@ -72,7 +72,7 @@ func _tick(delta : float) -> void:
 func tick_stats() -> void : 
 	for stat in MonsterHealthStats.values():
 		stat._tick(growth)
-	
+		
 	MonsterRegularStats[MonsterStatType.SATISFACTION]._tick(satisfaction_decay)
 
 func get_money_value() -> float :
