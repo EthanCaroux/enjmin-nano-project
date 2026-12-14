@@ -68,7 +68,7 @@ MonsterStatTools = Dictionary[int, ExtResource("3_8g8mk")]({
 })
 ToolButtonsUI = NodePath("../ActionButtons")
 ItemsObtainedUI = NodePath("../ItemsDisplayed")
-MoneyDisplay = NodePath("../General Stats/Money")
+MoneyDisplay = [NodePath("../General Stats/Money"), NodePath("../ShopButtons/Shop/ShopDisplay/Money")]
 LightToolDisplay = NodePath("../LightPanel")
 UpgradeButtonsDisplay = NodePath("../ShopButtons/Shop/ShopDisplay/UpgradeButtons")
 
@@ -525,12 +525,14 @@ visible = false
 layout_mode = 0
 
 [node name="ShopButtons" type="Control" parent="." unique_id=2003257677]
+z_index = 6
 anchors_preset = 0
 offset_top = 6.0
 offset_right = 40.0
 offset_bottom = 46.0
 
 [node name="ShopButton" type="Button" parent="ShopButtons" unique_id=1359634005]
+z_index = 6
 layout_mode = 0
 offset_left = 1263.0
 offset_top = 532.0
@@ -540,6 +542,7 @@ theme_override_font_sizes/font_size = 40
 text = "Shop"
 
 [node name="Shop" type="Control" parent="ShopButtons" unique_id=1695050834 node_paths=PackedStringArray("ShopDisplay", "incrementalGameManager")]
+z_index = 6
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -550,6 +553,7 @@ ITEMS_ON_SALE = Array[ExtResource("30_c5qls")]([ExtResource("31_bpsyq"), ExtReso
 
 [node name="ShopDisplay" type="Control" parent="ShopButtons/Shop" unique_id=707489345 node_paths=PackedStringArray("buttons")]
 visible = false
+z_index = 6
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -557,12 +561,14 @@ script = ExtResource("32_c5qls")
 buttons = [NodePath("BuyItemButton"), NodePath("BuyItemButton2"), NodePath("BuyItemButton3")]
 
 [node name="Background" type="TextureRect" parent="ShopButtons/Shop/ShopDisplay" unique_id=997687323]
+z_index = 6
 layout_mode = 0
 offset_right = 1598.0
 offset_bottom = 906.0
 texture = ExtResource("1_cxmxh")
 
 [node name="BuyItemButton" type="Button" parent="ShopButtons/Shop/ShopDisplay" unique_id=630079523]
+z_index = 6
 layout_mode = 0
 offset_left = 72.0
 offset_top = 91.0
@@ -575,6 +581,7 @@ Effect : Fun + 20.0 per tick"
 autowrap_mode = 2
 
 [node name="BuyItemButton2" type="Button" parent="ShopButtons/Shop/ShopDisplay" unique_id=309062045]
+z_index = 6
 layout_mode = 0
 offset_left = 72.0
 offset_top = 283.0
@@ -587,6 +594,7 @@ Effect : Fun + 20.0 per tick"
 autowrap_mode = 2
 
 [node name="BuyItemButton3" type="Button" parent="ShopButtons/Shop/ShopDisplay" unique_id=906887374]
+z_index = 6
 layout_mode = 0
 offset_left = 72.0
 offset_top = 475.0
@@ -599,6 +607,7 @@ Effect : Fun + 20.0 per tick"
 autowrap_mode = 2
 
 [node name="BackButton" type="Button" parent="ShopButtons/Shop/ShopDisplay" unique_id=691172343]
+z_index = 6
 layout_mode = 0
 offset_left = 1195.0
 offset_top = 41.0
@@ -608,6 +617,7 @@ theme_override_font_sizes/font_size = 40
 text = "Back To Tama"
 
 [node name="UpgradeButtons" type="Control" parent="ShopButtons/Shop/ShopDisplay" unique_id=789946759 node_paths=PackedStringArray("food_button", "clean_button", "fun_button", "rest_button")]
+z_index = 6
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -685,6 +695,31 @@ script = ExtResource("22_bcjlv")
 [node name="Upgrade" type="FmodEventEmitter3D" parent="ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeRestButton/ButtonAudio" unique_id=1291906161]
 event_name = "event:/UI/Minigame/BuyUpgrade"
 event_guid = "{8aa84855-4277-44e4-9bd9-8b27a8d17f1c}"
+
+[node name="Money" type="Label" parent="ShopButtons/Shop/ShopDisplay" unique_id=1021174944 node_paths=PackedStringArray("label", "number_pop_position")]
+z_index = 6
+layout_mode = 0
+offset_left = 727.0
+offset_top = 46.0
+offset_right = 874.0
+offset_bottom = 93.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "Money"
+script = ExtResource("24_yqlp8")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
+
+[node name="PopPosition" type="Control" parent="ShopButtons/Shop/ShopDisplay/Money" unique_id=2091042461]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+offset_transform_position = Vector2(51.81, 0)
 
 [node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=768391616]
 bank_paths = ["res://Audio/FMODBanks/Desktop/Master.bank"]

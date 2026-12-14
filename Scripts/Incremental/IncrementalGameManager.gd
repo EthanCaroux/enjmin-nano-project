@@ -19,7 +19,7 @@ var StationaryItems : Array[StationaryBuffItem]
 @export_group("UI Elements")
 @export var ToolButtonsUI : ActionButtonsUI
 @export var ItemsObtainedUI : ItemsDisplayUI
-@export var MoneyDisplay : MoneyUI
+@export var MoneyDisplay : Array[MoneyUI]
 @export var LightToolDisplay : LightUI
 @export var UpgradeButtonsDisplay : UpgradeButtonsUI
 
@@ -43,7 +43,8 @@ func _process(delta: float) -> void:
 		
 		monster._tick(tick_cooldown)
 		
-		MoneyDisplay._tick(tick_cooldown,money)
+		for moneyDisplay in MoneyDisplay :
+			moneyDisplay._tick(tick_cooldown,money)
 		tick_timer = tick_cooldown
 
 func gain_money(value : float) -> void :
@@ -70,7 +71,12 @@ func start_tool(statAffected : Monster.MonsterStatType) -> void :
 
 func upgrade_tool(statAffected : Monster.MonsterStatType) -> void :
 	if(!MonsterStatTools.keys().has(statAffected)) :
-		return
+		if(statAffected == 3) :
+			if(money >= light_tool.UPGRADE_COST and light_tool.TOOL_UPGRADE != null):
+				gain_money(-light_tool.UPGRADE_COST)
+				light_tool = light_tool.TOOL_UPGRADE
+				LightToolDisplay.light = light_tool
+		
 	var toolToUse = MonsterStatTools[statAffected]
 	if(money >= toolToUse.UPGRADE_COST and toolToUse.TOOL_UPGRADE != null):
 		gain_money(-toolToUse.UPGRADE_COST)
