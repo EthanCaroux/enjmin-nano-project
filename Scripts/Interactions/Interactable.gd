@@ -7,8 +7,13 @@ signal toggled_on
 signal toggled_off
 
 @export var active : bool
+var shows_interact_cursor = true
+var is_not_disableable : bool
 
 func interact():
+	if !active and is_not_disableable:
+		return
+	
 	active = !active
 	
 	interacted.emit()

@@ -6,4 +6,4 @@
 render_priority = 0
 shader = ExtResource("1_texad")
 shader_parameter/outline_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
-shader_parameter/thickness = 0.001
+shader_parameter/thickness = 0.002
