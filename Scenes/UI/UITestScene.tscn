@@ -87,6 +87,15 @@ base_satisfaction_decay_over_growth_curve = ExtResource("11_w6l1r")
 base_money_over_growth_curve = ExtResource("12_w6l1r")
 money_boost_over_satisfaction_curve = ExtResource("21_65ss1")
 
+[node name="TimerDisplay" type="Label" parent="." unique_id=1227903948]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 10.0
+offset_right = 327.0
+offset_bottom = 65.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+
 [node name="ItemsDisplayed" type="Control" parent="." unique_id=2140309096 node_paths=PackedStringArray("displayLabels")]
 anchors_preset = 0
 offset_top = 6.0
