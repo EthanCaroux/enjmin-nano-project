@@ -14,8 +14,8 @@ func _ready() -> void:
 	reset()
 	
 func reset() -> void:
-	tool_timer = 0
 	readyToUse = false
+	tool_timer = 0
 	
 func _tick(delta: float) -> void:
 	if(tool_timer > 0):
