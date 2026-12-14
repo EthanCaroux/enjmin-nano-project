@@ -19,7 +19,7 @@ var StationaryItems : Array[StationaryBuffItem]
 @export_group("UI Elements")
 @export var ToolButtonsUI : ActionButtonsUI
 @export var ItemsObtainedUI : ItemsDisplayUI
-@export var MoneyDisplay : MoneyUI
+@export var MoneyDisplay : Array[MoneyUI]
 @export var LightToolDisplay : LightUI
 @export var UpgradeButtonsDisplay : UpgradeButtonsUI
 
@@ -43,7 +43,8 @@ func _process(delta: float) -> void:
 		
 		monster._tick(tick_cooldown)
 		
-		MoneyDisplay._tick(tick_cooldown,money)
+		for moneyDisplay in MoneyDisplay :
+			moneyDisplay._tick(tick_cooldown,money)
 		tick_timer = tick_cooldown
 
 func gain_money(value : float) -> void :
