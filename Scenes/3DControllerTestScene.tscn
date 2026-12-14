@@ -2440,7 +2440,7 @@ ssao_intensity = 6.75
 [sub_resource type="Compositor" id="Compositor_cs8a0"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3r2g7"]
-size = Vector3(0.75, 0.75, 0.75)
+size = Vector3(0.5, 0.5, 0.5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_on7ma"]
 resource_name = "pull_chain_light_socket"
@@ -2642,7 +2642,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_n4d4e")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qmvrr"]
-size = Vector3(1.5, 1.5, 0.25)
+size = Vector3(1, 1.5, 0.25)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b2ehh"]
 resource_name = "Cube__0"
@@ -2998,7 +2998,7 @@ camera_positions = [NodePath("../CameraPositions/CamPosDoor"), NodePath("../Came
 [node name="Interactables" type="Node3D" parent="." unique_id=1123579132]
 
 [node name="Lightbulb" type="StaticBody3D" parent="Interactables" unique_id=1467244820 node_paths=PackedStringArray("light_source")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8375933, 0.32006598, 1.4782103)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8375933, 0.46582425, 1.4782103)
 script = ExtResource("44_q6vl4")
 light_source = NodePath("LightbulbLight")
 active = true
@@ -3008,17 +3008,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6115367, 0)
 shape = SubResource("BoxShape3D_3r2g7")
 
 [node name="pull_chain_light_socket" type="MeshInstance3D" parent="Interactables/Lightbulb/Model" unique_id=786508360]
-transform = Transform3D(2.7739325, 0, 0, 0, 2.7739325, 0, 0, 0, 2.7739325, 0, 0.325, 0)
+transform = Transform3D(2.7739325, 0, 0, 0, 2.7739325, 0, 0, 0, 2.7739325, 0, 0.18270707, 0)
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_mnumt")
 
 [node name="pull_chain_light_socket_chain" type="MeshInstance3D" parent="Interactables/Lightbulb/Model" unique_id=1843500543]
-transform = Transform3D(2.7739325, 0, 0, 0, 2.7739325, 0, 0, 0, 2.7739325, -0.09453025, 0.10679887, 0.014608383)
+transform = Transform3D(2.7739325, 0, 0, 0, 2.7739325, 0, 0, 0, 2.7739325, -0.094530225, -0.03549409, 0.014608383)
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_pkd5l")
 
 [node name="Roundcube" type="MeshInstance3D" parent="Interactables/Lightbulb/Model" unique_id=647918307]
-transform = Transform3D(-0.033974055, 0, -5.7830105e-16, 0, 0.033974055, 0, 5.7830105e-16, 0, -0.033974055, 0, 0.225, 0)
+transform = Transform3D(-0.033974055, 0, -5.7830105e-16, 0, 0.033974055, 0, 5.7830105e-16, 0, -0.033974055, 0, 0.08270693, 0)
 cast_shadow = 0
 ignore_occlusion_culling = true
 mesh = SubResource("ArrayMesh_i6h80")
