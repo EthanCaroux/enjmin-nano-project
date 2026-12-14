@@ -21,6 +21,7 @@ var StationaryItems : Array[StationaryBuffItem]
 @export var ItemsObtainedUI : ItemsDisplayUI
 @export var MoneyDisplay : MoneyUI
 @export var LightToolDisplay : LightUI
+@export var UpgradeButtonsDisplay : UpgradeButtonsUI
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -28,7 +29,7 @@ func _ready() -> void:
 	ToolButtonsUI.initialize_attributes(MonsterStatTools)
 	light_tool.cooldown = tick_cooldown
 	LightToolDisplay.light = light_tool
-	
+	UpgradeButtonsDisplay.initialize_attributes(light_tool,MonsterStatTools)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -67,7 +68,9 @@ func start_tool(statAffected : Monster.MonsterStatType) -> void :
 			if(toolToUse.tool_timer <= 0):
 				toolToUse.start_cooldown()
 
-func upgrade_tool(statAffected : Monster.MonsterStatType) -> void : 
+func upgrade_tool(statAffected : Monster.MonsterStatType) -> void :
+	if(!MonsterStatTools.keys().has(statAffected)) :
+		return
 	var toolToUse = MonsterStatTools[statAffected]
 	if(money >= toolToUse.UPGRADE_COST and toolToUse.TOOL_UPGRADE != null):
 		gain_money(-toolToUse.UPGRADE_COST)

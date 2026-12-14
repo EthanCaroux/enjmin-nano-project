@@ -35,6 +35,7 @@
 [ext_resource type="Script" uid="uid://chkv3wx6i0tcc" path="res://Scripts/Incremental/StationaryBuffItem.gd" id="30_c5qls"]
 [ext_resource type="Resource" uid="uid://bqtc1o03eu1py" path="res://Resources/StationaryItems/TestFoodItem.tres" id="31_bpsyq"]
 [ext_resource type="Script" uid="uid://c11egj43a6c8x" path="res://Scripts/UI/ShopUI.gd" id="32_c5qls"]
+[ext_resource type="Script" uid="uid://1gbjsjkcqgjs" path="res://Scenes/UI/UpgradeButtonsUI.gd" id="32_jomf7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kxuq"]
 bg_color = Color(0, 0, 0, 0.6156863)
@@ -54,7 +55,7 @@ grow_vertical = 2
 script = ExtResource("1_0mwnr")
 gameManager = NodePath("GameManager")
 
-[node name="GameManager" type="Node" parent="." unique_id=1979590018 node_paths=PackedStringArray("monster", "ToolButtonsUI", "ItemsObtainedUI", "MoneyDisplay", "LightToolDisplay")]
+[node name="GameManager" type="Node" parent="." unique_id=1979590018 node_paths=PackedStringArray("monster", "ToolButtonsUI", "ItemsObtainedUI", "MoneyDisplay", "LightToolDisplay", "UpgradeButtonsDisplay")]
 script = ExtResource("2_dm71j")
 monster = NodePath("../Monster")
 light_tool = ExtResource("3_7pplb")
@@ -67,6 +68,7 @@ ToolButtonsUI = NodePath("../ActionButtons")
 ItemsObtainedUI = NodePath("../ItemsDisplayed")
 MoneyDisplay = NodePath("../General Stats/Money")
 LightToolDisplay = NodePath("../LightPanel")
+UpgradeButtonsDisplay = NodePath("../UpgradeButtons")
 
 [node name="Background" type="TextureRect" parent="." unique_id=358605311]
 layout_mode = 0
@@ -429,11 +431,16 @@ event_guid = "{b4fd4524-b8dc-4fa1-a4ee-903a60a6d5bf}"
 visible = false
 layout_mode = 0
 
-[node name="UpgradeButtons" type="Control" parent="." unique_id=789946759]
+[node name="UpgradeButtons" type="Control" parent="." unique_id=789946759 node_paths=PackedStringArray("food_button", "clean_button", "fun_button", "rest_button")]
 anchors_preset = 0
 offset_top = 6.0
 offset_right = 40.0
 offset_bottom = 46.0
+script = ExtResource("32_jomf7")
+food_button = NodePath("UpgradeFoodButton")
+clean_button = NodePath("UpgradeCleanButton")
+fun_button = NodePath("UpgradeFunButton")
+rest_button = NodePath("UpgradeRestButton")
 
 [node name="UpgradeFoodButton" type="Button" parent="UpgradeButtons" unique_id=1898458930]
 layout_mode = 0
@@ -443,6 +450,7 @@ offset_right = 525.0
 offset_bottom = 852.0
 theme_override_font_sizes/font_size = 40
 text = "Upgrade Food"
+autowrap_mode = 2
 
 [node name="ButtonAudio" type="Node3D" parent="UpgradeButtons/UpgradeFoodButton" unique_id=953410245]
 script = ExtResource("22_bcjlv")
@@ -459,6 +467,7 @@ offset_right = 829.0
 offset_bottom = 852.0
 theme_override_font_sizes/font_size = 40
 text = "Upgrade Clean"
+autowrap_mode = 2
 
 [node name="ButtonAudio" type="Node3D" parent="UpgradeButtons/UpgradeCleanButton" unique_id=526731193]
 script = ExtResource("22_bcjlv")
@@ -476,6 +485,7 @@ offset_bottom = 852.0
 theme_override_font_sizes/font_size = 40
 text = "Upgrade Fun
 "
+autowrap_mode = 2
 
 [node name="ButtonAudio" type="Node3D" parent="UpgradeButtons/UpgradeFunButton" unique_id=568890192]
 script = ExtResource("22_bcjlv")
@@ -492,6 +502,7 @@ offset_right = 1411.0
 offset_bottom = 852.0
 theme_override_font_sizes/font_size = 40
 text = "Upgrade Rest"
+autowrap_mode = 2
 
 [node name="ButtonAudio" type="Node3D" parent="UpgradeButtons/UpgradeRestButton" unique_id=1579694927]
 script = ExtResource("22_bcjlv")

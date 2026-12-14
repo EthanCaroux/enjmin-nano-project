@@ -2,6 +2,7 @@
 class_name LightTool
 extends Resource
 
+@export var NAME : String
 @export var VALUE_PER_TICK : float = 20.0
 @export var MONEY_GENERATED_PER_TICK: float = 0.0
 @export var UPGRADE_COST: float = 100.0
