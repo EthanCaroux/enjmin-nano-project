@@ -2,6 +2,8 @@ class_name InteractableGameMonitor
 extends Interactable
 
 @export var player_controller : PlayerController
+@export var game_screen : Control
+@export var game_manager : IncrementalGameManager
 @export var model_outline : Node3D
 @export var model_normal : Node3D
 
@@ -17,7 +19,7 @@ func _on_toggled_on() -> void:
 func _on_toggled_off() -> void:
 	_apply_state()
 
-func _apply_state() -> void:
+func _apply_state() -> void:	
 	if !active:
 		player_controller.toggle_screen_mode(true)
 		is_not_disableable = true
@@ -25,13 +27,14 @@ func _apply_state() -> void:
 	_apply_visuals()
 
 func _on_screen_mode_toggled_off() -> void:
-	print("screen: signaled")
 	active = true
 	is_not_disableable = false
 	_apply_visuals()
 
 func _apply_visuals() -> void:
-	print("screen: apply visuals (", active, ")")
+	game_screen.visible = !active
+	# game_manager.set_process(!active)
+	
 	shows_interact_cursor = active
 	model_outline.visible = active
 	model_normal.visible = !active

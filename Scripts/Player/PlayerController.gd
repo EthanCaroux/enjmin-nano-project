@@ -39,6 +39,7 @@ func _ready() -> void:
 	Input.set_use_accumulated_input(false)
 	viewport_size = get_viewport().get_visible_rect().size
 	current_camera_position = clampi(camera_default_position, 0, camera_positions.size()-1)
+	current_camera_target = camera_positions[current_camera_position]
 
 func _unhandled_input(event) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
@@ -126,11 +127,9 @@ func toggle_screen_mode(active : bool):
 	if active:
 		current_camera_target = camera_position_screen
 		sound_zoom.play()
-		print("got IN screen")
 	else:
 		current_camera_target = camera_positions[camera_default_position]
 		sound_unzoom.play()
-		print("got out of screen")
 		screen_mode_toggled_off.emit()
 	
 	update_hud()

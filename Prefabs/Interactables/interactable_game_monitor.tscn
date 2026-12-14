@@ -2,10 +2,55 @@
 
 [ext_resource type="Script" uid="uid://d0peag61nnbey" path="res://Scripts/Interactions/InteractableGameMonitor.gd" id="1_4abhl"]
 [ext_resource type="Texture2D" uid="uid://rsh48bjn812o" path="res://Visuals/Room/NanoGroupe5-3DAsset-Background-Room-1_Black Plastic Color.jpg" id="2_u708h"]
+[ext_resource type="Script" uid="uid://bsu2ly8pchkd3" path="res://Scripts/UI/DebugUI.gd" id="2_vky0x"]
 [ext_resource type="Texture2D" uid="uid://bv76x5ukrvkhj" path="res://Visuals/Room/NanoGroupe5-3DAsset-Background-Room-1_Plastic Rough.png" id="3_b0ypl"]
+[ext_resource type="Script" uid="uid://c3wqle8qxw3m4" path="res://Scripts/Incremental/IncrementalGameManager.gd" id="3_v2svc"]
 [ext_resource type="Shader" uid="uid://ycv2rb4exlth" path="res://Scripts/outline.gdshader" id="4_6158j"]
+[ext_resource type="Resource" uid="uid://yd1ymjp6rkk3" path="res://Resources/Tools/LightTool1.tres" id="4_g4nri"]
 [ext_resource type="Texture2D" uid="uid://d25p3rqj5j3sm" path="res://Visuals/Room/NanoGroupe5-3DAsset-Background-Room-1_Plastic Normal.jpg" id="5_30j4x"]
+[ext_resource type="Script" uid="uid://cq412m1wlkw46" path="res://Scripts/Tool.gd" id="5_n3kid"]
+[ext_resource type="Resource" uid="uid://3uydebteb78r" path="res://Resources/Tools/BaseFoodTool.tres" id="6_5f0vn"]
 [ext_resource type="Texture2D" uid="uid://cyl21q5f21x0i" path="res://Visuals/Room/NanoGroupe5-3DAsset-Background-Room-1_Screen.png" id="6_mrcrs"]
+[ext_resource type="Resource" uid="uid://d338kxg3ynj2y" path="res://Resources/Tools/BaseCleanTool.tres" id="7_b2mv1"]
+[ext_resource type="Resource" uid="uid://b4dvftrrfiu5v" path="res://Resources/Tools/BaseFunTool.tres" id="8_e6111"]
+[ext_resource type="Texture2D" uid="uid://bpt2x4d48s11t" path="res://Visuals/NanoGroupe5-Canva-PresentationDay1-v1.png" id="9_lqeoq"]
+[ext_resource type="Texture2D" uid="uid://borhc31ykqrmx" path="res://Visuals/icon.svg" id="10_707pi"]
+[ext_resource type="Script" uid="uid://dagt88wxtrl7l" path="res://Scripts/Monster/Monster.gd" id="11_ma2ko"]
+[ext_resource type="Script" uid="uid://j8rqrq144ceb" path="res://Scripts/CurveEvents/MonsterStat.gd" id="12_3pv3k"]
+[ext_resource type="Resource" uid="uid://cg84s46h2ag0p" path="res://Resources/MonsterRegularStats/SatisfactionStat.tres" id="13_e2emk"]
+[ext_resource type="Script" uid="uid://cmnk2j1jtv3y6" path="res://Scripts/CurveEvents/MonsterHealthStat.gd" id="14_fpinm"]
+[ext_resource type="Resource" uid="uid://d02po047q5gim" path="res://Resources/MonsterHealthStats/SatiationStat.tres" id="15_clu0m"]
+[ext_resource type="Resource" uid="uid://csl4c61dcbdj7" path="res://Resources/MonsterHealthStats/CleanlinessStat.tres" id="16_jdt4o"]
+[ext_resource type="Resource" uid="uid://crpynnsbqt7uv" path="res://Resources/MonsterHealthStats/FunStat.tres" id="17_d0qi1"]
+[ext_resource type="Resource" uid="uid://dkoglatjclycg" path="res://Resources/MonsterHealthStats/RestfulnessStat.tres" id="18_0w2sv"]
+[ext_resource type="Curve" uid="uid://d177j2h47hj8n" path="res://Resources/Curves/GrowthCurveOverTime.tres" id="19_ytihs"]
+[ext_resource type="Curve" uid="uid://b0yhg7kci6v33" path="res://Resources/Curves/SatisfactionDecay/SatisfactionBaseDecayOverGrowthCurve.tres" id="20_7xug1"]
+[ext_resource type="Curve" uid="uid://bq2vke86mq6cp" path="res://Resources/Curves/MoneyBaseOverGrowthCurve.tres" id="21_fjcvu"]
+[ext_resource type="Curve" uid="uid://fpqxbvute8xe" path="res://Resources/Curves/MoneyMultiplierOverSatisfaction.tres" id="22_e1h1o"]
+[ext_resource type="Script" uid="uid://ypoxunfxau08" path="res://Scripts/UI/LightUI.gd" id="23_6t7uy"]
+[ext_resource type="Script" uid="uid://cnh1v3crwcdfv" path="res://Scripts/Incremental/Unclean/LightTool.gd" id="24_u5m5a"]
+[ext_resource type="Script" uid="uid://djkyb0p2mu2t8" path="res://Scripts/UI/ItemsDisplayUI.gd" id="25_tynsp"]
+[ext_resource type="Script" uid="uid://bb633njvjx7iy" path="res://Scripts/UI/MonsterStatsUI.gd" id="26_vcsy0"]
+[ext_resource type="Script" uid="uid://ckkf0u6bkhbd0" path="res://Scripts/UI/MonsterStatUI.gd" id="27_1ieqx"]
+[ext_resource type="Script" uid="uid://cqvp0iwdhvele" path="res://Scripts/UI/MoneyUI.gd" id="28_g2dxp"]
+[ext_resource type="Script" uid="uid://my84no4r257k" path="res://Scripts/UI/ActionButtonsUI.gd" id="29_1r7ft"]
+[ext_resource type="Script" uid="uid://d0l678thp680y" path="res://Scripts/UI/ToolButtonUI.gd" id="30_efr3v"]
+[ext_resource type="PackedScene" uid="uid://bypvjwsyd8k7d" path="res://Prefabs/tool_cooldown_bar.tscn" id="31_2yfa8"]
+[ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="32_nrm50"]
+[ext_resource type="Script" uid="uid://cc8t2iwhfcmfw" path="res://Scripts/Incremental/Shop.gd" id="33_aqt3y"]
+[ext_resource type="Script" uid="uid://chkv3wx6i0tcc" path="res://Scripts/Incremental/StationaryBuffItem.gd" id="34_htqq3"]
+[ext_resource type="Resource" uid="uid://bqtc1o03eu1py" path="res://Resources/StationaryItems/TestFoodItem.tres" id="35_clu6k"]
+[ext_resource type="Resource" uid="uid://bf47hhrodojxg" path="res://Resources/StationaryItems/TestCleanItem.tres" id="36_gwel4"]
+[ext_resource type="Resource" uid="uid://bwi5cnose3dkx" path="res://Resources/StationaryItems/TestFunItem.tres" id="37_jsho3"]
+[ext_resource type="Script" uid="uid://c11egj43a6c8x" path="res://Scripts/UI/ShopUI.gd" id="38_4y5lm"]
+[ext_resource type="Script" uid="uid://1gbjsjkcqgjs" path="res://Scenes/UI/UpgradeButtonsUI.gd" id="39_2d4gg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kxuq"]
+bg_color = Color(0, 0, 0, 0.6156863)
+
+[sub_resource type="Resource" id="Resource_7pplb"]
+script = ExtResource("24_u5m5a")
+metadata/_custom_type_script = "uid://cnh1v3crwcdfv"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_flw0w"]
 size = Vector3(1, 0.755, 0.25)
@@ -40,9 +85,8 @@ roughness = 0.45909092
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0588e"]
 resource_name = "Screen Final"
 cull_mode = 2
-albedo_texture = ExtResource("6_mrcrs")
+albedo_color = Color(0, 0, 0, 1)
 roughness = 0.14678898
-emission_enabled = true
 emission = Color(1, 1, 1, 1)
 emission_energy_multiplier = 0.22
 emission_operator = 1
@@ -234,13 +278,697 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_7vnpi")
 
-[node name="GameMonitor" type="StaticBody3D" unique_id=841829914 node_paths=PackedStringArray("playerController", "model_outline", "model_normal")]
+[node name="GameMonitor" type="StaticBody3D" unique_id=841829914 node_paths=PackedStringArray("game_screen", "game_manager", "model_outline", "model_normal")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65411055, 1.2093488, -2.1284642)
 script = ExtResource("1_4abhl")
-playerController = NodePath("")
+game_screen = NodePath("UiTestScene")
+game_manager = NodePath("UiTestScene/GameManager")
 model_outline = NodePath("Model/Monitor_Outline")
 model_normal = NodePath("Model/Monitor_Normal")
 active = true
+
+[node name="UiTestScene" type="Control" parent="." unique_id=898313410 node_paths=PackedStringArray("gameManager")]
+custom_maximum_size = Vector2(1600, 900)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 325.0
+offset_top = 60.0
+offset_right = 5.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.875, 0.875)
+script = ExtResource("2_vky0x")
+gameManager = NodePath("GameManager")
+
+[node name="GameManager" type="Node" parent="UiTestScene" unique_id=1979590018 node_paths=PackedStringArray("monster", "ToolButtonsUI", "ItemsObtainedUI", "MoneyDisplay", "LightToolDisplay", "UpgradeButtonsDisplay")]
+script = ExtResource("3_v2svc")
+monster = NodePath("../Monster")
+light_tool = ExtResource("4_g4nri")
+MonsterStatTools = Dictionary[int, ExtResource("5_n3kid")]({
+0: ExtResource("6_5f0vn"),
+1: ExtResource("7_b2mv1"),
+2: ExtResource("8_e6111")
+})
+ToolButtonsUI = NodePath("../ActionButtons")
+ItemsObtainedUI = NodePath("../ItemsDisplayed")
+MoneyDisplay = NodePath("../General Stats/Money")
+LightToolDisplay = NodePath("../LightPanel")
+UpgradeButtonsDisplay = NodePath("../ShopButtons/Shop/ShopDisplay/UpgradeButtons")
+
+[node name="Background" type="TextureRect" parent="UiTestScene" unique_id=358605311]
+layout_mode = 0
+offset_right = 1598.0
+offset_bottom = 906.0
+texture = ExtResource("9_lqeoq")
+
+[node name="Monster" type="TextureRect" parent="UiTestScene" unique_id=495093156 node_paths=PackedStringArray("MonsterUI")]
+layout_mode = 0
+offset_left = 621.0
+offset_top = 268.0
+offset_right = 1043.0
+offset_bottom = 674.0
+texture = ExtResource("10_707pi")
+script = ExtResource("11_ma2ko")
+MonsterUI = NodePath("../Monster Stats")
+MonsterRegularStats = Dictionary[int, ExtResource("12_3pv3k")]({
+4: ExtResource("13_e2emk")
+})
+MonsterHealthStats = Dictionary[int, ExtResource("14_fpinm")]({
+0: ExtResource("15_clu0m"),
+1: ExtResource("16_jdt4o"),
+2: ExtResource("17_d0qi1"),
+3: ExtResource("18_0w2sv")
+})
+growth_over_time_curve = ExtResource("19_ytihs")
+base_satisfaction_decay_over_growth_curve = ExtResource("20_7xug1")
+base_money_over_growth_curve = ExtResource("21_fjcvu")
+money_boost_over_satisfaction_curve = ExtResource("22_e1h1o")
+
+[node name="LightPanel" type="Panel" parent="UiTestScene" unique_id=1156087087 node_paths=PackedStringArray("lightpanel")]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(40.039997, 22.64)
+theme_override_styles/panel = SubResource("StyleBoxFlat_4kxuq")
+script = ExtResource("23_6t7uy")
+lightpanel = NodePath(".")
+light = SubResource("Resource_7pplb")
+
+[node name="TimerDisplay" type="Label" parent="UiTestScene" unique_id=1227903948]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 10.0
+offset_right = 327.0
+offset_bottom = 65.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+
+[node name="ItemsDisplayed" type="Control" parent="UiTestScene" unique_id=2140309096 node_paths=PackedStringArray("displayLabels")]
+anchors_preset = 0
+offset_top = 6.0
+offset_right = 40.0
+offset_bottom = 46.0
+script = ExtResource("25_tynsp")
+displayLabels = [NodePath("ItemObtained1"), NodePath("ItemObtained2"), NodePath("ItemObtained3"), NodePath("ItemObtained5"), NodePath("ItemObtained6"), NodePath("ItemObtained7"), NodePath("ItemObtained8"), NodePath("ItemObtained9"), NodePath("ItemObtained10"), NodePath("ItemObtained11"), NodePath("ItemObtained12"), NodePath("ItemObtained13")]
+
+[node name="Items" type="Label" parent="UiTestScene/ItemsDisplayed" unique_id=1123528162]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 55.0
+offset_right = 1273.0
+offset_bottom = 125.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "Items Obtained:"
+
+[node name="ItemObtained1" type="Label" parent="UiTestScene/ItemsDisplayed" unique_id=2013346147]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 94.0
+offset_right = 1273.0
+offset_bottom = 164.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained2" type="Label" parent="UiTestScene/ItemsDisplayed" unique_id=375132130]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 133.0
+offset_right = 1273.0
+offset_bottom = 203.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained3" type="Label" parent="UiTestScene/ItemsDisplayed" unique_id=2056642539]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 166.0
+offset_right = 1273.0
+offset_bottom = 236.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained5" type="Label" parent="UiTestScene/ItemsDisplayed" unique_id=1466593486]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 204.0
+offset_right = 1273.0
+offset_bottom = 274.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained6" type="Label" parent="UiTestScene/ItemsDisplayed" unique_id=456937689]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 235.0
+offset_right = 1273.0
+offset_bottom = 305.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained7" type="Label" parent="UiTestScene/ItemsDisplayed" unique_id=277745589]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 265.0
+offset_right = 1273.0
+offset_bottom = 335.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained8" type="Label" parent="UiTestScene/ItemsDisplayed" unique_id=1079422702]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 293.0
+offset_right = 1273.0
+offset_bottom = 363.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained9" type="Label" parent="UiTestScene/ItemsDisplayed" unique_id=2013639836]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 322.0
+offset_right = 1273.0
+offset_bottom = 392.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained10" type="Label" parent="UiTestScene/ItemsDisplayed" unique_id=1110987231]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 358.0
+offset_right = 1273.0
+offset_bottom = 428.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained11" type="Label" parent="UiTestScene/ItemsDisplayed" unique_id=2128811326]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 391.0
+offset_right = 1273.0
+offset_bottom = 461.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained12" type="Label" parent="UiTestScene/ItemsDisplayed" unique_id=1911464299]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 427.0
+offset_right = 1273.0
+offset_bottom = 497.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained13" type="Label" parent="UiTestScene/ItemsDisplayed" unique_id=1577411077]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 454.0
+offset_right = 1273.0
+offset_bottom = 524.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="Monster Stats" type="Control" parent="UiTestScene" unique_id=1584084345 node_paths=PackedStringArray("MonsterAllStatsUI")]
+anchors_preset = 0
+offset_left = 1265.0
+offset_top = 291.0
+offset_right = 1305.0
+offset_bottom = 331.0
+script = ExtResource("26_vcsy0")
+MonsterAllStatsUI = {
+0: NodePath("Satiation"),
+1: NodePath("Cleanliness"),
+2: NodePath("Fun"),
+3: NodePath("Restfulness"),
+4: NodePath("Satisfaction")
+}
+
+[node name="Growth" type="Label" parent="UiTestScene/Monster Stats" unique_id=1048571904]
+layout_mode = 0
+offset_top = -193.0
+offset_right = 123.0
+offset_bottom = -146.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "Growth"
+
+[node name="Satisfaction" type="Label" parent="UiTestScene/Monster Stats" unique_id=1308249245 node_paths=PackedStringArray("label", "number_pop_position")]
+layout_mode = 0
+offset_top = -26.0
+offset_right = 192.0
+offset_bottom = 21.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "Satisfaction"
+script = ExtResource("27_1ieqx")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
+
+[node name="PopPosition" type="Control" parent="UiTestScene/Monster Stats/Satisfaction" unique_id=778076260]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Satiation" type="Label" parent="UiTestScene/Monster Stats" unique_id=597627491 node_paths=PackedStringArray("label", "number_pop_position")]
+layout_mode = 0
+offset_top = 19.0
+offset_right = 192.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "Satiation : 100"
+script = ExtResource("27_1ieqx")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
+
+[node name="PopPosition" type="Control" parent="UiTestScene/Monster Stats/Satiation" unique_id=1902089517]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Cleanliness" type="Label" parent="UiTestScene/Monster Stats" unique_id=1565915127 node_paths=PackedStringArray("label", "number_pop_position")]
+layout_mode = 0
+offset_top = 67.0
+offset_right = 192.0
+offset_bottom = 114.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "Cleanliness : 100"
+script = ExtResource("27_1ieqx")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
+
+[node name="PopPosition" type="Control" parent="UiTestScene/Monster Stats/Cleanliness" unique_id=1469819604]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Fun" type="Label" parent="UiTestScene/Monster Stats" unique_id=836474151 node_paths=PackedStringArray("label", "number_pop_position")]
+layout_mode = 0
+offset_top = 107.0
+offset_right = 192.0
+offset_bottom = 154.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "Fun : 100"
+script = ExtResource("27_1ieqx")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
+
+[node name="PopPosition" type="Control" parent="UiTestScene/Monster Stats/Fun" unique_id=1890416979]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -82.0
+offset_top = 4.0
+offset_right = -42.0
+offset_bottom = 44.0
+grow_horizontal = 0
+
+[node name="Restfulness" type="Label" parent="UiTestScene/Monster Stats" unique_id=1643684263 node_paths=PackedStringArray("label", "number_pop_position")]
+layout_mode = 0
+offset_top = 150.0
+offset_right = 147.0
+offset_bottom = 186.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "Restfulness : 95"
+script = ExtResource("27_1ieqx")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
+
+[node name="PopPosition" type="Control" parent="UiTestScene/Monster Stats/Restfulness" unique_id=215870249]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+offset_transform_position = Vector2(51.81, 0)
+
+[node name="General Stats" type="Control" parent="UiTestScene" unique_id=2033401800]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Money" type="Label" parent="UiTestScene/General Stats" unique_id=812125146 node_paths=PackedStringArray("label", "number_pop_position")]
+layout_mode = 0
+offset_left = 1264.0
+offset_top = 197.0
+offset_right = 1411.0
+offset_bottom = 244.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "Money"
+script = ExtResource("28_g2dxp")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
+
+[node name="PopPosition" type="Control" parent="UiTestScene/General Stats/Money" unique_id=407546735]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+offset_transform_position = Vector2(51.81, 0)
+
+[node name="ActionButtons" type="Control" parent="UiTestScene" unique_id=759883427 node_paths=PackedStringArray("MonsterStatToolsUI")]
+anchors_preset = 0
+offset_top = -191.0
+offset_right = 40.0
+offset_bottom = -151.0
+script = ExtResource("29_1r7ft")
+MonsterStatToolsUI = {
+0: NodePath("FoodButton"),
+1: NodePath("CleanButton"),
+2: NodePath("FunButton"),
+3: NodePath("RestButton")
+}
+
+[node name="FoodButton" type="Button" parent="UiTestScene/ActionButtons" unique_id=291494984 node_paths=PackedStringArray("cooldown_bar")]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 419.0
+offset_right = 234.0
+offset_bottom = 543.0
+theme_override_font_sizes/font_size = 40
+text = "Food"
+script = ExtResource("30_efr3v")
+cooldown_bar = NodePath("ToolCooldownBar")
+
+[node name="ToolCooldownBar" parent="UiTestScene/ActionButtons/FoodButton" unique_id=1292087603 instance=ExtResource("31_2yfa8")]
+layout_mode = 0
+
+[node name="ButtonAudio" type="Node3D" parent="UiTestScene/ActionButtons/FoodButton" unique_id=916565878]
+script = ExtResource("32_nrm50")
+
+[node name="Feed" type="FmodEventEmitter3D" parent="UiTestScene/ActionButtons/FoodButton/ButtonAudio" unique_id=1267318492]
+event_name = "event:/UI/Minigame/Feed"
+event_guid = "{eb9f4c4a-1a58-4e5a-b105-652f4fca4d2c}"
+
+[node name="CleanButton" type="Button" parent="UiTestScene/ActionButtons" unique_id=1745024056 node_paths=PackedStringArray("cooldown_bar")]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 556.0
+offset_right = 234.0
+offset_bottom = 680.0
+theme_override_font_sizes/font_size = 40
+text = "Clean"
+script = ExtResource("30_efr3v")
+cooldown_bar = NodePath("ToolCooldownBar")
+
+[node name="ButtonAudio" type="Node3D" parent="UiTestScene/ActionButtons/CleanButton" unique_id=1973077875]
+script = ExtResource("32_nrm50")
+
+[node name="Clean" type="FmodEventEmitter3D" parent="UiTestScene/ActionButtons/CleanButton/ButtonAudio" unique_id=1961974303]
+event_name = "event:/UI/Minigame/Clean"
+event_guid = "{2967376b-6915-4b52-aef2-984bb6538ef7}"
+
+[node name="ToolCooldownBar" parent="UiTestScene/ActionButtons/CleanButton" unique_id=703669663 instance=ExtResource("31_2yfa8")]
+layout_mode = 0
+
+[node name="FunButton" type="Button" parent="UiTestScene/ActionButtons" unique_id=13054299 node_paths=PackedStringArray("cooldown_bar")]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 696.0
+offset_right = 234.0
+offset_bottom = 820.0
+theme_override_font_sizes/font_size = 40
+text = "Fun
+"
+script = ExtResource("30_efr3v")
+cooldown_bar = NodePath("ToolCooldownBar")
+
+[node name="ButtonAudio" type="Node3D" parent="UiTestScene/ActionButtons/FunButton" unique_id=276380029]
+script = ExtResource("32_nrm50")
+
+[node name="Fun" type="FmodEventEmitter3D" parent="UiTestScene/ActionButtons/FunButton/ButtonAudio" unique_id=1072992635]
+event_name = "event:/UI/Minigame/Play"
+event_guid = "{946df4a3-3138-442d-a53f-27d91dc534b3}"
+
+[node name="ToolCooldownBar" parent="UiTestScene/ActionButtons/FunButton" unique_id=760234562 instance=ExtResource("31_2yfa8")]
+layout_mode = 0
+
+[node name="RestButton" type="Button" parent="UiTestScene/ActionButtons" unique_id=624648292]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 833.0
+offset_right = 234.0
+offset_bottom = 957.0
+theme_override_font_sizes/font_size = 40
+text = "Rest"
+
+[node name="ButtonAudio" type="Node3D" parent="UiTestScene/ActionButtons/RestButton" unique_id=447403528]
+script = ExtResource("32_nrm50")
+
+[node name="Rest" type="FmodEventEmitter3D" parent="UiTestScene/ActionButtons/RestButton/ButtonAudio" unique_id=971515544]
+event_name = "event:/UI/Minigame/Sleep"
+event_guid = "{b4fd4524-b8dc-4fa1-a4ee-903a60a6d5bf}"
+
+[node name="ToolCooldownBar" parent="UiTestScene/ActionButtons/RestButton" unique_id=1792716869 instance=ExtResource("31_2yfa8")]
+visible = false
+layout_mode = 0
+
+[node name="ShopButtons" type="Control" parent="UiTestScene" unique_id=2003257677]
+anchors_preset = 0
+offset_top = 6.0
+offset_right = 40.0
+offset_bottom = 46.0
+
+[node name="ShopButton" type="Button" parent="UiTestScene/ShopButtons" unique_id=1359634005]
+layout_mode = 0
+offset_left = 1263.0
+offset_top = 532.0
+offset_right = 1541.0
+offset_bottom = 656.0
+theme_override_font_sizes/font_size = 40
+text = "Shop"
+
+[node name="Shop" type="Control" parent="UiTestScene/ShopButtons" unique_id=1695050834 node_paths=PackedStringArray("ShopDisplay", "incrementalGameManager")]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("33_aqt3y")
+ShopDisplay = NodePath("ShopDisplay")
+incrementalGameManager = NodePath("../../GameManager")
+ITEMS_ON_SALE = Array[ExtResource("34_htqq3")]([ExtResource("35_clu6k"), ExtResource("36_gwel4"), ExtResource("37_jsho3")])
+
+[node name="ShopDisplay" type="Control" parent="UiTestScene/ShopButtons/Shop" unique_id=707489345 node_paths=PackedStringArray("buttons")]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("38_4y5lm")
+buttons = [NodePath("BuyItemButton"), NodePath("BuyItemButton2"), NodePath("BuyItemButton3")]
+
+[node name="Background" type="TextureRect" parent="UiTestScene/ShopButtons/Shop/ShopDisplay" unique_id=997687323]
+layout_mode = 0
+offset_right = 1598.0
+offset_bottom = 906.0
+texture = ExtResource("10_707pi")
+
+[node name="BuyItemButton" type="Button" parent="UiTestScene/ShopButtons/Shop/ShopDisplay" unique_id=630079523]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 91.0
+offset_right = 672.0
+offset_bottom = 291.0
+theme_override_font_sizes/font_size = 40
+text = "Buy : Food Item
+Cost : 100
+Effect : Fun + 20.0 per tick"
+autowrap_mode = 2
+
+[node name="BuyItemButton2" type="Button" parent="UiTestScene/ShopButtons/Shop/ShopDisplay" unique_id=309062045]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 283.0
+offset_right = 672.0
+offset_bottom = 483.0
+theme_override_font_sizes/font_size = 40
+text = "Buy : Food Item
+Cost : 100
+Effect : Fun + 20.0 per tick"
+autowrap_mode = 2
+
+[node name="BuyItemButton3" type="Button" parent="UiTestScene/ShopButtons/Shop/ShopDisplay" unique_id=906887374]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 475.0
+offset_right = 672.0
+offset_bottom = 675.0
+theme_override_font_sizes/font_size = 40
+text = "Buy : Food Item
+Cost : 100
+Effect : Fun + 20.0 per tick"
+autowrap_mode = 2
+
+[node name="BackButton" type="Button" parent="UiTestScene/ShopButtons/Shop/ShopDisplay" unique_id=691172343]
+layout_mode = 0
+offset_left = 1195.0
+offset_top = 41.0
+offset_right = 1563.0
+offset_bottom = 200.0
+theme_override_font_sizes/font_size = 40
+text = "Back To Tama"
+
+[node name="UpgradeButtons" type="Control" parent="UiTestScene/ShopButtons/Shop/ShopDisplay" unique_id=789946759 node_paths=PackedStringArray("food_button", "clean_button", "fun_button", "rest_button")]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("39_2d4gg")
+food_button = NodePath("UpgradeFoodButton")
+clean_button = NodePath("UpgradeCleanButton")
+fun_button = NodePath("UpgradeFunButton")
+rest_button = NodePath("UpgradeRestButton")
+
+[node name="UpgradeFoodButton" type="Button" parent="UiTestScene/ShopButtons/Shop/ShopDisplay/UpgradeButtons" unique_id=1898458930]
+layout_mode = 0
+offset_left = 247.0
+offset_top = 728.0
+offset_right = 525.0
+offset_bottom = 852.0
+theme_override_font_sizes/font_size = 40
+text = "Upgrade Food"
+autowrap_mode = 2
+
+[node name="ButtonAudio" type="Node3D" parent="UiTestScene/ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeFoodButton" unique_id=953410245]
+script = ExtResource("32_nrm50")
+
+[node name="Upgrade" type="FmodEventEmitter3D" parent="UiTestScene/ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeFoodButton/ButtonAudio" unique_id=867181499]
+event_name = "event:/UI/Minigame/BuyUpgrade"
+event_guid = "{8aa84855-4277-44e4-9bd9-8b27a8d17f1c}"
+
+[node name="UpgradeCleanButton" type="Button" parent="UiTestScene/ShopButtons/Shop/ShopDisplay/UpgradeButtons" unique_id=1372244813]
+layout_mode = 0
+offset_left = 537.0
+offset_top = 728.0
+offset_right = 829.0
+offset_bottom = 852.0
+theme_override_font_sizes/font_size = 40
+text = "Upgrade Clean"
+autowrap_mode = 2
+
+[node name="ButtonAudio" type="Node3D" parent="UiTestScene/ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeCleanButton" unique_id=526731193]
+script = ExtResource("32_nrm50")
+
+[node name="Upgrade" type="FmodEventEmitter3D" parent="UiTestScene/ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeCleanButton/ButtonAudio" unique_id=1283564855]
+event_name = "event:/UI/Minigame/BuyUpgrade"
+event_guid = "{8aa84855-4277-44e4-9bd9-8b27a8d17f1c}"
+
+[node name="UpgradeFunButton" type="Button" parent="UiTestScene/ShopButtons/Shop/ShopDisplay/UpgradeButtons" unique_id=488752789]
+layout_mode = 0
+offset_left = 843.0
+offset_top = 728.0
+offset_right = 1121.0
+offset_bottom = 852.0
+theme_override_font_sizes/font_size = 40
+text = "Upgrade Fun
+"
+autowrap_mode = 2
+
+[node name="ButtonAudio" type="Node3D" parent="UiTestScene/ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeFunButton" unique_id=568890192]
+script = ExtResource("32_nrm50")
+
+[node name="Upgrade" type="FmodEventEmitter3D" parent="UiTestScene/ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeFunButton/ButtonAudio" unique_id=362854669]
+event_name = "event:/UI/Minigame/BuyUpgrade"
+event_guid = "{8aa84855-4277-44e4-9bd9-8b27a8d17f1c}"
+
+[node name="UpgradeRestButton" type="Button" parent="UiTestScene/ShopButtons/Shop/ShopDisplay/UpgradeButtons" unique_id=1213107179]
+layout_mode = 0
+offset_left = 1133.0
+offset_top = 728.0
+offset_right = 1411.0
+offset_bottom = 852.0
+theme_override_font_sizes/font_size = 40
+text = "Upgrade Rest"
+autowrap_mode = 2
+
+[node name="ButtonAudio" type="Node3D" parent="UiTestScene/ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeRestButton" unique_id=1579694927]
+script = ExtResource("32_nrm50")
+
+[node name="Upgrade" type="FmodEventEmitter3D" parent="UiTestScene/ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeRestButton/ButtonAudio" unique_id=1291906161]
+event_name = "event:/UI/Minigame/BuyUpgrade"
+event_guid = "{8aa84855-4277-44e4-9bd9-8b27a8d17f1c}"
+
+[node name="FmodBankLoader" type="FmodBankLoader" parent="UiTestScene" unique_id=768391616]
+bank_paths = ["res://Audio/FMODBanks/Desktop/Master.bank"]
+
+[node name="AudioToLink" type="Control" parent="UiTestScene" unique_id=1572819005]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScoreUP" type="Node3D" parent="UiTestScene/AudioToLink" unique_id=600655235]
+
+[node name="ScoreUP" type="FmodEventEmitter3D" parent="UiTestScene/AudioToLink/ScoreUP" unique_id=1374778748]
+event_name = "event:/UI/Minigame/Feed"
+event_guid = "{eb9f4c4a-1a58-4e5a-b105-652f4fca4d2c}"
+
+[node name="ScoreDown" type="Node3D" parent="UiTestScene/AudioToLink" unique_id=1791532349]
+
+[node name="ScoreDown" type="FmodEventEmitter3D" parent="UiTestScene/AudioToLink/ScoreDown" unique_id=1846803246]
+event_name = "event:/UI/Minigame/Need/ScoreDown"
+event_guid = "{ab226c1e-e461-4534-88b4-cb7ef594fe2e}"
+
+[node name="Needs" type="Node3D" parent="UiTestScene/AudioToLink" unique_id=1575041864]
+
+[node name="NeedFood" type="FmodEventEmitter3D" parent="UiTestScene/AudioToLink/Needs" unique_id=1575643990]
+event_name = "event:/UI/Minigame/Need/NeedFood"
+event_guid = "{d445973e-eea6-4412-b87c-94b9f414efce}"
+
+[node name="NeedSleep" type="FmodEventEmitter3D" parent="UiTestScene/AudioToLink/Needs" unique_id=618909899]
+event_name = "event:/UI/Minigame/Need/NeedSleep"
+event_guid = "{91085535-0f1d-4858-ba29-69363b6ac3d9}"
+
+[node name="NeedPlay" type="FmodEventEmitter3D" parent="UiTestScene/AudioToLink/Needs" unique_id=820587224]
+event_name = "event:/UI/Minigame/Need/NeedPlay"
+event_guid = "{a969795f-cbd4-4682-b19a-2222e4fa37b1}"
+
+[node name="NeedClean" type="FmodEventEmitter3D" parent="UiTestScene/AudioToLink/Needs" unique_id=331552418]
+event_name = "event:/UI/Minigame/Need/NeedClean"
+event_guid = "{10b0e790-5c77-4497-bd95-58a0baf14188}"
 
 [node name="Model" type="CollisionShape3D" parent="." unique_id=1933559871]
 shape = SubResource("BoxShape3D_flw0w")
@@ -256,3 +984,17 @@ transform = Transform3D(-0.99111855, -0.048476987, -0.123830944, -0.04979121, 0.
 light_color = Color(0.05194713, 0.49569297, 0.60934454, 1)
 light_energy = 0.5
 area_size = Vector2(0.73, 0.42)
+
+[connection signal="pressed" from="UiTestScene/ActionButtons/FoodButton" to="UiTestScene/GameManager" method="start_tool" binds= [0]]
+[connection signal="pressed" from="UiTestScene/ActionButtons/CleanButton" to="UiTestScene/GameManager" method="start_tool" binds= [1]]
+[connection signal="pressed" from="UiTestScene/ActionButtons/FunButton" to="UiTestScene/GameManager" method="start_tool" binds= [2]]
+[connection signal="pressed" from="UiTestScene/ActionButtons/RestButton" to="UiTestScene/GameManager" method="start_tool" binds= [3]]
+[connection signal="pressed" from="UiTestScene/ShopButtons/ShopButton" to="UiTestScene/ShopButtons/Shop/ShopDisplay" method="_on_back_button_pressed"]
+[connection signal="pressed" from="UiTestScene/ShopButtons/Shop/ShopDisplay/BuyItemButton" to="UiTestScene/ShopButtons/Shop" method="try_buy_item" binds= [0]]
+[connection signal="pressed" from="UiTestScene/ShopButtons/Shop/ShopDisplay/BuyItemButton2" to="UiTestScene/ShopButtons/Shop" method="try_buy_item" binds= [1]]
+[connection signal="pressed" from="UiTestScene/ShopButtons/Shop/ShopDisplay/BuyItemButton3" to="UiTestScene/ShopButtons/Shop" method="try_buy_item" binds= [2]]
+[connection signal="pressed" from="UiTestScene/ShopButtons/Shop/ShopDisplay/BackButton" to="UiTestScene/ShopButtons/Shop/ShopDisplay" method="_on_back_button_pressed"]
+[connection signal="pressed" from="UiTestScene/ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeFoodButton" to="UiTestScene/GameManager" method="upgrade_tool" binds= [0]]
+[connection signal="pressed" from="UiTestScene/ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeCleanButton" to="UiTestScene/GameManager" method="upgrade_tool" binds= [1]]
+[connection signal="pressed" from="UiTestScene/ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeFunButton" to="UiTestScene/GameManager" method="upgrade_tool" binds= [2]]
+[connection signal="pressed" from="UiTestScene/ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeRestButton" to="UiTestScene/GameManager" method="upgrade_tool" binds= [3]]
