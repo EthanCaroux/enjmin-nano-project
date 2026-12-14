@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bpuucfajtesy0"]
+
+[ext_resource type="PackedScene" uid="uid://bgfjikr7xjlxe" path="res://Visuals/Curtains/NanoGroupe5-3DAsset-Background-Room-1.3_Curtains_2_CLOSED.glb" id="1_wi73q"]
+
+[node name="NanoGroupe5-3DAsset-Background-Room-1_3_Curtains_2_CLOSED" unique_id=483480522 instance=ExtResource("1_wi73q")]
+
+[node name="curtain_03_Curtain_0_001" parent="." index="0" unique_id=1010007443]
+transform = Transform3D(5.2663648e-08, 0.21365404, -5.266364e-08, -5.2663648e-08, 2.5469546e-08, 0.4417747, 0.4417747, -2.5469543e-08, 5.2663655e-08, 0, 0, 0)
