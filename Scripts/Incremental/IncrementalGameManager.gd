@@ -58,6 +58,10 @@ func start_tool(statAffected : Monster.MonsterStatType) -> void :
 		if((statAffected == Monster.MonsterStatType.SATIATION) or (statAffected == Monster.MonsterStatType.FUN)):
 			if(light_tool.on_off) : 
 				return
+			if((statAffected == Monster.MonsterStatType.SATIATION) and MonsterStatTools[Monster.MonsterStatType.FUN].tool_timer > 0):
+				return
+			if((statAffected == Monster.MonsterStatType.FUN) and MonsterStatTools[Monster.MonsterStatType.SATIATION].tool_timer > 0):
+				return
 		var toolToUse = MonsterStatTools[statAffected]
 		if(toolToUse):
 			if(toolToUse.tool_timer <= 0):
