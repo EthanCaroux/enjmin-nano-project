@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://1ge5b3unth3l"]
+
+[ext_resource type="RDShaderFile" uid="uid://dbt0noaywafgs" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_sphynx_blur.glsl" id="1_c5xtw"]
+[ext_resource type="Script" uid="uid://3gwup65f3tq8" path="res://Scripts/Player/PlayerController.gd" id="1_cs8a0"]
+[ext_resource type="RDShaderFile" uid="uid://bn88jkvr17x4j" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_neighbor_max.glsl" id="2_bjdcw"]
+[ext_resource type="RDShaderFile" uid="uid://i6rnwhmss334" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_overlay.glsl" id="3_cb8ik"]
+[ext_resource type="RDShaderFile" uid="uid://bxoh2vy6m4s83" path="res://addons/godot-motion-blur/pre_blur_processing/shader_stages/pre_blur_processor.glsl" id="4_v4trq"]
+[ext_resource type="Script" uid="uid://c5jewnyvlca7j" path="res://addons/godot-motion-blur/guertin/guertin_motion_blur.gd" id="5_r3nf5"]
+[ext_resource type="RDShaderFile" uid="uid://d0s5upcgm7r6l" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_tile_max_x.glsl" id="6_tsuf7"]
+[ext_resource type="RDShaderFile" uid="uid://ceetvitdbio4l" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_tile_max_y.glsl" id="7_8fo1w"]
+[ext_resource type="Script" uid="uid://cva718iewnn7s" path="res://Scripts/Player/PlayerHUD.gd" id="9_bjdcw"]
+[ext_resource type="Script" uid="uid://cpmshiqcpsqic" path="res://Scripts/Interactions/PlayerInteractor.gd" id="9_cb8ik"]
+
+[sub_resource type="CompositorEffect" id="CompositorEffect_pmmta"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = true
+needs_normal_roughness = false
+script = ExtResource("5_r3nf5")
+multiplier_camera_rotation = 1.0
+activation_threshold = 0.0
+activation_smoothing = 2.0
+metadata/_custom_type_script = "uid://c5jewnyvlca7j"
+
+[sub_resource type="Compositor" id="Compositor_wxcyd"]
+compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_pmmta")])
+
+[sub_resource type="LabelSettings" id="LabelSettings_3uc41"]
+font_size = 120
+font_color = Color(1, 1, 1, 0.05882353)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2koxc"]
+font_size = 80
+font_color = Color(1, 1, 1, 0.05882353)
+
+[node name="PlayerController" type="Camera3D" unique_id=1407059981 node_paths=PackedStringArray("playerHUD", "sound_switchangle", "sound_zoom", "sound_unzoom")]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.99999976, 0, 0, 0)
+compositor = SubResource("Compositor_wxcyd")
+fov = 60.0
+script = ExtResource("1_cs8a0")
+playerHUD = NodePath("PlayerHUD")
+mouse_screen_border_size_sides = 250
+mouse_screen_border_size_bottom = 150
+sound_switchangle = NodePath("Sound/Event_SwitchAngle")
+sound_zoom = NodePath("Sound/Event_Zoom")
+sound_unzoom = NodePath("Sound/Event_UnZoom")
+
+[node name="PlayerInteractor" type="Node3D" parent="." unique_id=1381877545 node_paths=PackedStringArray("camera")]
+script = ExtResource("9_cb8ik")
+camera = NodePath("..")
+
+[node name="PlayerHUD" type="Control" parent="." unique_id=928942040 node_paths=PackedStringArray("mouse_edge_left", "mouse_edge_right", "mouse_edge_bottom")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("9_bjdcw")
+mouse_edge_left = NodePath("MouseEdge_Left")
+mouse_edge_right = NodePath("MouseEdge_Right")
+mouse_edge_bottom = NodePath("MouseEdge_Bottom")
+
+[node name="MouseEdge_Left" type="ColorRect" parent="PlayerHUD" unique_id=313151268]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_top = 25.0
+offset_right = 275.0
+offset_bottom = -25.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.05882353)
+
+[node name="ArrowLabel_Left" type="Label" parent="PlayerHUD/MouseEdge_Left" unique_id=1573561501]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "🢀"
+label_settings = SubResource("LabelSettings_3uc41")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MouseEdge_Right" type="ColorRect" parent="PlayerHUD" unique_id=1606491431]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -275.0
+offset_top = 25.0
+offset_right = -25.0
+offset_bottom = -25.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.05882353)
+
+[node name="ArrowLabel_Right" type="Label" parent="PlayerHUD/MouseEdge_Right" unique_id=656965246]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "🢂"
+label_settings = SubResource("LabelSettings_3uc41")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MouseEdge_Bottom" type="ColorRect" parent="PlayerHUD" unique_id=1849653098]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 285.0
+offset_top = -175.0
+offset_right = -285.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.05882353)
+
+[node name="ArrowLabel_Bottom" type="Label" parent="PlayerHUD/MouseEdge_Bottom" unique_id=169311014]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "🢃"
+label_settings = SubResource("LabelSettings_2koxc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sound" type="Node3D" parent="." unique_id=1378564528]
+
+[node name="FmodListener3D" type="FmodListener3D" parent="Sound" unique_id=1619067721]
+
+[node name="Event_SwitchAngle" type="FmodEventEmitter3D" parent="Sound" unique_id=268464302]
+event_name = "event:/FOLEY/Switch Angle"
+event_guid = "{1bea6b7b-3eca-4644-810d-83d0bfaa168f}"
+
+[node name="Event_Zoom" type="FmodEventEmitter3D" parent="Sound" unique_id=1729376301]
+event_name = "event:/FOLEY/Zoom"
+event_guid = "{ed0b2670-8694-43b8-87d1-1b3ec0c2030a}"
+
+[node name="Event_UnZoom" type="FmodEventEmitter3D" parent="Sound" unique_id=922516739]
+event_name = "event:/FOLEY/Unzoom"
+event_guid = "{3150e728-2e51-4930-bc2e-f8b31c2cae0e}"
+
+[node name="FmodBankLoader" type="FmodBankLoader" parent="Sound" unique_id=753219580]
+bank_paths = ["res://Audio/FMODBanks/Desktop/Master.bank"]

@@ -1,25 +1,44 @@
 extends Camera3D
 
+class_name PlayerController
+
 enum TouchedEdge {
 	NONE,
 	LEFT,
-	RIGHT
+	RIGHT,
+	BOTTOM
 }
 
-@export_range(25, 500, 5) var mouse_screen_border_size : int  = 100
-@export_range(0.5, 50, 0.5) var lerp_speed : float = 10
+signal screen_mode_toggled_off
+
+@export var playerHUD : PlayerHUD
+
+@export_category("Mouse")
+@export_range(25, 500, 5) var mouse_screen_border_size_sides : int  = 100
+@export_range(25, 500, 5) var mouse_screen_border_size_bottom : int  = 100
+
+@export_category("Camera")
+@export_range(0.5, 50, 0.5) var camera_lerp_speed : float = 10
+@export var camera_default_position : int
+@export var camera_wrap_around : bool
 @export var camera_positions : Array[Node3D]
-@export var default_camera_position : int
-@export var wrap_around : bool
+@export var camera_position_screen : Node3D
+
+@export_category("Sound")
+@export var sound_switchangle : FmodEventEmitter3D
+@export var sound_zoom : FmodEventEmitter3D
+@export var sound_unzoom : FmodEventEmitter3D
 
 var current_camera_position : int
+var current_camera_target : Node3D
 var viewport_size : Vector2
 var last_touched_edge : TouchedEdge
+var is_in_screen_mode : bool
 
 func _ready() -> void:
 	Input.set_use_accumulated_input(false)
 	viewport_size = get_viewport().get_visible_rect().size
-	current_camera_position = clampi(default_camera_position, 0, camera_positions.size()-1)
+	current_camera_position = clampi(camera_default_position, 0, camera_positions.size()-1)
 
 func _unhandled_input(event) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
@@ -47,44 +66,79 @@ func _process(delta : float) -> void:
 	update_camera(delta)
 
 func update_camera(delta : float) -> void:
-	var target : Node3D = camera_positions[current_camera_position] 
-	var weight : float = clampf(delta * lerp_speed, 0.0, 1.0)
+	var target : Node3D = current_camera_target 
+	var weight : float = clampf(delta * camera_lerp_speed, 0.0, 1.0)
 	transform = transform.interpolate_with(target.transform, weight)
 
 func on_touched_edge(touched_edge: TouchedEdge) -> void:
+	var old_camera_position = current_camera_position
 	var size := camera_positions.size()
 	if size == 0:
 		return
 
-	# Adding size before the modulo keeps the result positive when going below 0
-	if wrap_around:
-		if touched_edge == TouchedEdge.LEFT:
-			current_camera_position = (current_camera_position - 1 + size) % size
-		elif touched_edge == TouchedEdge.RIGHT:
-			current_camera_position = (current_camera_position + 1) % size
-	else:
-		if touched_edge == TouchedEdge.LEFT:
-			current_camera_position = clampi(current_camera_position - 1, 0, size-1)
-		elif touched_edge == TouchedEdge.RIGHT:
-			current_camera_position = clampi(current_camera_position + 1, 0, size-1)
+	if !is_in_screen_mode:
+		# Adding size before the modulo keeps the result positive when going below 0
+		if camera_wrap_around:
+			if touched_edge == TouchedEdge.LEFT:
+				current_camera_position = (current_camera_position - 1 + size) % size
+			elif touched_edge == TouchedEdge.RIGHT:
+				current_camera_position = (current_camera_position + 1) % size
+		else:
+			if touched_edge == TouchedEdge.LEFT:
+				current_camera_position = clampi(current_camera_position - 1, 0, size-1)
+			elif touched_edge == TouchedEdge.RIGHT:
+				current_camera_position = clampi(current_camera_position + 1, 0, size-1)
+		
+		current_camera_target = camera_positions[current_camera_position]
+	elif touched_edge == TouchedEdge.BOTTOM:
+		toggle_screen_mode(false)
 	
 	last_touched_edge = touched_edge
+	
+	# Play sound
+	if current_camera_position != old_camera_position:
+		sound_switchangle.play()
+	
+	update_hud()
 
 func get_touched_edge(mouse_pos) -> TouchedEdge:
 	var touched_edge : TouchedEdge = TouchedEdge.NONE
 	
 	# Left edge
-	if (mouse_pos.x < mouse_screen_border_size):
+	if (mouse_pos.x < mouse_screen_border_size_sides):
 		return TouchedEdge.LEFT
 		
 	# Right edge
-	elif (mouse_pos.x > viewport_size.x - mouse_screen_border_size):
+	elif (mouse_pos.x > viewport_size.x - mouse_screen_border_size_sides):
 		return TouchedEdge.RIGHT
+		
+	# Bottom edge
+	elif (mouse_pos.y > viewport_size.y - mouse_screen_border_size_bottom):
+		return TouchedEdge.BOTTOM
 		
 	if last_touched_edge != TouchedEdge.NONE and touched_edge == TouchedEdge.NONE:
 		last_touched_edge = TouchedEdge.NONE
 	
 	return touched_edge
+
+func toggle_screen_mode(active : bool):
+	is_in_screen_mode = active
+	if active:
+		current_camera_target = camera_position_screen
+		sound_zoom.play()
+		print("got IN screen")
+	else:
+		current_camera_target = camera_positions[camera_default_position]
+		sound_unzoom.play()
+		print("got out of screen")
+		screen_mode_toggled_off.emit()
+	
+	update_hud()
+		
+func update_hud():
+	var visible_left : bool = !is_in_screen_mode && current_camera_position > 0
+	var visible_right : bool = !is_in_screen_mode && current_camera_position < camera_positions.size()-1
+	playerHUD.update_edges_available(visible_left, visible_right, is_in_screen_mode)
 
 func is_cursor_in_window(mouse_position) -> bool:
 	var win := get_window()
