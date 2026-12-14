@@ -30,13 +30,14 @@ compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_pmmt
 font_size = 120
 font_color = Color(1, 1, 1, 0.05882353)
 
-[node name="PlayerController" type="Camera3D" unique_id=1407059981 node_paths=PackedStringArray("playerHUD")]
+[node name="PlayerController" type="Camera3D" unique_id=1407059981 node_paths=PackedStringArray("playerHUD", "sound_switchangle")]
 transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.99999976, 0, 0, 0)
 compositor = SubResource("Compositor_wxcyd")
 fov = 60.0
 script = ExtResource("1_cs8a0")
 playerHUD = NodePath("PlayerHUD")
 mouse_screen_border_size = 275
+sound_switchangle = NodePath("Sound/Event_SwitchAngle")
 
 [node name="PlayerHUD" type="Control" parent="." unique_id=928942040 node_paths=PackedStringArray("mouse_edge_left", "mouse_edge_right")]
 layout_mode = 3
@@ -100,3 +101,14 @@ text = "🢂"
 label_settings = SubResource("LabelSettings_3uc41")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Sound" type="Node3D" parent="." unique_id=1378564528]
+
+[node name="FmodListener3D" type="FmodListener3D" parent="Sound" unique_id=1619067721]
+
+[node name="Event_SwitchAngle" type="FmodEventEmitter3D" parent="Sound" unique_id=268464302]
+event_name = "event:/FOLEY/Switch Angle"
+event_guid = "{1bea6b7b-3eca-4644-810d-83d0bfaa168f}"
+
+[node name="FmodBankLoader" type="FmodBankLoader" parent="Sound" unique_id=753219580]
+bank_paths = ["res://Audio/FMODBanks/Desktop/Master.bank"]

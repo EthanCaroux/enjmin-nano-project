@@ -19,6 +19,9 @@ enum TouchedEdge {
 @export var camera_wrap_around : bool
 @export var camera_positions : Array[Node3D]
 
+@export_category("Sound")
+@export var sound_switchangle : FmodEventEmitter3D
+
 var current_camera_position : int
 var viewport_size : Vector2
 var last_touched_edge : TouchedEdge
@@ -59,6 +62,7 @@ func update_camera(delta : float) -> void:
 	transform = transform.interpolate_with(target.transform, weight)
 
 func on_touched_edge(touched_edge: TouchedEdge) -> void:
+	var old_camera_position = current_camera_position
 	var size := camera_positions.size()
 	if size == 0:
 		return
@@ -81,6 +85,8 @@ func on_touched_edge(touched_edge: TouchedEdge) -> void:
 		playerHUD.update_edges_available(visible_left, visible_right)
 	
 	last_touched_edge = touched_edge
+	if current_camera_position != old_camera_position:
+		sound_switchangle.play()
 
 func get_touched_edge(mouse_pos) -> TouchedEdge:
 	var touched_edge : TouchedEdge = TouchedEdge.NONE
