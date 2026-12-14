@@ -1,6 +1,10 @@
 # GameManager.gd
-class_name IncrementalGameManager
+#class_name IncrementalGameManager
 extends Node
+
+#Signals
+signal on_tick(delta : float)
+signal on_tool_changed(toolType : Monster.MonsterStatType)
 
 var money : float = 0
 @export var monster : Monster
@@ -16,20 +20,19 @@ var StationaryItems : Array[StationaryBuffItem]
 @export var MonsterStatTools: Dictionary[Monster.MonsterStatType, Tool]
 
 
-@export_group("UI Elements")
-@export var ToolButtonsUI : ActionButtonsUI
-@export var ItemsObtainedUI : ItemsDisplayUI
-@export var MoneyDisplay : Array[MoneyUI]
-@export var LightToolDisplay : LightUI
-@export var UpgradeButtonsDisplay : UpgradeButtonsUI
+#@export_group("UI Elements")
+#@export var ItemsObtainedUI : ItemsDisplayUI
+#@export var MoneyDisplay : Array[MoneyUI]
+#@export var LightToolDisplay : LightUI
+#@export var UpgradeButtonsDisplay : UpgradeButtonsUI
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	monster.reset()
 	tick_timer = tick_cooldown
-	ToolButtonsUI.initialize_attributes(MonsterStatTools)
 	light_tool.cooldown = tick_cooldown
-	LightToolDisplay.light = light_tool
-	UpgradeButtonsDisplay.initialize_attributes(light_tool,MonsterStatTools)
+	#LightToolDisplay.light = light_tool
+	#UpgradeButtonsDisplay.initialize_attributes(light_tool,MonsterStatTools)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -42,9 +45,11 @@ func _process(delta: float) -> void:
 		gain_money(monster.get_money_value())
 		
 		monster._tick(tick_cooldown)
-		
-		for moneyDisplay in MoneyDisplay :
-			moneyDisplay._tick(tick_cooldown,money)
+		#
+		#for moneyDisplay in MoneyDisplay :
+			#moneyDisplay._tick(tick_cooldown,money)
+			
+		on_tick.emit(tick_cooldown)
 		tick_timer = tick_cooldown
 
 func gain_money(value : float) -> void :
@@ -75,13 +80,13 @@ func upgrade_tool(statAffected : Monster.MonsterStatType) -> void :
 			if(money >= light_tool.UPGRADE_COST and light_tool.TOOL_UPGRADE != null):
 				gain_money(-light_tool.UPGRADE_COST)
 				light_tool = light_tool.TOOL_UPGRADE
-				LightToolDisplay.light = light_tool
+				#LightToolDisplay.light = light_tool
 		
 	var toolToUse = MonsterStatTools[statAffected]
 	if(money >= toolToUse.UPGRADE_COST and toolToUse.TOOL_UPGRADE != null):
 		gain_money(-toolToUse.UPGRADE_COST)
 		MonsterStatTools[statAffected] = toolToUse.TOOL_UPGRADE
-		ToolButtonsUI.update(statAffected,toolToUse.TOOL_UPGRADE)
+		on_tool_changed.emit(statAffected)
 		
 func try_use_tools(delta : float) -> void:
 	
@@ -111,5 +116,5 @@ func use_stationary_items(delta : float) -> void:
 			
 func add_stationary_item(item : StationaryBuffItem) -> void:
 	StationaryItems.append(item)
-	ItemsObtainedUI.assign_item(item, StationaryItems.size() - 1)
+	#ItemsObtainedUI.assign_item(item, StationaryItems.size() - 1)
 	item.start_cooldown()

@@ -3,6 +3,7 @@ extends Node
 
 @export var label : Label
 @export var number_pop_position : Node
+@export var STAT_TO_DISPLAY : Monster.MonsterStatType
 @export var WARNING_COLOR : Color = Color.ORANGE
 @export var DANGER_COLOR : Color = Color.RED
 
@@ -11,9 +12,9 @@ var stat : MonsterStat
 var last_value : float
 var last_int_value : int
 
-func initialize_attributes(statToDisplay : MonsterStat) -> void :
-	stat = statToDisplay
-	_tick(0)
+func _ready() -> void:
+	stat = IncrementalGameManager.monster.get_stat_by_type(STAT_TO_DISPLAY)
+	IncrementalGameManager.on_tick.connect(_tick)
 	
 func _tick(delta : float) -> void:
 	var int_value : int = stat.current_value

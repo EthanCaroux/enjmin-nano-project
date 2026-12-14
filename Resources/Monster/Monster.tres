@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Monster" format=3 uid="uid://chgoe6gdk4m6j"]
+
+[ext_resource type="Script" uid="uid://cmnk2j1jtv3y6" path="res://Scripts/CurveEvents/MonsterHealthStat.gd" id="1_r5r50"]
+[ext_resource type="Resource" uid="uid://d02po047q5gim" path="res://Resources/MonsterHealthStats/SatiationStat.tres" id="2_ej072"]
+[ext_resource type="Script" uid="uid://j8rqrq144ceb" path="res://Scripts/CurveEvents/MonsterStat.gd" id="2_yrai7"]
+[ext_resource type="Resource" uid="uid://csl4c61dcbdj7" path="res://Resources/MonsterHealthStats/CleanlinessStat.tres" id="3_enfjg"]
+[ext_resource type="Script" uid="uid://dagt88wxtrl7l" path="res://Scripts/Monster/Monster.gd" id="3_hlwgq"]
+[ext_resource type="Resource" uid="uid://crpynnsbqt7uv" path="res://Resources/MonsterHealthStats/FunStat.tres" id="4_fx848"]
+[ext_resource type="Resource" uid="uid://dkoglatjclycg" path="res://Resources/MonsterHealthStats/RestfulnessStat.tres" id="5_p3y2e"]
+[ext_resource type="Resource" uid="uid://cg84s46h2ag0p" path="res://Resources/MonsterRegularStats/SatisfactionStat.tres" id="7_etsl4"]
+[ext_resource type="Curve" uid="uid://bq2vke86mq6cp" path="res://Resources/Curves/MoneyBaseOverGrowthCurve.tres" id="8_2mqro"]
+[ext_resource type="Curve" uid="uid://b0yhg7kci6v33" path="res://Resources/Curves/SatisfactionDecay/SatisfactionBaseDecayOverGrowthCurve.tres" id="9_8xtlh"]
+[ext_resource type="Curve" uid="uid://d177j2h47hj8n" path="res://Resources/Curves/GrowthCurveOverTime.tres" id="10_nc6tu"]
+[ext_resource type="Curve" uid="uid://fpqxbvute8xe" path="res://Resources/Curves/MoneyMultiplierOverSatisfaction.tres" id="11_0qq1g"]
+
+[resource]
+script = ExtResource("3_hlwgq")
+MonsterRegularStats = Dictionary[int, ExtResource("2_yrai7")]({
+4: ExtResource("7_etsl4")
+})
+MonsterHealthStats = Dictionary[int, ExtResource("1_r5r50")]({
+0: ExtResource("2_ej072"),
+1: ExtResource("3_enfjg"),
+2: ExtResource("4_fx848"),
+3: ExtResource("5_p3y2e")
+})
+growth_over_time_curve = ExtResource("10_nc6tu")
+base_satisfaction_decay_over_growth_curve = ExtResource("9_8xtlh")
+base_money_over_growth_curve = ExtResource("8_2mqro")
+money_boost_over_satisfaction_curve = ExtResource("11_0qq1g")
+metadata/_custom_type_script = "uid://dagt88wxtrl7l"

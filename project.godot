@@ -24,6 +24,7 @@ config/icon="res://Visuals/icon.svg"
 
 FmodManager="*uid://cds10pm7hwn3p"
 UiAnimations="*uid://cxvlprr6uyofg"
+IncrementalGameManager="*uid://dpbfm3nd7ujhg"
 
 [display]
 

@@ -1,7 +1,5 @@
 class_name Monster
-extends Node
-
-@export var MonsterUI : MonsterStatsUI
+extends Resource
 
 var time_passed : float = 0
 var growth : float
@@ -37,13 +35,14 @@ var satisfaction_decay : float
 @export_group("Value Curves over Satisfaction")
 @export var money_boost_over_satisfaction_curve : Curve
 
-func _ready() -> void:
+func reset() -> void:
 	for key in MonsterHealthStats.keys():
 		MonsterHealthStats[key].reset()
-		MonsterUI.try_initialize_attribute(key,MonsterHealthStats[key])
+		
 	for key in MonsterRegularStats.keys():
 		MonsterRegularStats[key].reset()
-		MonsterUI.try_initialize_attribute(key,MonsterRegularStats[key])
+		
+	IncrementalGameManager.on_tick.connect(_tick)
 
 # Similar to process; but instead of being called every frame it's called depending on game speed
 func _tick(delta : float) -> void:
@@ -66,7 +65,6 @@ func _tick(delta : float) -> void:
 	money_value = base_money_value * money_boost_over_satisfaction_curve.sample(MonsterRegularStats[MonsterStatType.SATISFACTION].current_value)
 	
 	tick_stats()
-	MonsterUI._tick(delta)
 
 #stats decay increases as growth increases
 func tick_stats() -> void : 
