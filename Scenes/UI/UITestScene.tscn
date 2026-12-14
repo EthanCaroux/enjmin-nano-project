@@ -573,10 +573,10 @@ event_guid = "{a969795f-cbd4-4682-b19a-2222e4fa37b1}"
 event_name = "event:/UI/Minigame/Need/NeedClean"
 event_guid = "{10b0e790-5c77-4497-bd95-58a0baf14188}"
 
-[connection signal="pressed" from="ActionButtons/FoodButton" to="GameManager" method="use_tool" binds= [0]]
-[connection signal="pressed" from="ActionButtons/CleanButton" to="GameManager" method="use_tool" binds= [1]]
-[connection signal="pressed" from="ActionButtons/FunButton" to="GameManager" method="use_tool" binds= [2]]
-[connection signal="pressed" from="ActionButtons/RestButton" to="GameManager" method="use_tool" binds= [3]]
+[connection signal="pressed" from="ActionButtons/FoodButton" to="GameManager" method="start_tool" binds= [0]]
+[connection signal="pressed" from="ActionButtons/CleanButton" to="GameManager" method="start_tool" binds= [1]]
+[connection signal="pressed" from="ActionButtons/FunButton" to="GameManager" method="start_tool" binds= [2]]
+[connection signal="pressed" from="ActionButtons/RestButton" to="GameManager" method="start_tool" binds= [3]]
 [connection signal="pressed" from="UpgradeButtons/UpgradeFoodButton" to="GameManager" method="upgrade_tool" binds= [0]]
 [connection signal="pressed" from="UpgradeButtons/UpgradeCleanButton" to="GameManager" method="upgrade_tool" binds= [1]]
 [connection signal="pressed" from="UpgradeButtons/UpgradeFunButton" to="GameManager" method="upgrade_tool" binds= [2]]
