@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cjts1dqu3nf61"]
+
+[ext_resource type="PackedScene" uid="uid://bppvrkb1j3exa" path="res://Visuals/Lightbulb/Model_Lightbulb.glb" id="1_3wg14"]
+
+[node name="NanoGroupe5-3DAsset-Background-Room-1_3_Lightbulb_2" unique_id=249280231 instance=ExtResource("1_3wg14")]

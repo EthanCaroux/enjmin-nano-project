@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StationaryBuffItem" format=3 uid="uid://bwi5cnose3dkx"]
+
+[ext_resource type="Script" uid="uid://chkv3wx6i0tcc" path="res://Scripts/Incremental/StationaryBuffItem.gd" id="1_s2q1n"]
+
+[resource]
+script = ExtResource("1_s2q1n")
+NAME = "FunItem"
+EFFECT = "Fun + 1 per tick"
+STAT_TO_AFFECT = 2
+COST = 0
+metadata/_custom_type_script = "uid://chkv3wx6i0tcc"
