@@ -23,7 +23,6 @@ var StationaryItems : Array[StationaryBuffItem]
 
 #@export_group("UI Elements")
 #@export var ItemsObtainedUI : ItemsDisplayUI
-#@export var MoneyDisplay : Array[MoneyUI]
 #@export var LightToolDisplay : LightUI
 #@export var UpgradeButtonsDisplay : UpgradeButtonsUI
 

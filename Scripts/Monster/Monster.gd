@@ -15,6 +15,7 @@ enum MonsterStatType {
 
 @export var MonsterRegularStats: Dictionary[MonsterStatType, MonsterStat]
 @export var MonsterHealthStats: Dictionary[MonsterStatType, MonsterHealthStat]
+var MonsterAllStats: Dictionary[MonsterStatType, MonsterStat]
 
 #Monster base incremental values
 var base_money_value : float = 1
@@ -37,6 +38,9 @@ var satisfaction_decay : float
 
 func start() -> void:
 	reset()
+
+	MonsterAllStats.merge(MonsterRegularStats)
+	MonsterAllStats.merge(MonsterHealthStats)
 	IncrementalGameManager.on_tick.connect(_tick)
 	
 func reset() -> void:
@@ -78,8 +82,8 @@ func tick_stats() -> void :
 func get_money_value() -> float :
 	return money_value
 
-func get_stat_by_type(type : MonsterStatType) -> MonsterHealthStat:
-	return MonsterHealthStats[type]
+func get_stat_by_type(type : MonsterStatType) -> MonsterStat:
+	return MonsterAllStats[type]
 
 func add_to_stat(stat : MonsterStatType, value : float) -> void :
 	MonsterHealthStats[stat].add(value)

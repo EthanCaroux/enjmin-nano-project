@@ -233,6 +233,7 @@ text = "Satisfaction"
 script = ExtResource("21_bcjlv")
 label = NodePath(".")
 number_pop_position = NodePath("PopPosition")
+STAT_TO_DISPLAY = 4
 
 [node name="PopPosition" type="Control" parent="Monster Stats/Satisfaction" unique_id=778076260]
 layout_mode = 1
