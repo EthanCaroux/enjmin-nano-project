@@ -1,34 +1,22 @@
 class_name FoodToolUI
 extends Node
 
-var tool : Tool
-@export var cooldown_bar : TextureProgressBar
-@export var button : Button
-@export var STAT_TO_DISPLAY : Monster.MonsterStatType
+@export var foodUpgrade : Sprite3D
+@export var EMPTY_SPRITE : Texture2D
+
+var tool : FoodTool
+var STAT_TO_DISPLAY : Monster.MonsterStatType = Monster.MonsterStatType.SATIATION
 
 func _ready() -> void:
 	update_tool(STAT_TO_DISPLAY)
-	reset()
 	ToolManager.on_tool_changed.connect(update_tool)
-
-func reset() -> void :
-	cooldown_bar.max_value = tool.COOLDOWN
-	cooldown_bar.step = 0.001
-	cooldown_bar.visible = false
 
 func update_tool(toolType : Monster.MonsterStatType) -> void :
 	if(toolType == STAT_TO_DISPLAY):
 		tool = ToolManager.get_tool_by_type(toolType)
-		button.text = tool.NAME
-		reset()
 
 func _process(delta: float) -> void:
-	if(tool.tool_timer > 0):
-		cooldown_bar.value = tool.tool_timer
-		cooldown_bar.visible = true
+	if(tool.bowl_filled) :
+		foodUpgrade.texture = tool.SCENE_SPRITE_FULL
 	else:
-		cooldown_bar.visible = false
-
-
-func start_tool() -> void:
-	ToolManager.try_interact_with(STAT_TO_DISPLAY)
+		foodUpgrade.texture = EMPTY_SPRITE

@@ -4,15 +4,15 @@
 [ext_resource type="PackedScene" uid="uid://dpbfm3nd7ujhg" path="res://Prefabs/incremental_game_manager.tscn" id="2_8h1q1"]
 [ext_resource type="PackedScene" uid="uid://bjvv7tp4onfg4" path="res://Prefabs/tool_manager.tscn" id="3_70aep"]
 [ext_resource type="Texture2D" uid="uid://bpt2x4d48s11t" path="res://Visuals/NanoGroupe5-Canva-PresentationDay1-v1.png" id="4_4mu8o"]
-[ext_resource type="Script" uid="uid://ypoxunfxau08" path="res://Scripts/UI/Tools/LightUI.gd" id="5_yxwb2"]
+[ext_resource type="Script" uid="uid://ypoxunfxau08" path="res://Scripts/UI/Tools/LightToolButtonUI.gd" id="5_yxwb2"]
 [ext_resource type="Script" uid="uid://djkyb0p2mu2t8" path="res://Scripts/UI/ItemsDisplayUI.gd" id="6_bwkk5"]
 [ext_resource type="Script" uid="uid://ckkf0u6bkhbd0" path="res://Scripts/UI/MonsterStatUI.gd" id="7_mkmu8"]
 [ext_resource type="Script" uid="uid://cqvp0iwdhvele" path="res://Scripts/UI/MoneyUI.gd" id="8_fis3l"]
-[ext_resource type="Script" uid="uid://d4any1y1a1bel" path="res://Scripts/UI/Tools/FoodToolUI.gd" id="9_o8sux"]
+[ext_resource type="Script" uid="uid://d4any1y1a1bel" path="res://Scripts/UI/Tools/FoodToolButtonUI.gd" id="9_f6jd1"]
 [ext_resource type="PackedScene" uid="uid://bypvjwsyd8k7d" path="res://Prefabs/tool_cooldown_bar.tscn" id="10_ql08m"]
 [ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="11_j8jpb"]
-[ext_resource type="Script" uid="uid://bjp0uvkvaewi8" path="res://Scripts/UI/Tools/CleanToolUI.gd" id="12_x8rex"]
-[ext_resource type="Script" uid="uid://ddykix21fqbv7" path="res://Scripts/UI/Tools/FunToolUI.gd" id="13_3wy3s"]
+[ext_resource type="Script" uid="uid://bjp0uvkvaewi8" path="res://Scripts/UI/Tools/CleanToolButtonUI.gd" id="12_f6jd1"]
+[ext_resource type="Script" uid="uid://ddykix21fqbv7" path="res://Scripts/UI/Tools/FunToolButtonUI.gd" id="13_f6jd1"]
 [ext_resource type="PackedScene" uid="uid://cgrch2yafavjp" path="res://Prefabs/UI/Shop.tscn" id="14_sgq18"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kxuq"]
@@ -375,7 +375,7 @@ offset_right = 234.0
 offset_bottom = 543.0
 theme_override_font_sizes/font_size = 40
 text = "Food"
-script = ExtResource("9_o8sux")
+script = ExtResource("9_f6jd1")
 cooldown_bar = NodePath("ToolCooldownBar")
 button = NodePath(".")
 
@@ -397,10 +397,9 @@ offset_right = 234.0
 offset_bottom = 680.0
 theme_override_font_sizes/font_size = 40
 text = "Clean"
-script = ExtResource("12_x8rex")
+script = ExtResource("12_f6jd1")
 cooldown_bar = NodePath("ToolCooldownBar")
 button = NodePath(".")
-STAT_TO_DISPLAY = 1
 
 [node name="ButtonAudio" type="Node3D" parent="ActionButtons/CleanButton" unique_id=1973077875]
 script = ExtResource("11_j8jpb")
@@ -421,10 +420,9 @@ offset_bottom = 820.0
 theme_override_font_sizes/font_size = 40
 text = "Fun
 "
-script = ExtResource("13_3wy3s")
+script = ExtResource("13_f6jd1")
 cooldown_bar = NodePath("ToolCooldownBar")
 button = NodePath(".")
-STAT_TO_DISPLAY = 2
 
 [node name="ButtonAudio" type="Node3D" parent="ActionButtons/FunButton" unique_id=276380029]
 script = ExtResource("11_j8jpb")

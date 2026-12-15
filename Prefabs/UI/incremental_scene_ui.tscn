@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://bwtoh2buewnbk"]
 
 [ext_resource type="Texture2D" uid="uid://bpt2x4d48s11t" path="res://Visuals/NanoGroupe5-Canva-PresentationDay1-v1.png" id="1_ufq4b"]
-[ext_resource type="Script" uid="uid://ypoxunfxau08" path="res://Scripts/UI/Tools/LightUI.gd" id="2_b6dh2"]
+[ext_resource type="Script" uid="uid://ypoxunfxau08" path="res://Scripts/UI/Tools/LightToolButtonUI.gd" id="2_b6dh2"]
 [ext_resource type="Script" uid="uid://ckkf0u6bkhbd0" path="res://Scripts/UI/MonsterStatUI.gd" id="3_31rrp"]
 [ext_resource type="Script" uid="uid://cqvp0iwdhvele" path="res://Scripts/UI/MoneyUI.gd" id="4_alygl"]
-[ext_resource type="Script" uid="uid://d4any1y1a1bel" path="res://Scripts/UI/Tools/FoodToolUI.gd" id="5_bhhpe"]
+[ext_resource type="Script" uid="uid://d4any1y1a1bel" path="res://Scripts/UI/Tools/FoodToolButtonUI.gd" id="5_bhhpe"]
 [ext_resource type="PackedScene" uid="uid://bypvjwsyd8k7d" path="res://Prefabs/tool_cooldown_bar.tscn" id="6_8awdn"]
 [ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="7_kjarb"]
-[ext_resource type="Script" uid="uid://bjp0uvkvaewi8" path="res://Scripts/UI/Tools/CleanToolUI.gd" id="8_eg5mh"]
-[ext_resource type="Script" uid="uid://ddykix21fqbv7" path="res://Scripts/UI/Tools/FunToolUI.gd" id="9_np534"]
+[ext_resource type="Script" uid="uid://bjp0uvkvaewi8" path="res://Scripts/UI/Tools/CleanToolButtonUI.gd" id="8_eg5mh"]
+[ext_resource type="Script" uid="uid://ddykix21fqbv7" path="res://Scripts/UI/Tools/FunToolButtonUI.gd" id="9_np534"]
 [ext_resource type="PackedScene" uid="uid://cgrch2yafavjp" path="res://Prefabs/UI/Shop.tscn" id="10_30r5c"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kxuq"]
@@ -23,6 +23,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Background" type="TextureRect" parent="." unique_id=945242006]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -251,7 +252,6 @@ text = "Clean"
 script = ExtResource("8_eg5mh")
 cooldown_bar = NodePath("ToolCooldownBar")
 button = NodePath(".")
-STAT_TO_DISPLAY = 1
 
 [node name="ButtonAudio" type="Node3D" parent="ActionButtons/CleanButton" unique_id=677386874]
 script = ExtResource("7_kjarb")
@@ -275,7 +275,6 @@ text = "Fun
 script = ExtResource("9_np534")
 cooldown_bar = NodePath("ToolCooldownBar")
 button = NodePath(".")
-STAT_TO_DISPLAY = 2
 
 [node name="ButtonAudio" type="Node3D" parent="ActionButtons/FunButton" unique_id=111019138]
 script = ExtResource("7_kjarb")

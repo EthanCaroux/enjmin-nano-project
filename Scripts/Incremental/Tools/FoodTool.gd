@@ -5,15 +5,19 @@ extends Tool
 @export var VALUE : float = 20.0
 @export var MONEY_GENERATED: float = 10.0
 @export var COOLDOWN: float = 20.0
+@export var UPGRADE : FoodTool:
+	set(value):
+		UPGRADE = value
+		TOOL_UPGRADE = value
+		
+@export_group("Visuals")
+@export var SCENE_SPRITE_FULL : Texture2D
 
 var tool_timer : float = 0
 var readyToUse = false
 
 var STAT_TO_TARGET : Monster.MonsterStatType = Monster.MonsterStatType.SATIATION
-@export var UPGRADE : FoodTool:
-	set(value):
-		UPGRADE = value
-		TOOL_UPGRADE = value
+
 
 var bowl_filled : bool = false
 

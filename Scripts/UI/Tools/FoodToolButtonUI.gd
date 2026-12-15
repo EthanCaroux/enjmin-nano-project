@@ -1,10 +1,10 @@
-class_name FunToolUI
+class_name FoodToolButtonUI
 extends Node
 
-var tool : Tool
+var tool : FoodTool
 @export var cooldown_bar : TextureProgressBar
 @export var button : Button
-@export var STAT_TO_DISPLAY : Monster.MonsterStatType
+var STAT_TO_DISPLAY : Monster.MonsterStatType = Monster.MonsterStatType.SATIATION
 
 func _ready() -> void:
 	update_tool(STAT_TO_DISPLAY)
@@ -12,7 +12,7 @@ func _ready() -> void:
 	ToolManager.on_tool_changed.connect(update_tool)
 
 func reset() -> void :
-	cooldown_bar.max_value = tool.next_cooldown
+	cooldown_bar.max_value = tool.COOLDOWN
 	cooldown_bar.step = 0.001
 	cooldown_bar.visible = false
 

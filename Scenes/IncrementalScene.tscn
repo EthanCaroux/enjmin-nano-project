@@ -3,6 +3,29 @@
 [ext_resource type="PackedScene" uid="uid://dpbfm3nd7ujhg" path="res://Prefabs/incremental_game_manager.tscn" id="1_h35if"]
 [ext_resource type="PackedScene" uid="uid://bjvv7tp4onfg4" path="res://Prefabs/tool_manager.tscn" id="2_wprbu"]
 [ext_resource type="PackedScene" uid="uid://bwtoh2buewnbk" path="res://Prefabs/UI/incremental_scene_ui.tscn" id="3_wprbu"]
+[ext_resource type="Texture2D" uid="uid://cfkkgy6jnqii8" path="res://Visuals/Incremental/Room/ParquetScene2D3D.png" id="4_wxdeo"]
+[ext_resource type="Texture2D" uid="uid://dtyn83p28v7xm" path="res://Visuals/Incremental/Room/PlafondScene2D3D.png" id="5_dtb4o"]
+[ext_resource type="Texture2D" uid="uid://baca5q7bagqta" path="res://Visuals/Incremental/Room/CotéGaucheDroiteScene2D3D.png" id="5_gujf1"]
+[ext_resource type="Texture2D" uid="uid://ml0ntd8e3f0f" path="res://Visuals/Incremental/Room/FondScene2D3D.png" id="7_qnuqv"]
+[ext_resource type="Texture2D" uid="uid://b460bssn0hj6l" path="res://Visuals/Incremental/Room/Sleep/BEDLVL2.png" id="8_qnuqv"]
+[ext_resource type="Texture2D" uid="uid://cc8jnye8ki7qj" path="res://Visuals/Incremental/Room/Fun/PlaisirLVL2.png" id="9_gqpw4"]
+[ext_resource type="Texture2D" uid="uid://dbs0meefupjrw" path="res://Visuals/Incremental/Room/Food/1Gamelle.png" id="10_xgpqk"]
+[ext_resource type="Texture2D" uid="uid://clejoxj4m1qwy" path="res://Visuals/Incremental/Room/Sleep/3LampAuto.png" id="10_ypfhe"]
+[ext_resource type="Script" uid="uid://e3pp4y5ej1kp" path="res://Scripts/UI/Tools/FoodToolUI.gd" id="11_xgpqk"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4kxuq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mti6b"]
+albedo_texture = ExtResource("4_wxdeo")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4kxuq"]
+albedo_texture = ExtResource("5_dtb4o")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mm1bc"]
+albedo_texture = ExtResource("5_gujf1")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dtb4o"]
+albedo_texture = ExtResource("7_qnuqv")
 
 [node name="IncrementalScene" type="Node3D" unique_id=423854651]
 
@@ -11,3 +34,61 @@
 [node name="ToolManager" parent="." unique_id=644661104 instance=ExtResource("2_wprbu")]
 
 [node name="IncrementalSceneUI" parent="." unique_id=839002418 instance=ExtResource("3_wprbu")]
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1924116512]
+
+[node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=1353159118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5339983, 1.5108806)
+fov = 40.0
+
+[node name="Room" type="Node3D" parent="Node3D" unique_id=831335317]
+
+[node name="Floor" type="MeshInstance3D" parent="Node3D/Room" unique_id=231857945]
+mesh = SubResource("PlaneMesh_4kxuq")
+surface_material_override/0 = SubResource("StandardMaterial3D_mti6b")
+
+[node name="Ceilling" type="MeshInstance3D" parent="Node3D/Room" unique_id=1873741137]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 1.0507517, 0)
+mesh = SubResource("PlaneMesh_4kxuq")
+surface_material_override/0 = SubResource("StandardMaterial3D_4kxuq")
+
+[node name="LeftWall" type="MeshInstance3D" parent="Node3D/Room" unique_id=17253136]
+transform = Transform3D(-4.371139e-08, 1, -2.4478377e-08, 0, -4.371139e-08, -0.56, -1, -4.371139e-08, 1.0699839e-15, -1.033, 0.5, 0.013)
+mesh = SubResource("PlaneMesh_4kxuq")
+surface_material_override/0 = SubResource("StandardMaterial3D_mm1bc")
+
+[node name="RightWall" type="MeshInstance3D" parent="Node3D/Room" unique_id=546154185]
+transform = Transform3D(-4.371139e-08, -1, 2.4478377e-08, 0, -4.371139e-08, -0.56, 1, -4.371139e-08, 1.0699839e-15, 0.969, 0.5201024, 0)
+mesh = SubResource("PlaneMesh_4kxuq")
+surface_material_override/0 = SubResource("StandardMaterial3D_mm1bc")
+
+[node name="BackWall" type="MeshInstance3D" parent="Node3D/Room" unique_id=1642125101]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -0.56, 0, 1, -2.4478377e-08, -0.004, 0.51353216, -0.8595496)
+mesh = SubResource("PlaneMesh_4kxuq")
+surface_material_override/0 = SubResource("StandardMaterial3D_dtb4o")
+
+[node name="SleepUpgrade" type="Sprite3D" parent="Node3D" unique_id=1726435767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6184275, 0.31263518, -0.07840854)
+pixel_size = 0.0007
+texture = ExtResource("8_qnuqv")
+
+[node name="FunUpgrade" type="Sprite3D" parent="Node3D" unique_id=2037998900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.218, 0.099, -0.096)
+pixel_size = 0.0003
+texture = ExtResource("9_gqpw4")
+
+[node name="FoodUpgrade" type="Sprite3D" parent="Node3D" unique_id=1283685803 node_paths=PackedStringArray("foodUpgrade")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.212, 0.144, 0.034)
+pixel_size = 0.0002
+texture = ExtResource("10_xgpqk")
+script = ExtResource("11_xgpqk")
+foodUpgrade = NodePath(".")
+EMPTY_SPRITE = ExtResource("10_xgpqk")
+
+[node name="Lampe" type="Sprite3D" parent="Node3D" unique_id=1596918947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013, 0.924, 0.144)
+pixel_size = 0.0002
+texture = ExtResource("10_ypfhe")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Node3D" unique_id=1494459425]
+transform = Transform3D(1, 0, 0, 0, -0.66375524, -0.74794984, 0, 0.74794984, -0.66375524, 0, 0.9298384, 0)
