@@ -9,10 +9,10 @@ var light_intensity_target : float = 0.6
 
 @export var sound_blink : FmodEventEmitter3D
 
-var blinking_timer
+var blinking_timer : float
 
 func _enter_tree() -> void:
-	_blink()
+	get_tree().create_timer(blinking_frequency).timeout.connect(_blink)
 
 func _process(delta : float) -> void:
 	if not active:
@@ -31,4 +31,4 @@ func _process(delta : float) -> void:
 func _blink():
 	blinking_timer = blinking_duration
 	sound_blink.play()
-	get_tree().create_timer(6).timeout.connect(_blink)
+	get_tree().create_timer(blinking_frequency).timeout.connect(_blink)
