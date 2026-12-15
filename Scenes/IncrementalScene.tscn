@@ -15,6 +15,13 @@
 [ext_resource type="Texture2D" uid="uid://clejoxj4m1qwy" path="res://Visuals/Incremental/Room/Sleep/3LampAuto.png" id="10_ypfhe"]
 [ext_resource type="Script" uid="uid://dtq6f3js88ymb" path="res://Scripts/UI/Tools/FunToolUI.gd" id="11_ih37b"]
 [ext_resource type="Script" uid="uid://e3pp4y5ej1kp" path="res://Scripts/UI/Tools/FoodToolUI.gd" id="11_xgpqk"]
+[ext_resource type="Texture2D" uid="uid://8hclo3o04w8m" path="res://Visuals/UI/IndicationPanel/Panneau besoin cliquable.png" id="16_ohq1e"]
+[ext_resource type="Texture2D" uid="uid://bjvsvqrf6epte" path="res://Visuals/UI/IndicationPanel/NeedPanel.png" id="17_a57as"]
+[ext_resource type="Texture2D" uid="uid://bl36u0sujyx2r" path="res://Visuals/UI/IndicationPanel/ICONEFOOT.png" id="18_12vor"]
+[ext_resource type="Script" uid="uid://c1x2n4ccjakky" path="res://Scripts/UI/MonsterStatIconUI.gd" id="19_12vor"]
+[ext_resource type="Texture2D" uid="uid://dw2f3c65d4pve" path="res://Visuals/UI/IndicationPanel/ICONEPOOP.png" id="19_smad3"]
+[ext_resource type="Texture2D" uid="uid://cagm3dtqlg24p" path="res://Visuals/UI/IndicationPanel/ICONESTOMACH.png" id="20_iql10"]
+[ext_resource type="Texture2D" uid="uid://dxpv5ak7xwrms" path="res://Visuals/UI/IndicationPanel/ICONESLEEP.png" id="21_6vb4h"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_4kxuq"]
 
@@ -30,6 +37,12 @@ albedo_texture = ExtResource("5_gujf1")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dtb4o"]
 albedo_texture = ExtResource("7_qnuqv")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4kxuq"]
+texture = ExtResource("16_ohq1e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mti6b"]
+texture = ExtResource("17_a57as")
+
 [node name="IncrementalScene" type="Node3D" unique_id=423854651]
 
 [node name="IncrementalGameManager" parent="." unique_id=426185823 instance=ExtResource("1_h35if")]
@@ -37,6 +50,8 @@ albedo_texture = ExtResource("7_qnuqv")
 [node name="ToolManager" parent="." unique_id=644661104 instance=ExtResource("2_wprbu")]
 
 [node name="IncrementalSceneUI" parent="." unique_id=839002418 instance=ExtResource("3_wprbu")]
+offset_top = 139.0
+offset_bottom = 139.0
 
 [node name="Node3D" type="Node3D" parent="." unique_id=1924116512]
 
@@ -105,3 +120,70 @@ texture = ExtResource("10_ypfhe")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Node3D" unique_id=1494459425]
 transform = Transform3D(1, 0, 0, 0, -0.66375524, -0.74794984, 0, 0.74794984, -0.66375524, 0, 0.9298384, 0)
+
+[node name="HealthStatIndicatorsUI" type="Control" parent="." unique_id=514252200]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Panel" type="Panel" parent="HealthStatIndicatorsUI" unique_id=1447613754]
+layout_mode = 1
+offset_left = -1.0
+offset_top = -65.0
+offset_right = 719.0
+offset_bottom = 335.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_4kxuq")
+
+[node name="NeedsPanel" type="Panel" parent="HealthStatIndicatorsUI" unique_id=1600391135]
+layout_mode = 1
+offset_left = -1.0
+offset_top = -65.0
+offset_right = 719.0
+offset_bottom = 335.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_mti6b")
+
+[node name="FunIcon" type="TextureRect" parent="HealthStatIndicatorsUI/NeedsPanel" unique_id=324826809 node_paths=PackedStringArray("icon")]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 108.0
+offset_right = 203.0
+offset_bottom = 291.0
+texture = ExtResource("18_12vor")
+expand_mode = 3
+script = ExtResource("19_12vor")
+STAT_TO_DISPLAY = 2
+icon = NodePath(".")
+
+[node name="CleanIcon" type="TextureRect" parent="HealthStatIndicatorsUI/NeedsPanel" unique_id=608461761 node_paths=PackedStringArray("icon")]
+layout_mode = 0
+offset_left = 181.0
+offset_top = 108.0
+offset_right = 367.0
+offset_bottom = 291.0
+texture = ExtResource("19_smad3")
+expand_mode = 3
+script = ExtResource("19_12vor")
+STAT_TO_DISPLAY = 1
+icon = NodePath(".")
+
+[node name="FoodIcon" type="TextureRect" parent="HealthStatIndicatorsUI/NeedsPanel" unique_id=1809620023 node_paths=PackedStringArray("icon")]
+layout_mode = 0
+offset_left = 351.0
+offset_top = 108.0
+offset_right = 537.0
+offset_bottom = 291.0
+texture = ExtResource("20_iql10")
+expand_mode = 3
+script = ExtResource("19_12vor")
+icon = NodePath(".")
+
+[node name="SleepIcon" type="TextureRect" parent="HealthStatIndicatorsUI/NeedsPanel" unique_id=1944983727 node_paths=PackedStringArray("icon")]
+layout_mode = 0
+offset_left = 517.0
+offset_top = 108.0
+offset_right = 703.0
+offset_bottom = 291.0
+texture = ExtResource("21_6vb4h")
+expand_mode = 3
+script = ExtResource("19_12vor")
+STAT_TO_DISPLAY = 3
+icon = NodePath(".")

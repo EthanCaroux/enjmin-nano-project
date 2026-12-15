@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="Monster" format=3 uid="uid://chgoe6gdk4m6j"]
 
-[ext_resource type="Script" uid="uid://cmnk2j1jtv3y6" path="res://Scripts/CurveEvents/MonsterHealthStat.gd" id="1_r5r50"]
+[ext_resource type="Script" uid="uid://cmnk2j1jtv3y6" path="res://Scripts/Monster/MonsterHealthStat.gd" id="1_r5r50"]
 [ext_resource type="Resource" uid="uid://d02po047q5gim" path="res://Resources/MonsterHealthStats/SatiationStat.tres" id="2_ej072"]
-[ext_resource type="Script" uid="uid://j8rqrq144ceb" path="res://Scripts/CurveEvents/MonsterStat.gd" id="2_yrai7"]
+[ext_resource type="Script" uid="uid://j8rqrq144ceb" path="res://Scripts/Monster/MonsterStat.gd" id="2_yrai7"]
 [ext_resource type="Resource" uid="uid://csl4c61dcbdj7" path="res://Resources/MonsterHealthStats/CleanlinessStat.tres" id="3_enfjg"]
 [ext_resource type="Script" uid="uid://dagt88wxtrl7l" path="res://Scripts/Monster/Monster.gd" id="3_hlwgq"]
 [ext_resource type="Resource" uid="uid://crpynnsbqt7uv" path="res://Resources/MonsterHealthStats/FunStat.tres" id="4_fx848"]

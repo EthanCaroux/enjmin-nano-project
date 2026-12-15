@@ -34,9 +34,17 @@ texture = ExtResource("1_ufq4b")
 
 [node name="LightPanel" type="Panel" parent="." unique_id=1177497279 node_paths=PackedStringArray("lightpanel")]
 visible = false
-layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1000.0
+offset_top = -577.0
+offset_right = -1000.0
+offset_bottom = -577.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
 theme_override_styles/panel = SubResource("StyleBoxFlat_4kxuq")
 script = ExtResource("2_b6dh2")
 lightpanel = NodePath(".")
@@ -163,8 +171,8 @@ grow_horizontal = 0
 [node name="Restfulness" type="Label" parent="Monster Stats" unique_id=171028712 node_paths=PackedStringArray("label", "number_pop_position")]
 layout_mode = 0
 offset_top = 150.0
-offset_right = 147.0
-offset_bottom = 186.0
+offset_right = 255.0
+offset_bottom = 197.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
