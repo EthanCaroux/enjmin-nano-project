@@ -7,7 +7,7 @@ func _process(delta: float) -> void:
 	#$"Monster Stats/Satisfaction".text = "Satisfaction : %d" % gameManager.monster.satisfaction
 	$"Monster Stats/Growth".text = "Growth : %d" % IncrementalGameManager.monster.growth
 	
-	$"General Stats/Money".text = "Money : %d" % IncrementalGameManager.money
+	#$"General Stats/Money".text = "Money : %d" % IncrementalGameManager.money
 	
 	var minutes: int = floor(time_passed / 60.0)
 	var seconds: int = time_passed - minutes * 60
