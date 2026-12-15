@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="Tool" format=3 uid="uid://tjp0wh21dx4i"]
 
 [ext_resource type="Script" uid="uid://cq412m1wlkw46" path="res://Scripts/Tool.gd" id="1_7lb6p"]
+[ext_resource type="Texture2D" uid="uid://0cr0bsdvtq2m" path="res://Visuals/Tools/Food/Potatoes.png" id="1_edu6x"]
 
 [resource]
 script = ExtResource("1_7lb6p")
@@ -8,4 +9,5 @@ NAME = "FoodTool2"
 VALUE = 40.0
 MONEY_GENERATED = 30.0
 COOLDOWN = 3.0
+TOOL_IMAGE = ExtResource("1_edu6x")
 metadata/_custom_type_script = "uid://cq412m1wlkw46"

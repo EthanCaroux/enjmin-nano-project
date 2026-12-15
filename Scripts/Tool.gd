@@ -1,6 +1,7 @@
 class_name Tool
 extends Resource
 
+@export_group("Data")
 @export var NAME : String
 @export var VALUE : float = 20.0
 @export var MONEY_GENERATED: float = 10.0
@@ -8,6 +9,9 @@ extends Resource
 @export var UPGRADE_COST: float = 100.0
 @export var TARGETED_STAT : Monster.MonsterStatType
 @export var TOOL_UPGRADE: Tool
+
+@export_group("Display")
+@export var TOOL_IMAGE : Texture2D
 
 var tool_timer : float = 0
 var readyToUse = false

@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cqaic74i1ay7t" path="res://Visuals/Shop/Market/Panel.png" id="1_oludc"]
 [ext_resource type="Texture2D" uid="uid://djuhd67u7gd2" path="res://Visuals/Shop/Market/Sticker.png" id="2_cudl5"]
+[ext_resource type="Script" uid="uid://by8dbgplribo8" path="res://Scripts/UI/ToolUpgradeButtonUI.gd" id="2_osel5"]
 [ext_resource type="Texture2D" uid="uid://g8ne6434eab1" path="res://Visuals/Shop/Market/LvlPanel.png" id="3_osel5"]
 [ext_resource type="Texture2D" uid="uid://bbwt17q2da3wd" path="res://Visuals/Shop/Market/PanelRope.png" id="4_jnfpi"]
 [ext_resource type="FontFile" uid="uid://c5xkegqdb61lw" path="res://Visuals/Fonts/The Last Shuriken.ttf" id="5_mr6v8"]
@@ -17,12 +18,27 @@ texture = ExtResource("2_cudl5")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f2pws"]
 texture = ExtResource("3_osel5")
 
-[node name="ToolPanel" type="Panel" unique_id=1214423575]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oludc"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_osel5"]
+bg_color = Color(1, 1, 1, 0.46666667)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cudl5"]
+bg_color = Color(0.9333333, 1, 0, 0.2901961)
+
+[node name="ToolPanel" type="Panel" unique_id=1214423575 node_paths=PackedStringArray("statLabel", "upgradeLabel", "currentToolImage", "upgradeImage", "automateImage")]
 offset_left = 42.0
 offset_top = 281.0
 offset_right = 819.0
 offset_bottom = 526.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_62yky")
+script = ExtResource("2_osel5")
+statLabel = NodePath("StatLabel")
+upgradeLabel = NodePath("LvlUp/UpgradeLabel")
+currentToolImage = NodePath("Sticker/CurrentToolImage")
+upgradeImage = NodePath("UpgradeImage")
+automateImage = NodePath("AutomateImage")
 
 [node name="Sticker" type="Panel" parent="." unique_id=887427106]
 layout_mode = 1
@@ -32,20 +48,56 @@ offset_right = 245.0
 offset_bottom = 195.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_qwqyf")
 
-[node name="LvlUp" type="Panel" parent="Sticker" unique_id=514796689]
+[node name="CurrentToolImage" type="TextureRect" parent="Sticker" unique_id=1751996985]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -54.5
+offset_top = -54.5
+offset_right = 54.5
+offset_bottom = 54.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_2f0we")
+expand_mode = 3
+
+[node name="LvlUp" type="Panel" parent="." unique_id=514796689]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 71.0
-offset_top = -97.0
-offset_right = 342.0
-offset_bottom = 15.0
+offset_left = -143.5
+offset_top = -147.0
+offset_right = 127.5
+offset_bottom = -35.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f2pws")
+
+[node name="UpgradeLabel" type="Label" parent="LvlUp" unique_id=1520791809]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -112.5
+offset_top = -87.0
+offset_right = 118.5
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_mr6v8")
+theme_override_font_sizes/font_size = 40
+text = "LVL UP"
+vertical_alignment = 1
 
 [node name="Rope" type="TextureRect" parent="." unique_id=334485592]
 layout_mode = 1
@@ -88,35 +140,6 @@ theme_override_font_sizes/font_size = 30
 text = "SATIETE NV"
 vertical_alignment = 1
 
-[node name="UpgradeLabel" type="Label" parent="." unique_id=1520791809]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -120.5
-offset_top = -122.0
-offset_right = 110.5
-offset_bottom = -54.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("5_mr6v8")
-theme_override_font_sizes/font_size = 40
-text = "LVL UP"
-vertical_alignment = 1
-
-[node name="CurrentToolImage" type="TextureRect" parent="." unique_id=1751996985]
-layout_mode = 1
-offset_left = 120.0
-offset_top = 68.0
-offset_right = 229.0
-offset_bottom = 177.0
-texture = ExtResource("6_2f0we")
-expand_mode = 3
-
 [node name="UpgradeImage" type="TextureRect" parent="." unique_id=1842659862]
 layout_mode = 1
 anchors_preset = 1
@@ -145,3 +168,22 @@ grow_horizontal = 0
 grow_vertical = 0
 texture = ExtResource("7_g2t22")
 expand_mode = 3
+
+[node name="Button" type="Button" parent="." unique_id=1794908658]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -384.5
+offset_top = -80.5
+offset_right = 370.5
+offset_bottom = 81.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_oludc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_osel5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cudl5")
+
+[connection signal="pressed" from="Button" to="." method="upgrade_tool"]

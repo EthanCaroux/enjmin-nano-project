@@ -43,7 +43,7 @@
 [ext_resource type="Resource" uid="uid://bf47hhrodojxg" path="res://Resources/StationaryItems/TestCleanItem.tres" id="36_gwel4"]
 [ext_resource type="Resource" uid="uid://bwi5cnose3dkx" path="res://Resources/StationaryItems/TestFunItem.tres" id="37_jsho3"]
 [ext_resource type="Script" uid="uid://c11egj43a6c8x" path="res://Scripts/UI/ShopUI.gd" id="38_4y5lm"]
-[ext_resource type="Script" uid="uid://1gbjsjkcqgjs" path="res://Scripts/UI/UpgradeButtonsUI.gd" id="39_2d4gg"]
+[ext_resource type="Script" path="res://Scripts/UI/UpgradeButtonsUI.gd" id="39_2d4gg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kxuq"]
 bg_color = Color(0, 0, 0, 0.6156863)

@@ -374,6 +374,7 @@ offset_right = 396.0
 offset_bottom = 134.0
 grow_horizontal = 2
 grow_vertical = 2
+STAT_TO_DISPLAY = 1
 
 [node name="ToolPanel3" parent="ShopUI/MarketDisplay" unique_id=482365119 instance=ExtResource("6_miy6b")]
 layout_mode = 1
@@ -388,6 +389,7 @@ offset_right = 396.0
 offset_bottom = 314.0
 grow_horizontal = 2
 grow_vertical = 2
+STAT_TO_DISPLAY = 2
 
 [node name="ToolPanel4" parent="ShopUI/MarketDisplay" unique_id=624498326 instance=ExtResource("6_miy6b")]
 layout_mode = 1
