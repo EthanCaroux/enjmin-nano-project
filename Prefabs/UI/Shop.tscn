@@ -1,0 +1,200 @@
+[gd_scene format=3 uid="uid://cgrch2yafavjp"]
+
+[ext_resource type="Texture2D" uid="uid://cg8ouxrra7c3m" path="res://Visuals/Interface_propre_1.png" id="1_ib1rb"]
+[ext_resource type="Texture2D" uid="uid://5tde6nc25a0t" path="res://Visuals/Shop/Shop_background.png" id="2_3duwf"]
+[ext_resource type="Texture2D" uid="uid://bxff75e34uj5j" path="res://Visuals/Shop/Fond jaune Market.png" id="2_f2pws"]
+[ext_resource type="Texture2D" uid="uid://sojnd3o4dobp" path="res://Visuals/Shop/MarketPanel.png" id="3_miy6b"]
+[ext_resource type="Texture2D" uid="uid://bkhmojl7f7gb1" path="res://Visuals/Shop/RopeMArket.png" id="4_l27bl"]
+[ext_resource type="PackedScene" uid="uid://d3xvkdw532k5g" path="res://Prefabs/UI/Shop/tool_panel.tscn" id="6_miy6b"]
+[ext_resource type="FontFile" uid="uid://c5xkegqdb61lw" path="res://Visuals/Fonts/The Last Shuriken.ttf" id="9_bro3p"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4kxuq"]
+texture = ExtResource("1_ib1rb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6vnta"]
+texture = ExtResource("2_f2pws")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mm1bc"]
+texture = ExtResource("3_miy6b")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mti6b"]
+texture = ExtResource("2_3duwf")
+
+[node name="Shop" type="Control" unique_id=1857711841]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1592758742]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_4kxuq")
+
+[node name="ShopUI" type="Control" parent="." unique_id=345412994]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StatDisplay" type="Panel" parent="ShopUI" unique_id=987172064]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -964.0
+offset_right = -19.0
+offset_bottom = 581.0
+grow_horizontal = 0
+
+[node name="MarketDisplay" type="Panel" parent="ShopUI" unique_id=307249659]
+visible = false
+layout_mode = 1
+offset_left = 79.0
+offset_top = 20.0
+offset_right = 925.0
+offset_bottom = 1156.0
+
+[node name="Background" type="Panel" parent="ShopUI/MarketDisplay" unique_id=675852276]
+layout_mode = 1
+offset_right = 846.0
+offset_bottom = 1136.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_6vnta")
+
+[node name="MarketSign" type="Panel" parent="ShopUI/MarketDisplay" unique_id=449636977]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -429.0
+offset_right = 441.0
+offset_bottom = 356.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_mm1bc")
+
+[node name="Rope" type="TextureRect" parent="ShopUI/MarketDisplay/MarketSign" unique_id=450058942]
+layout_mode = 1
+offset_left = 75.0
+offset_top = -56.0
+offset_right = 201.0
+offset_bottom = 64.0
+texture = ExtResource("4_l27bl")
+expand_mode = 1
+
+[node name="Rope2" type="TextureRect" parent="ShopUI/MarketDisplay/MarketSign" unique_id=1081644719]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -178.0
+offset_top = -56.0
+offset_right = -52.0
+offset_bottom = 64.0
+grow_horizontal = 0
+texture = ExtResource("4_l27bl")
+expand_mode = 1
+
+[node name="TitleLabel" type="Label" parent="ShopUI/MarketDisplay/MarketSign" unique_id=2039511570]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -257.0
+offset_top = 138.0
+offset_right = 247.0
+offset_bottom = 249.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("9_bro3p")
+theme_override_font_sizes/font_size = 110
+text = "Market"
+
+[node name="ToolPanel" parent="ShopUI/MarketDisplay" unique_id=1214423575 instance=ExtResource("6_miy6b")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -381.0
+offset_top = -287.0
+offset_right = 396.0
+offset_bottom = -42.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ToolPanel2" parent="ShopUI/MarketDisplay" unique_id=1919360635 instance=ExtResource("6_miy6b")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -381.0
+offset_top = -111.0
+offset_right = 396.0
+offset_bottom = 134.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ToolPanel3" parent="ShopUI/MarketDisplay" unique_id=482365119 instance=ExtResource("6_miy6b")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -381.0
+offset_top = 69.0
+offset_right = 396.0
+offset_bottom = 314.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ToolPanel4" parent="ShopUI/MarketDisplay" unique_id=624498326 instance=ExtResource("6_miy6b")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -381.0
+offset_top = 247.0
+offset_right = 396.0
+offset_bottom = 492.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TamaDisplay" type="Panel" parent="ShopUI" unique_id=1581225053]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -962.0
+offset_top = -505.0
+offset_right = -15.0
+offset_bottom = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="ShopBackgroundPanel" type="Panel" parent="ShopUI" unique_id=1957805893]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1880.0
+offset_bottom = 1040.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_mti6b")
