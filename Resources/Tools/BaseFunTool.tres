@@ -5,6 +5,8 @@
 
 [resource]
 script = ExtResource("1_0bmuh")
+NAME = "Fun Tool"
 COOLDOWN = 5.0
+TARGETED_STAT = 2
 TOOL_UPGRADE = ExtResource("1_yd0xm")
 metadata/_custom_type_script = "uid://cq412m1wlkw46"

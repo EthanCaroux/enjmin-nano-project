@@ -8,6 +8,9 @@ extends Resource
 
 var current_value : float = 0
 
+func start() -> void:
+	reset()
+
 func reset() -> void:
 	current_value = STARTING_VALUE
 

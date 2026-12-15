@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://borhc31ykqrmx" path="res://Visuals/icon.svg" id="1_cxmxh"]
 [ext_resource type="PackedScene" uid="uid://dpbfm3nd7ujhg" path="res://Prefabs/incremental_game_manager.tscn" id="2_bpsyq"]
 [ext_resource type="Texture2D" uid="uid://bpt2x4d48s11t" path="res://Visuals/NanoGroupe5-Canva-PresentationDay1-v1.png" id="7_oylfw"]
+[ext_resource type="Script" uid="uid://by8dbgplribo8" path="res://Scripts/UI/ToolUpgradeButtonUI.gd" id="19_qnwef"]
 [ext_resource type="Script" uid="uid://ckkf0u6bkhbd0" path="res://Scripts/UI/MonsterStatUI.gd" id="21_bcjlv"]
 [ext_resource type="Script" uid="uid://ypoxunfxau08" path="res://Scripts/UI/LightUI.gd" id="22_6b4jt"]
 [ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="22_bcjlv"]
@@ -16,7 +17,6 @@
 [ext_resource type="Script" uid="uid://chkv3wx6i0tcc" path="res://Scripts/Incremental/StationaryBuffItem.gd" id="30_c5qls"]
 [ext_resource type="Resource" uid="uid://bqtc1o03eu1py" path="res://Resources/StationaryItems/TestFoodItem.tres" id="31_bpsyq"]
 [ext_resource type="Script" uid="uid://c11egj43a6c8x" path="res://Scripts/UI/ShopUI.gd" id="32_c5qls"]
-[ext_resource type="Script" uid="uid://1gbjsjkcqgjs" path="res://Scenes/UI/UpgradeButtonsUI.gd" id="32_jomf7"]
 [ext_resource type="Resource" uid="uid://bf47hhrodojxg" path="res://Resources/StationaryItems/TestCleanItem.tres" id="35_y7psq"]
 [ext_resource type="Resource" uid="uid://bwi5cnose3dkx" path="res://Resources/StationaryItems/TestFunItem.tres" id="36_5pujn"]
 
@@ -372,7 +372,7 @@ offset_top = -191.0
 offset_right = 40.0
 offset_bottom = -151.0
 
-[node name="FoodButton" type="Button" parent="ActionButtons" unique_id=291494984 node_paths=PackedStringArray("cooldown_bar")]
+[node name="FoodButton" type="Button" parent="ActionButtons" unique_id=291494984 node_paths=PackedStringArray("cooldown_bar", "button")]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 419.0
@@ -382,6 +382,7 @@ theme_override_font_sizes/font_size = 40
 text = "Food"
 script = ExtResource("22_islx7")
 cooldown_bar = NodePath("ToolCooldownBar")
+button = NodePath(".")
 
 [node name="ToolCooldownBar" parent="ActionButtons/FoodButton" unique_id=1292087603 instance=ExtResource("23_nxw12")]
 layout_mode = 0
@@ -393,7 +394,7 @@ script = ExtResource("22_bcjlv")
 event_name = "event:/UI/Minigame/Feed"
 event_guid = "{eb9f4c4a-1a58-4e5a-b105-652f4fca4d2c}"
 
-[node name="CleanButton" type="Button" parent="ActionButtons" unique_id=1745024056 node_paths=PackedStringArray("cooldown_bar")]
+[node name="CleanButton" type="Button" parent="ActionButtons" unique_id=1745024056 node_paths=PackedStringArray("cooldown_bar", "button")]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 556.0
@@ -403,6 +404,8 @@ theme_override_font_sizes/font_size = 40
 text = "Clean"
 script = ExtResource("22_islx7")
 cooldown_bar = NodePath("ToolCooldownBar")
+button = NodePath(".")
+STAT_TO_DISPLAY = 1
 
 [node name="ButtonAudio" type="Node3D" parent="ActionButtons/CleanButton" unique_id=1973077875]
 script = ExtResource("22_bcjlv")
@@ -414,7 +417,7 @@ event_guid = "{2967376b-6915-4b52-aef2-984bb6538ef7}"
 [node name="ToolCooldownBar" parent="ActionButtons/CleanButton" unique_id=703669663 instance=ExtResource("23_nxw12")]
 layout_mode = 0
 
-[node name="FunButton" type="Button" parent="ActionButtons" unique_id=13054299 node_paths=PackedStringArray("cooldown_bar")]
+[node name="FunButton" type="Button" parent="ActionButtons" unique_id=13054299 node_paths=PackedStringArray("cooldown_bar", "button")]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 696.0
@@ -425,6 +428,8 @@ text = "Fun
 "
 script = ExtResource("22_islx7")
 cooldown_bar = NodePath("ToolCooldownBar")
+button = NodePath(".")
+STAT_TO_DISPLAY = 2
 
 [node name="ButtonAudio" type="Node3D" parent="ActionButtons/FunButton" unique_id=276380029]
 script = ExtResource("22_bcjlv")
@@ -547,18 +552,13 @@ offset_bottom = 200.0
 theme_override_font_sizes/font_size = 40
 text = "Back To Tama"
 
-[node name="UpgradeButtons" type="Control" parent="ShopButtons/Shop/ShopDisplay" unique_id=789946759 node_paths=PackedStringArray("food_button", "clean_button", "fun_button", "rest_button")]
+[node name="UpgradeButtons" type="Control" parent="ShopButtons/Shop/ShopDisplay" unique_id=789946759]
 z_index = 6
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-script = ExtResource("32_jomf7")
-food_button = NodePath("UpgradeFoodButton")
-clean_button = NodePath("UpgradeCleanButton")
-fun_button = NodePath("UpgradeFunButton")
-rest_button = NodePath("UpgradeRestButton")
 
-[node name="UpgradeFoodButton" type="Button" parent="ShopButtons/Shop/ShopDisplay/UpgradeButtons" unique_id=1898458930]
+[node name="UpgradeFoodButton" type="Button" parent="ShopButtons/Shop/ShopDisplay/UpgradeButtons" unique_id=1898458930 node_paths=PackedStringArray("button")]
 layout_mode = 0
 offset_left = 247.0
 offset_top = 728.0
@@ -567,6 +567,8 @@ offset_bottom = 852.0
 theme_override_font_sizes/font_size = 40
 text = "Upgrade Food"
 autowrap_mode = 2
+script = ExtResource("19_qnwef")
+button = NodePath(".")
 
 [node name="ButtonAudio" type="Node3D" parent="ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeFoodButton" unique_id=953410245]
 script = ExtResource("22_bcjlv")
@@ -575,7 +577,7 @@ script = ExtResource("22_bcjlv")
 event_name = "event:/UI/Minigame/BuyUpgrade"
 event_guid = "{8aa84855-4277-44e4-9bd9-8b27a8d17f1c}"
 
-[node name="UpgradeCleanButton" type="Button" parent="ShopButtons/Shop/ShopDisplay/UpgradeButtons" unique_id=1372244813]
+[node name="UpgradeCleanButton" type="Button" parent="ShopButtons/Shop/ShopDisplay/UpgradeButtons" unique_id=1372244813 node_paths=PackedStringArray("button")]
 layout_mode = 0
 offset_left = 537.0
 offset_top = 728.0
@@ -584,6 +586,9 @@ offset_bottom = 852.0
 theme_override_font_sizes/font_size = 40
 text = "Upgrade Clean"
 autowrap_mode = 2
+script = ExtResource("19_qnwef")
+STAT_TO_DISPLAY = 1
+button = NodePath(".")
 
 [node name="ButtonAudio" type="Node3D" parent="ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeCleanButton" unique_id=526731193]
 script = ExtResource("22_bcjlv")
@@ -592,7 +597,7 @@ script = ExtResource("22_bcjlv")
 event_name = "event:/UI/Minigame/BuyUpgrade"
 event_guid = "{8aa84855-4277-44e4-9bd9-8b27a8d17f1c}"
 
-[node name="UpgradeFunButton" type="Button" parent="ShopButtons/Shop/ShopDisplay/UpgradeButtons" unique_id=488752789]
+[node name="UpgradeFunButton" type="Button" parent="ShopButtons/Shop/ShopDisplay/UpgradeButtons" unique_id=488752789 node_paths=PackedStringArray("button")]
 layout_mode = 0
 offset_left = 843.0
 offset_top = 728.0
@@ -602,6 +607,9 @@ theme_override_font_sizes/font_size = 40
 text = "Upgrade Fun
 "
 autowrap_mode = 2
+script = ExtResource("19_qnwef")
+STAT_TO_DISPLAY = 2
+button = NodePath(".")
 
 [node name="ButtonAudio" type="Node3D" parent="ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeFunButton" unique_id=568890192]
 script = ExtResource("22_bcjlv")
@@ -690,8 +698,14 @@ event_guid = "{a969795f-cbd4-4682-b19a-2222e4fa37b1}"
 event_name = "event:/UI/Minigame/Need/NeedClean"
 event_guid = "{10b0e790-5c77-4497-bd95-58a0baf14188}"
 
+[connection signal="pressed" from="ActionButtons/FoodButton" to="ActionButtons/FoodButton" method="start_tool"]
+[connection signal="pressed" from="ActionButtons/CleanButton" to="ActionButtons/CleanButton" method="start_tool"]
+[connection signal="pressed" from="ActionButtons/FunButton" to="ActionButtons/FunButton" method="start_tool"]
 [connection signal="pressed" from="ShopButtons/ShopButton" to="ShopButtons/Shop/ShopDisplay" method="_on_back_button_pressed"]
 [connection signal="pressed" from="ShopButtons/Shop/ShopDisplay/BuyItemButton" to="ShopButtons/Shop" method="try_buy_item" binds= [0]]
 [connection signal="pressed" from="ShopButtons/Shop/ShopDisplay/BuyItemButton2" to="ShopButtons/Shop" method="try_buy_item" binds= [1]]
 [connection signal="pressed" from="ShopButtons/Shop/ShopDisplay/BuyItemButton3" to="ShopButtons/Shop" method="try_buy_item" binds= [2]]
 [connection signal="pressed" from="ShopButtons/Shop/ShopDisplay/BackButton" to="ShopButtons/Shop/ShopDisplay" method="_on_back_button_pressed"]
+[connection signal="pressed" from="ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeFoodButton" to="ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeFoodButton" method="upgrade_tool"]
+[connection signal="pressed" from="ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeCleanButton" to="ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeCleanButton" method="upgrade_tool"]
+[connection signal="pressed" from="ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeFunButton" to="ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeFunButton" method="upgrade_tool"]

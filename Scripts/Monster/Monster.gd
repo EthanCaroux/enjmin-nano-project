@@ -35,14 +35,16 @@ var satisfaction_decay : float
 @export_group("Value Curves over Satisfaction")
 @export var money_boost_over_satisfaction_curve : Curve
 
+func start() -> void:
+	reset()
+	IncrementalGameManager.on_tick.connect(_tick)
+	
 func reset() -> void:
 	for key in MonsterHealthStats.keys():
 		MonsterHealthStats[key].reset()
 		
 	for key in MonsterRegularStats.keys():
 		MonsterRegularStats[key].reset()
-		
-	IncrementalGameManager.on_tick.connect(_tick)
 
 # Similar to process; but instead of being called every frame it's called depending on game speed
 func _tick(delta : float) -> void:

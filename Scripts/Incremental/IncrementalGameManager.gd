@@ -3,6 +3,7 @@
 extends Node
 
 #Signals
+signal on_process(delta : float)
 signal on_tick(delta : float)
 signal on_tool_changed(toolType : Monster.MonsterStatType)
 
@@ -28,14 +29,20 @@ var StationaryItems : Array[StationaryBuffItem]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	monster.reset()
+	monster.start()
+	for key in MonsterStatTools.keys():
+		MonsterStatTools[key].start()
+		
 	tick_timer = tick_cooldown
 	light_tool.cooldown = tick_cooldown
+	
+	on_tool_changed.connect(tool_changed)
 	#LightToolDisplay.light = light_tool
 	#UpgradeButtonsDisplay.initialize_attributes(light_tool,MonsterStatTools)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	on_process.emit(delta)
 	if(monster == null) : return
 	
 	tick_timer = maxf(tick_timer - delta, 0)
@@ -56,24 +63,6 @@ func gain_money(value : float) -> void :
 	money += value
 	money = maxf(money, 0)
 
-func start_tool(statAffected : Monster.MonsterStatType) -> void :
-	if(statAffected == Monster.MonsterStatType.RESTFULNESS):
-		light_tool.toggle()
-		MonsterStatTools[Monster.MonsterStatType.SATIATION].reset()
-		MonsterStatTools[Monster.MonsterStatType.FUN].reset()
-	else : 
-		if((statAffected == Monster.MonsterStatType.SATIATION) or (statAffected == Monster.MonsterStatType.FUN)):
-			if(light_tool.on_off) : 
-				return
-			if((statAffected == Monster.MonsterStatType.SATIATION) and MonsterStatTools[Monster.MonsterStatType.FUN].tool_timer > 0):
-				return
-			if((statAffected == Monster.MonsterStatType.FUN) and MonsterStatTools[Monster.MonsterStatType.SATIATION].tool_timer > 0):
-				return
-		var toolToUse = MonsterStatTools[statAffected]
-		if(toolToUse):
-			if(toolToUse.tool_timer <= 0):
-				toolToUse.start_cooldown()
-
 func upgrade_tool(statAffected : Monster.MonsterStatType) -> void :
 	if(!MonsterStatTools.keys().has(statAffected)) :
 		if(statAffected == 3) :
@@ -81,12 +70,6 @@ func upgrade_tool(statAffected : Monster.MonsterStatType) -> void :
 				gain_money(-light_tool.UPGRADE_COST)
 				light_tool = light_tool.TOOL_UPGRADE
 				#LightToolDisplay.light = light_tool
-		
-	var toolToUse = MonsterStatTools[statAffected]
-	if(money >= toolToUse.UPGRADE_COST and toolToUse.TOOL_UPGRADE != null):
-		gain_money(-toolToUse.UPGRADE_COST)
-		MonsterStatTools[statAffected] = toolToUse.TOOL_UPGRADE
-		on_tool_changed.emit(statAffected)
 		
 func try_use_tools(delta : float) -> void:
 	
@@ -96,15 +79,6 @@ func try_use_tools(delta : float) -> void:
 		print_debug("ready to use")
 		monster.get_stat_by_type(Monster.MonsterStatType.RESTFULNESS).add(light_tool.VALUE_PER_TICK)
 		light_tool.start_cooldown()
-	
-	
-	for key in MonsterStatTools.keys():
-		var tool = MonsterStatTools[key]
-		tool._tick(delta)
-		if(tool.ready_to_use()):
-			gain_money(tool.MONEY_GENERATED)
-			monster.get_stat_by_type(key).add(tool.VALUE)
-			tool.reset()
 	
 func use_stationary_items(delta : float) -> void:
 	for item in StationaryItems:
@@ -118,3 +92,7 @@ func add_stationary_item(item : StationaryBuffItem) -> void:
 	StationaryItems.append(item)
 	#ItemsObtainedUI.assign_item(item, StationaryItems.size() - 1)
 	item.start_cooldown()
+
+func tool_changed(type : Monster.MonsterStatType) -> void:
+	MonsterStatTools[type].start()
+	
