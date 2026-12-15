@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FoodTool" format=3 uid="uid://c5ixueivqo6ib"]
+
+[ext_resource type="Script" uid="uid://b3rgog6sp54ll" path="res://Scripts/Incremental/Tools/FoodTool.gd" id="1_48y1o"]
+[ext_resource type="Texture2D" uid="uid://upmnnthtp11r" path="res://Visuals/Tools/Food/Carott.png" id="1_s0hwf"]
+[ext_resource type="Texture2D" uid="uid://bme5ssidwoev3" path="res://Visuals/Incremental/Room/Food/2Carot.png" id="1_sfu0h"]
+
+[resource]
+script = ExtResource("1_48y1o")
+COOLDOWN = 1.0
+SCENE_SPRITE_FULL = ExtResource("1_sfu0h")
+NAME = "Carrot"
+TOOL_IMAGE = ExtResource("1_s0hwf")
+metadata/_custom_type_script = "uid://b3rgog6sp54ll"

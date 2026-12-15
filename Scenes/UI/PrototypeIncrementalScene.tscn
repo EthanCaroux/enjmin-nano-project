@@ -1,0 +1,521 @@
+[gd_scene format=3 uid="uid://b21eo840bf4ae"]
+
+[ext_resource type="Script" uid="uid://bsu2ly8pchkd3" path="res://Scripts/UI/DebugUI.gd" id="1_f6jd1"]
+[ext_resource type="PackedScene" uid="uid://dpbfm3nd7ujhg" path="res://Prefabs/incremental_game_manager.tscn" id="2_8h1q1"]
+[ext_resource type="PackedScene" uid="uid://bjvv7tp4onfg4" path="res://Prefabs/tool_manager.tscn" id="3_70aep"]
+[ext_resource type="Texture2D" uid="uid://bpt2x4d48s11t" path="res://Visuals/NanoGroupe5-Canva-PresentationDay1-v1.png" id="4_4mu8o"]
+[ext_resource type="Script" uid="uid://ypoxunfxau08" path="res://Scripts/UI/Tools/LightToolButtonUI.gd" id="5_yxwb2"]
+[ext_resource type="Script" uid="uid://djkyb0p2mu2t8" path="res://Scripts/UI/ItemsDisplayUI.gd" id="6_bwkk5"]
+[ext_resource type="Script" uid="uid://ckkf0u6bkhbd0" path="res://Scripts/UI/MonsterStatUI.gd" id="7_mkmu8"]
+[ext_resource type="Script" uid="uid://cqvp0iwdhvele" path="res://Scripts/UI/MoneyUI.gd" id="8_fis3l"]
+[ext_resource type="Script" uid="uid://d4any1y1a1bel" path="res://Scripts/UI/Tools/FoodToolButtonUI.gd" id="9_f6jd1"]
+[ext_resource type="PackedScene" uid="uid://bypvjwsyd8k7d" path="res://Prefabs/tool_cooldown_bar.tscn" id="10_ql08m"]
+[ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="11_j8jpb"]
+[ext_resource type="Script" uid="uid://bjp0uvkvaewi8" path="res://Scripts/UI/Tools/CleanToolButtonUI.gd" id="12_f6jd1"]
+[ext_resource type="Script" uid="uid://ddykix21fqbv7" path="res://Scripts/UI/Tools/FunToolButtonUI.gd" id="13_f6jd1"]
+[ext_resource type="PackedScene" uid="uid://cgrch2yafavjp" path="res://Prefabs/UI/Shop.tscn" id="14_sgq18"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kxuq"]
+bg_color = Color(0, 0, 0, 0.6156863)
+
+[node name="IncrementalScene" type="Control" unique_id=898313410]
+layout_mode = 3
+anchor_right = 1.2
+anchor_bottom = 1.2
+offset_right = -314.00012
+offset_bottom = -177.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f6jd1")
+
+[node name="IncrementalGameManager" parent="." unique_id=426185823 instance=ExtResource("2_8h1q1")]
+
+[node name="ToolManager" parent="." unique_id=644661104 instance=ExtResource("3_70aep")]
+
+[node name="Background" type="TextureRect" parent="." unique_id=358605311]
+layout_mode = 0
+offset_right = 1598.0
+offset_bottom = 906.0
+texture = ExtResource("4_4mu8o")
+
+[node name="LightPanel" type="Panel" parent="." unique_id=1156087087 node_paths=PackedStringArray("lightpanel")]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(40.039997, 22.64)
+theme_override_styles/panel = SubResource("StyleBoxFlat_4kxuq")
+script = ExtResource("5_yxwb2")
+lightpanel = NodePath(".")
+
+[node name="TimerDisplay" type="Label" parent="." unique_id=1227903948]
+visible = false
+layout_mode = 0
+offset_left = 17.0
+offset_top = 10.0
+offset_right = 327.0
+offset_bottom = 65.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+
+[node name="ItemsDisplayed" type="Control" parent="." unique_id=2140309096 node_paths=PackedStringArray("displayLabels")]
+visible = false
+anchors_preset = 0
+offset_top = 6.0
+offset_right = 40.0
+offset_bottom = 46.0
+script = ExtResource("6_bwkk5")
+displayLabels = [NodePath("ItemObtained1"), NodePath("ItemObtained2"), NodePath("ItemObtained3"), NodePath("ItemObtained5"), NodePath("ItemObtained6"), NodePath("ItemObtained7"), NodePath("ItemObtained8"), NodePath("ItemObtained9"), NodePath("ItemObtained10"), NodePath("ItemObtained11"), NodePath("ItemObtained12"), NodePath("ItemObtained13")]
+
+[node name="Items" type="Label" parent="ItemsDisplayed" unique_id=1123528162]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 55.0
+offset_right = 1273.0
+offset_bottom = 125.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "Items Obtained:"
+
+[node name="ItemObtained1" type="Label" parent="ItemsDisplayed" unique_id=2013346147]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 94.0
+offset_right = 1273.0
+offset_bottom = 164.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained2" type="Label" parent="ItemsDisplayed" unique_id=375132130]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 133.0
+offset_right = 1273.0
+offset_bottom = 203.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained3" type="Label" parent="ItemsDisplayed" unique_id=2056642539]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 166.0
+offset_right = 1273.0
+offset_bottom = 236.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained5" type="Label" parent="ItemsDisplayed" unique_id=1466593486]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 204.0
+offset_right = 1273.0
+offset_bottom = 274.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained6" type="Label" parent="ItemsDisplayed" unique_id=456937689]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 235.0
+offset_right = 1273.0
+offset_bottom = 305.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained7" type="Label" parent="ItemsDisplayed" unique_id=277745589]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 265.0
+offset_right = 1273.0
+offset_bottom = 335.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained8" type="Label" parent="ItemsDisplayed" unique_id=1079422702]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 293.0
+offset_right = 1273.0
+offset_bottom = 363.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained9" type="Label" parent="ItemsDisplayed" unique_id=2013639836]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 322.0
+offset_right = 1273.0
+offset_bottom = 392.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained10" type="Label" parent="ItemsDisplayed" unique_id=1110987231]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 358.0
+offset_right = 1273.0
+offset_bottom = 428.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained11" type="Label" parent="ItemsDisplayed" unique_id=2128811326]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 391.0
+offset_right = 1273.0
+offset_bottom = 461.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained12" type="Label" parent="ItemsDisplayed" unique_id=1911464299]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 427.0
+offset_right = 1273.0
+offset_bottom = 497.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="ItemObtained13" type="Label" parent="ItemsDisplayed" unique_id=1577411077]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 454.0
+offset_right = 1273.0
+offset_bottom = 524.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="Monster Stats" type="Control" parent="." unique_id=1584084345]
+anchors_preset = 0
+offset_left = 1265.0
+offset_top = 291.0
+offset_right = 1305.0
+offset_bottom = 331.0
+
+[node name="Growth" type="Label" parent="Monster Stats" unique_id=1048571904]
+layout_mode = 0
+offset_top = -193.0
+offset_right = 123.0
+offset_bottom = -146.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "Growth"
+
+[node name="Satisfaction" type="Label" parent="Monster Stats" unique_id=1308249245 node_paths=PackedStringArray("label", "number_pop_position")]
+layout_mode = 0
+offset_top = -26.0
+offset_right = 192.0
+offset_bottom = 21.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "Satisfaction"
+script = ExtResource("7_mkmu8")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
+STAT_TO_DISPLAY = 4
+
+[node name="PopPosition" type="Control" parent="Monster Stats/Satisfaction" unique_id=778076260]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Satiation" type="Label" parent="Monster Stats" unique_id=597627491 node_paths=PackedStringArray("label", "number_pop_position")]
+layout_mode = 0
+offset_top = 19.0
+offset_right = 192.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "Satiation : 100"
+script = ExtResource("7_mkmu8")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
+
+[node name="PopPosition" type="Control" parent="Monster Stats/Satiation" unique_id=1902089517]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Cleanliness" type="Label" parent="Monster Stats" unique_id=1565915127 node_paths=PackedStringArray("label", "number_pop_position")]
+layout_mode = 0
+offset_top = 67.0
+offset_right = 192.0
+offset_bottom = 114.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "Cleanliness : 100"
+script = ExtResource("7_mkmu8")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
+STAT_TO_DISPLAY = 1
+
+[node name="PopPosition" type="Control" parent="Monster Stats/Cleanliness" unique_id=1469819604]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Fun" type="Label" parent="Monster Stats" unique_id=836474151 node_paths=PackedStringArray("label", "number_pop_position")]
+layout_mode = 0
+offset_top = 107.0
+offset_right = 192.0
+offset_bottom = 154.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "Fun : 100"
+script = ExtResource("7_mkmu8")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
+STAT_TO_DISPLAY = 2
+
+[node name="PopPosition" type="Control" parent="Monster Stats/Fun" unique_id=1890416979]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -82.0
+offset_top = 4.0
+offset_right = -42.0
+offset_bottom = 44.0
+grow_horizontal = 0
+
+[node name="Restfulness" type="Label" parent="Monster Stats" unique_id=1643684263 node_paths=PackedStringArray("label", "number_pop_position")]
+layout_mode = 0
+offset_top = 150.0
+offset_right = 147.0
+offset_bottom = 186.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "Restfulness : 95"
+script = ExtResource("7_mkmu8")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
+STAT_TO_DISPLAY = 3
+
+[node name="PopPosition" type="Control" parent="Monster Stats/Restfulness" unique_id=215870249]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+offset_transform_position = Vector2(51.81, 0)
+
+[node name="General Stats" type="Control" parent="." unique_id=2033401800]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Money" type="Label" parent="General Stats" unique_id=812125146 node_paths=PackedStringArray("label", "number_pop_position")]
+layout_mode = 0
+offset_left = 1264.0
+offset_top = 197.0
+offset_right = 1411.0
+offset_bottom = 244.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "Money : 0"
+script = ExtResource("8_fis3l")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
+
+[node name="PopPosition" type="Control" parent="General Stats/Money" unique_id=407546735]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+offset_transform_position = Vector2(51.81, 0)
+
+[node name="ActionButtons" type="Control" parent="." unique_id=759883427]
+anchors_preset = 0
+offset_top = -191.0
+offset_right = 40.0
+offset_bottom = -151.0
+
+[node name="FoodButton" type="Button" parent="ActionButtons" unique_id=291494984 node_paths=PackedStringArray("cooldown_bar", "button")]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 419.0
+offset_right = 234.0
+offset_bottom = 543.0
+theme_override_font_sizes/font_size = 40
+text = "Food"
+script = ExtResource("9_f6jd1")
+cooldown_bar = NodePath("ToolCooldownBar")
+button = NodePath(".")
+
+[node name="ToolCooldownBar" parent="ActionButtons/FoodButton" unique_id=1292087603 instance=ExtResource("10_ql08m")]
+layout_mode = 0
+
+[node name="ButtonAudio" type="Node3D" parent="ActionButtons/FoodButton" unique_id=916565878]
+script = ExtResource("11_j8jpb")
+
+[node name="Feed" type="FmodEventEmitter3D" parent="ActionButtons/FoodButton/ButtonAudio" unique_id=1267318492]
+event_name = "event:/UI/Minigame/Feed"
+event_guid = "{eb9f4c4a-1a58-4e5a-b105-652f4fca4d2c}"
+
+[node name="CleanButton" type="Button" parent="ActionButtons" unique_id=1745024056 node_paths=PackedStringArray("cooldown_bar", "button")]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 556.0
+offset_right = 234.0
+offset_bottom = 680.0
+theme_override_font_sizes/font_size = 40
+text = "Clean"
+script = ExtResource("12_f6jd1")
+cooldown_bar = NodePath("ToolCooldownBar")
+button = NodePath(".")
+
+[node name="ButtonAudio" type="Node3D" parent="ActionButtons/CleanButton" unique_id=1973077875]
+script = ExtResource("11_j8jpb")
+
+[node name="Clean" type="FmodEventEmitter3D" parent="ActionButtons/CleanButton/ButtonAudio" unique_id=1961974303]
+event_name = "event:/UI/Minigame/Clean"
+event_guid = "{2967376b-6915-4b52-aef2-984bb6538ef7}"
+
+[node name="ToolCooldownBar" parent="ActionButtons/CleanButton" unique_id=703669663 instance=ExtResource("10_ql08m")]
+layout_mode = 0
+
+[node name="FunButton" type="Button" parent="ActionButtons" unique_id=13054299 node_paths=PackedStringArray("cooldown_bar", "button")]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 696.0
+offset_right = 234.0
+offset_bottom = 820.0
+theme_override_font_sizes/font_size = 40
+text = "Fun
+"
+script = ExtResource("13_f6jd1")
+cooldown_bar = NodePath("ToolCooldownBar")
+button = NodePath(".")
+
+[node name="ButtonAudio" type="Node3D" parent="ActionButtons/FunButton" unique_id=276380029]
+script = ExtResource("11_j8jpb")
+
+[node name="Fun" type="FmodEventEmitter3D" parent="ActionButtons/FunButton/ButtonAudio" unique_id=1072992635]
+event_name = "event:/UI/Minigame/Play"
+event_guid = "{946df4a3-3138-442d-a53f-27d91dc534b3}"
+
+[node name="ToolCooldownBar" parent="ActionButtons/FunButton" unique_id=760234562 instance=ExtResource("10_ql08m")]
+layout_mode = 0
+
+[node name="RestButton" type="Button" parent="ActionButtons" unique_id=624648292]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 833.0
+offset_right = 234.0
+offset_bottom = 957.0
+theme_override_font_sizes/font_size = 40
+text = "Rest"
+
+[node name="ButtonAudio" type="Node3D" parent="ActionButtons/RestButton" unique_id=447403528]
+script = ExtResource("11_j8jpb")
+
+[node name="Rest" type="FmodEventEmitter3D" parent="ActionButtons/RestButton/ButtonAudio" unique_id=971515544]
+event_name = "event:/UI/Minigame/Sleep"
+event_guid = "{b4fd4524-b8dc-4fa1-a4ee-903a60a6d5bf}"
+
+[node name="ToolCooldownBar" parent="ActionButtons/RestButton" unique_id=1792716869 instance=ExtResource("10_ql08m")]
+visible = false
+layout_mode = 0
+
+[node name="ShopButtons" type="Control" parent="." unique_id=2003257677]
+z_index = 1
+anchors_preset = 0
+offset_top = 6.0
+offset_right = 40.0
+offset_bottom = 46.0
+
+[node name="Button" type="Button" parent="ShopButtons" unique_id=357332178]
+layout_mode = 0
+offset_left = 1266.0
+offset_top = 523.0
+offset_right = 1461.0
+offset_bottom = 596.0
+text = "SHOP"
+
+[node name="Shop" parent="." unique_id=1857711841 instance=ExtResource("14_sgq18")]
+visible = false
+layout_mode = 1
+offset_top = 6.0
+offset_right = -69.99988
+offset_bottom = -33.0
+
+[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=768391616]
+bank_paths = ["res://Audio/FMODBanks/Desktop/Master.bank"]
+
+[node name="AudioToLink" type="Control" parent="." unique_id=1572819005]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScoreUP" type="Node3D" parent="AudioToLink" unique_id=600655235]
+
+[node name="ScoreUP" type="FmodEventEmitter3D" parent="AudioToLink/ScoreUP" unique_id=1374778748]
+event_name = "event:/UI/Minigame/Feed"
+event_guid = "{eb9f4c4a-1a58-4e5a-b105-652f4fca4d2c}"
+
+[node name="ScoreDown" type="Node3D" parent="AudioToLink" unique_id=1791532349]
+
+[node name="ScoreDown" type="FmodEventEmitter3D" parent="AudioToLink/ScoreDown" unique_id=1846803246]
+event_name = "event:/UI/Minigame/Need/ScoreDown"
+event_guid = "{ab226c1e-e461-4534-88b4-cb7ef594fe2e}"
+
+[node name="Needs" type="Node3D" parent="AudioToLink" unique_id=1575041864]
+
+[node name="NeedFood" type="FmodEventEmitter3D" parent="AudioToLink/Needs" unique_id=1575643990]
+event_name = "event:/UI/Minigame/Need/NeedFood"
+event_guid = "{d445973e-eea6-4412-b87c-94b9f414efce}"
+
+[node name="NeedSleep" type="FmodEventEmitter3D" parent="AudioToLink/Needs" unique_id=618909899]
+event_name = "event:/UI/Minigame/Need/NeedSleep"
+event_guid = "{91085535-0f1d-4858-ba29-69363b6ac3d9}"
+
+[node name="NeedPlay" type="FmodEventEmitter3D" parent="AudioToLink/Needs" unique_id=820587224]
+event_name = "event:/UI/Minigame/Need/NeedPlay"
+event_guid = "{a969795f-cbd4-4682-b19a-2222e4fa37b1}"
+
+[node name="NeedClean" type="FmodEventEmitter3D" parent="AudioToLink/Needs" unique_id=331552418]
+event_name = "event:/UI/Minigame/Need/NeedClean"
+event_guid = "{10b0e790-5c77-4497-bd95-58a0baf14188}"
+
+[connection signal="pressed" from="ActionButtons/FoodButton" to="ActionButtons/FoodButton" method="start_tool"]
+[connection signal="pressed" from="ActionButtons/CleanButton" to="ActionButtons/CleanButton" method="start_tool"]
+[connection signal="pressed" from="ActionButtons/FunButton" to="ActionButtons/FunButton" method="start_tool"]
+[connection signal="pressed" from="ActionButtons/RestButton" to="LightPanel" method="toggle_light"]
+[connection signal="pressed" from="ShopButtons/Button" to="Shop" method="_on_back_button_pressed"]

@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://ds6oqbsm6kiei"]
-
-[ext_resource type="PackedScene" uid="uid://v0j07yian5lk" path="res://Visuals/Room/NanoGroupe5-3DAsset-Background-Room-1.2.glb" id="1_03t7j"]
-
-[node name="NanoGroupe5-3DAsset-Background-Room-1_2" unique_id=462318488 instance=ExtResource("1_03t7j")]

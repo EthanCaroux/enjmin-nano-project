@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://d3xvkdw532k5g"]
+
+[ext_resource type="Texture2D" uid="uid://cqaic74i1ay7t" path="res://Visuals/Shop/Market/Panel.png" id="1_oludc"]
+[ext_resource type="Texture2D" uid="uid://djuhd67u7gd2" path="res://Visuals/Shop/Market/Sticker.png" id="2_cudl5"]
+[ext_resource type="Script" uid="uid://by8dbgplribo8" path="res://Scripts/UI/ToolUpgradeButtonUI.gd" id="2_osel5"]
+[ext_resource type="Texture2D" uid="uid://g8ne6434eab1" path="res://Visuals/Shop/Market/LvlPanel.png" id="3_osel5"]
+[ext_resource type="Texture2D" uid="uid://bbwt17q2da3wd" path="res://Visuals/Shop/Market/PanelRope.png" id="4_jnfpi"]
+[ext_resource type="FontFile" uid="uid://c5xkegqdb61lw" path="res://Visuals/Fonts/The Last Shuriken.ttf" id="5_mr6v8"]
+[ext_resource type="Texture2D" uid="uid://ubi0s8cfkty5" path="res://Visuals/Shop/Objects/Foot.png" id="6_2f0we"]
+[ext_resource type="Texture2D" uid="uid://ctet3tqv20gvi" path="res://Visuals/Shop/Objects/Automatisation.png" id="7_g2t22"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_62yky"]
+texture = ExtResource("1_oludc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qwqyf"]
+texture = ExtResource("2_cudl5")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f2pws"]
+texture = ExtResource("3_osel5")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oludc"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_osel5"]
+bg_color = Color(1, 1, 1, 0.46666667)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cudl5"]
+bg_color = Color(0.9333333, 1, 0, 0.2901961)
+
+[node name="ToolPanel" type="Panel" unique_id=1214423575 node_paths=PackedStringArray("statLabel", "upgradeLabel", "currentToolImage", "upgradeImage", "automateImage")]
+offset_left = 42.0
+offset_top = 281.0
+offset_right = 819.0
+offset_bottom = 526.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_62yky")
+script = ExtResource("2_osel5")
+statLabel = NodePath("StatLabel")
+upgradeLabel = NodePath("LvlUp/UpgradeLabel")
+currentToolImage = NodePath("Sticker/CurrentToolImage")
+upgradeImage = NodePath("UpgradeImage")
+automateImage = NodePath("AutomateImage")
+
+[node name="Sticker" type="Panel" parent="." unique_id=887427106]
+layout_mode = 1
+offset_left = 103.0
+offset_top = 53.0
+offset_right = 245.0
+offset_bottom = 195.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_qwqyf")
+
+[node name="CurrentToolImage" type="TextureRect" parent="Sticker" unique_id=1751996985]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -54.5
+offset_top = -54.5
+offset_right = 54.5
+offset_bottom = 54.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_2f0we")
+expand_mode = 3
+
+[node name="LvlUp" type="Panel" parent="." unique_id=514796689]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -143.5
+offset_top = -147.0
+offset_right = 127.5
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f2pws")
+
+[node name="UpgradeLabel" type="Label" parent="LvlUp" unique_id=1520791809]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -112.5
+offset_top = -87.0
+offset_right = 118.5
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_mr6v8")
+theme_override_font_sizes/font_size = 40
+text = "LVL UP"
+vertical_alignment = 1
+
+[node name="Rope" type="TextureRect" parent="." unique_id=334485592]
+layout_mode = 1
+offset_left = 47.0
+offset_top = 21.0
+offset_right = 113.0
+offset_bottom = 96.0
+texture = ExtResource("4_jnfpi")
+expand_mode = 1
+
+[node name="Rope2" type="TextureRect" parent="." unique_id=435411306]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -133.0
+offset_top = 22.0
+offset_right = -64.0
+offset_bottom = 98.0
+grow_horizontal = 0
+texture = ExtResource("4_jnfpi")
+expand_mode = 1
+flip_h = true
+
+[node name="StatLabel" type="Label" parent="." unique_id=1275966434]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -136.5
+offset_top = 71.0
+offset_right = 145.5
+offset_bottom = 116.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("5_mr6v8")
+theme_override_font_sizes/font_size = 30
+text = "SATIETE NV"
+vertical_alignment = 1
+
+[node name="UpgradeImage" type="TextureRect" parent="." unique_id=1842659862]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -236.0
+offset_top = 52.0
+offset_right = -127.0
+offset_bottom = 161.0
+grow_horizontal = 0
+texture = ExtResource("6_2f0we")
+expand_mode = 3
+
+[node name="AutomateImage" type="TextureRect" parent="." unique_id=1692877485]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -125.0
+offset_top = -144.0
+offset_right = -31.0
+offset_bottom = -50.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("7_g2t22")
+expand_mode = 3
+
+[node name="Button" type="Button" parent="." unique_id=1794908658]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -384.5
+offset_top = -80.5
+offset_right = 370.5
+offset_bottom = 81.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_oludc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_osel5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cudl5")
+
+[connection signal="pressed" from="Button" to="." method="upgrade_tool"]

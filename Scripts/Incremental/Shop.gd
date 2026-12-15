@@ -2,7 +2,6 @@ class_name Shop
 extends Node
 
 @export var ShopDisplay : ShopUI
-@export var incrementalGameManager : IncrementalGameManager
 @export var ITEMS_ON_SALE : Array[StationaryBuffItem]
 
 func _ready() -> void:
@@ -10,5 +9,5 @@ func _ready() -> void:
 
 func try_buy_item(key : int) -> void:
 	var itemToBuy = ITEMS_ON_SALE[key]
-	if (itemToBuy.COST < incrementalGameManager.money):
-		incrementalGameManager.add_stationary_item(itemToBuy)
+	if (itemToBuy.COST < IncrementalGameManager.money):
+		IncrementalGameManager.add_stationary_item(itemToBuy)

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dpbfm3nd7ujhg"]
+
+[ext_resource type="Script" uid="uid://c3wqle8qxw3m4" path="res://Scripts/Incremental/IncrementalGameManager.gd" id="1_xwina"]
+[ext_resource type="Resource" uid="uid://chgoe6gdk4m6j" path="res://Resources/Monster/Monster.tres" id="2_6pk3b"]
+
+[node name="IncrementalGameManager" type="Node" unique_id=426185823]
+script = ExtResource("1_xwina")
+monster = ExtResource("2_6pk3b")
