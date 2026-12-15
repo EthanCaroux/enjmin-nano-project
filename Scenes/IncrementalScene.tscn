@@ -10,8 +10,10 @@
 [ext_resource type="Texture2D" uid="uid://b460bssn0hj6l" path="res://Visuals/Incremental/Room/Sleep/BEDLVL2.png" id="8_qnuqv"]
 [ext_resource type="Texture2D" uid="uid://cc8jnye8ki7qj" path="res://Visuals/Incremental/Room/Fun/PlaisirLVL2.png" id="9_gqpw4"]
 [ext_resource type="Script" uid="uid://beemeoxvtf3c1" path="res://Scripts/UI/Tools/LightToolUI.gd" id="9_utkdh"]
+[ext_resource type="Texture2D" uid="uid://dvtqg0fdm5g3r" path="res://Visuals/creature/kowaii.png" id="10_shlo3"]
 [ext_resource type="Texture2D" uid="uid://dbs0meefupjrw" path="res://Visuals/Incremental/Room/Food/1Gamelle.png" id="10_xgpqk"]
 [ext_resource type="Texture2D" uid="uid://clejoxj4m1qwy" path="res://Visuals/Incremental/Room/Sleep/3LampAuto.png" id="10_ypfhe"]
+[ext_resource type="Script" uid="uid://dtq6f3js88ymb" path="res://Scripts/UI/Tools/FunToolUI.gd" id="11_ih37b"]
 [ext_resource type="Script" uid="uid://e3pp4y5ej1kp" path="res://Scripts/UI/Tools/FoodToolUI.gd" id="11_xgpqk"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_4kxuq"]
@@ -75,13 +77,21 @@ texture = ExtResource("8_qnuqv")
 script = ExtResource("9_utkdh")
 sleepUpgrade = NodePath(".")
 
-[node name="FunUpgrade" type="Sprite3D" parent="Node3D" unique_id=2037998900]
+[node name="Monster" type="Sprite3D" parent="Node3D" unique_id=980329716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003, 0.313, 0.097)
+pixel_size = 0.0007
+texture = ExtResource("10_shlo3")
+
+[node name="FunUpgrade" type="Sprite3D" parent="Node3D" unique_id=2037998900 node_paths=PackedStringArray("funUpgrade")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.218, 0.099, -0.096)
 pixel_size = 0.0003
 texture = ExtResource("9_gqpw4")
+script = ExtResource("11_ih37b")
+funUpgrade = NodePath(".")
 
 [node name="FoodUpgrade" type="Sprite3D" parent="Node3D" unique_id=1283685803 node_paths=PackedStringArray("foodUpgrade")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.212, 0.144, 0.034)
+sorting_offset = 1.0
 pixel_size = 0.0002
 texture = ExtResource("10_xgpqk")
 script = ExtResource("11_xgpqk")

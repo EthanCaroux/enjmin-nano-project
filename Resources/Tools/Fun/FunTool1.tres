@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dc52y0svsh0x5" path="res://Scripts/Incremental/Tools/FunTool.gd" id="1_2g8cn"]
 [ext_resource type="Texture2D" uid="uid://bm2djshibge8d" path="res://Visuals/Tools/Fun/Tennis.png" id="1_70jqt"]
+[ext_resource type="Texture2D" uid="uid://ds7gepl5wxm6x" path="res://Visuals/Incremental/Room/Fun/PlaisirLVL1.png" id="1_q6mie"]
 
 [resource]
 script = ExtResource("1_2g8cn")
@@ -11,4 +12,5 @@ MINIMUM_SPENT_TIME = 2.0
 MAXIMUM_SPENT_TIME = 10.0
 NAME = "Tennis"
 TOOL_IMAGE = ExtResource("1_70jqt")
+SCENE_SPRITE_FULL = ExtResource("1_q6mie")
 metadata/_custom_type_script = "uid://dc52y0svsh0x5"
