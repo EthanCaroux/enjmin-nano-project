@@ -3,6 +3,7 @@ extends InteractableModelAndLight
 
 @export var light_intensity_range : Vector2 = Vector2(0.1,0.6)
 @export var light_lerp_speed : float = 2
+@export_range(6, 60) var blinking_frequency : int = 12
 var blinking_duration : float = 2.39
 var light_intensity_target : float = 0.6
 
@@ -16,6 +17,7 @@ func _enter_tree() -> void:
 func _process(delta : float) -> void:
 	if not active:
 		light_source.light_energy = 0
+		sound_blink.stop()
 		return
 	
 	light_source.light_energy = lerp(light_source.light_energy, light_intensity_target, delta * light_lerp_speed)

@@ -135,6 +135,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8375933, 0.46582425, 1.4782
 script = ExtResource("1_io85u")
 light_intensity_range = Vector2(0, 0.25)
 light_lerp_speed = 25.0
+blinking_frequency = 15
 sound_blink = NodePath("Sound_Blink")
 model_active = NodePath("Model/Model_On")
 model_inactive = NodePath("Model/Model_Off")
