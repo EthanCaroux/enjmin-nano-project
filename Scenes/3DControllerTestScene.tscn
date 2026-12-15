@@ -2548,7 +2548,7 @@ fmod_parameters/Flipometre = 0.0
 fmod_parameters/Flipometre/variant_type = 3
 script = ExtResource("42_qmvrr")
 emitter = NodePath(".")
-step_time = 10.0
+step_time = 20.0
 
 [node name="CameraPositions" type="Node3D" parent="." unique_id=1281760282]
 

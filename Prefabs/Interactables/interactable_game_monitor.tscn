@@ -259,7 +259,7 @@ sub_viewport = NodePath("SubViewport")
 model_outline = NodePath("Model/Monitor_Outline")
 model_normal = NodePath("Model/Monitor_Normal")
 screen_quad = NodePath("ScreenMesh")
-fake_cursor = NodePath("SubViewport/UIContainer/FakeCursor")
+fake_cursor = NodePath("SubViewport/UIContainer/CanvasLayer/FakeCursor")
 cursor_arrow = ExtResource("2_30j4x")
 cursor_hand = ExtResource("3_mrcrs")
 active = true
@@ -299,8 +299,11 @@ grow_vertical = 2
 [node name="Game" parent="SubViewport/UIContainer" unique_id=898313410 instance=ExtResource("2_b0ypl")]
 layout_mode = 1
 
-[node name="FakeCursor" type="TextureRect" parent="SubViewport/UIContainer" unique_id=1770566101]
-layout_mode = 0
+[node name="CanvasLayer" type="CanvasLayer" parent="SubViewport/UIContainer" unique_id=991921628]
+layer = 999
+
+[node name="FakeCursor" type="TextureRect" parent="SubViewport/UIContainer/CanvasLayer" unique_id=1770566101]
+top_level = true
 offset_right = 128.0
 offset_bottom = 128.0
 mouse_filter = 2
