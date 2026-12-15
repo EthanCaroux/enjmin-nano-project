@@ -57,6 +57,7 @@ lightpanel = NodePath(".")
 light = SubResource("Resource_7pplb")
 
 [node name="TimerDisplay" type="Label" parent="." unique_id=1227903948]
+visible = false
 layout_mode = 0
 offset_left = 17.0
 offset_top = 10.0
@@ -66,6 +67,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 
 [node name="ItemsDisplayed" type="Control" parent="." unique_id=2140309096 node_paths=PackedStringArray("displayLabels")]
+visible = false
 anchors_preset = 0
 offset_top = 6.0
 offset_right = 40.0
@@ -480,6 +482,7 @@ theme_override_font_sizes/font_size = 40
 text = "Shop"
 
 [node name="Shop" type="Control" parent="ShopButtons" unique_id=1695050834 node_paths=PackedStringArray("ShopDisplay")]
+visible = false
 z_index = 6
 anchors_preset = 0
 offset_right = 40.0
@@ -489,7 +492,6 @@ ShopDisplay = NodePath("ShopDisplay")
 ITEMS_ON_SALE = Array[ExtResource("30_c5qls")]([ExtResource("31_bpsyq"), ExtResource("35_y7psq"), ExtResource("36_5pujn")])
 
 [node name="ShopDisplay" type="Control" parent="ShopButtons/Shop" unique_id=707489345 node_paths=PackedStringArray("buttons")]
-visible = false
 z_index = 6
 anchors_preset = 0
 offset_right = 40.0

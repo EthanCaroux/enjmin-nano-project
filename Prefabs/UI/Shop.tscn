@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cgrch2yafavjp"]
 
-[ext_resource type="Texture2D" uid="uid://cg8ouxrra7c3m" path="res://Visuals/Interface_propre_1.png" id="1_ib1rb"]
+[ext_resource type="Script" uid="uid://c11egj43a6c8x" path="res://Scripts/UI/ShopUI.gd" id="1_w2r1n"]
 [ext_resource type="Texture2D" uid="uid://5tde6nc25a0t" path="res://Visuals/Shop/Shop_background.png" id="2_3duwf"]
 [ext_resource type="Texture2D" uid="uid://csdfiu7t8t8n6" path="res://Visuals/Shop/StatDisplay/Background.png" id="2_b6n7b"]
 [ext_resource type="Texture2D" uid="uid://bxff75e34uj5j" path="res://Visuals/Shop/Market/Fond jaune Market.png" id="2_f2pws"]
@@ -8,16 +8,15 @@
 [ext_resource type="Texture2D" uid="uid://sojnd3o4dobp" path="res://Visuals/Shop/Market/MarketPanel.png" id="3_miy6b"]
 [ext_resource type="Texture2D" uid="uid://bkhmojl7f7gb1" path="res://Visuals/Shop/Market/RopeMArket.png" id="4_l27bl"]
 [ext_resource type="Texture2D" uid="uid://dm7dyunypdc7f" path="res://Visuals/Shop/StatDisplay/WoodPanel.png" id="4_mkhex"]
+[ext_resource type="Script" uid="uid://ckkf0u6bkhbd0" path="res://Scripts/UI/MonsterStatUI.gd" id="6_m0krc"]
 [ext_resource type="PackedScene" uid="uid://d3xvkdw532k5g" path="res://Prefabs/UI/Shop/tool_panel.tscn" id="6_miy6b"]
 [ext_resource type="Texture2D" uid="uid://bacl3mrk3piyo" path="res://Visuals/Shop/StatDisplay/Pocket.png" id="6_mkhex"]
 [ext_resource type="Texture2D" uid="uid://ej4rjxy5bbxx" path="res://Visuals/Shop/StatDisplay/Rope.png" id="6_x8mew"]
 [ext_resource type="Texture2D" uid="uid://btyj36chd17j1" path="res://Visuals/Shop/TamaDisplay/Background.png" id="7_bro3p"]
 [ext_resource type="Texture2D" uid="uid://18gf24b02g54" path="res://Visuals/Shop/TamaDisplay/Ellipse.png" id="8_b6n7b"]
 [ext_resource type="FontFile" uid="uid://c5xkegqdb61lw" path="res://Visuals/Fonts/The Last Shuriken.ttf" id="9_bro3p"]
+[ext_resource type="Script" uid="uid://cqvp0iwdhvele" path="res://Scripts/UI/MoneyUI.gd" id="9_m0krc"]
 [ext_resource type="Texture2D" uid="uid://bclb2n1xpka12" path="res://Visuals/Shop/TamaDisplay/House.png" id="9_o146f"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4kxuq"]
-texture = ExtResource("1_ib1rb")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mti6b"]
 texture = ExtResource("2_3duwf")
@@ -50,22 +49,14 @@ texture = ExtResource("3_miy6b")
 texture = ExtResource("7_bro3p")
 
 [node name="Shop" type="Control" unique_id=1857711841]
+z_index = 7
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Panel" type="Panel" parent="." unique_id=1592758742]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_4kxuq")
+script = ExtResource("1_w2r1n")
 
 [node name="ShopUI" type="Control" parent="." unique_id=345412994]
 layout_mode = 1
@@ -150,7 +141,7 @@ theme_override_font_sizes/font_size = 36
 text = "Statistiques"
 vertical_alignment = 1
 
-[node name="StatLabel" type="Label" parent="ShopUI/StatDisplay/StatPanel" unique_id=237471700]
+[node name="StatLabel" type="Label" parent="ShopUI/StatDisplay/StatPanel" unique_id=237471700 node_paths=PackedStringArray("label")]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -165,8 +156,12 @@ theme_override_fonts/font = ExtResource("9_bro3p")
 theme_override_font_sizes/font_size = 22
 text = "Statistiques"
 vertical_alignment = 1
+script = ExtResource("6_m0krc")
+label = NodePath(".")
+pop = false
+BASE_COLOR = Color(1, 1, 1, 1)
 
-[node name="StatLabel2" type="Label" parent="ShopUI/StatDisplay/StatPanel" unique_id=1251352417]
+[node name="StatLabel2" type="Label" parent="ShopUI/StatDisplay/StatPanel" unique_id=1251352417 node_paths=PackedStringArray("label")]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -181,8 +176,13 @@ theme_override_fonts/font = ExtResource("9_bro3p")
 theme_override_font_sizes/font_size = 22
 text = "Statistiques"
 vertical_alignment = 1
+script = ExtResource("6_m0krc")
+label = NodePath(".")
+pop = false
+STAT_TO_DISPLAY = 1
+BASE_COLOR = Color(1, 1, 1, 1)
 
-[node name="StatLabel3" type="Label" parent="ShopUI/StatDisplay/StatPanel" unique_id=916147681]
+[node name="StatLabel3" type="Label" parent="ShopUI/StatDisplay/StatPanel" unique_id=916147681 node_paths=PackedStringArray("label")]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -197,8 +197,13 @@ theme_override_fonts/font = ExtResource("9_bro3p")
 theme_override_font_sizes/font_size = 22
 text = "Statistiques"
 vertical_alignment = 1
+script = ExtResource("6_m0krc")
+label = NodePath(".")
+pop = false
+STAT_TO_DISPLAY = 2
+BASE_COLOR = Color(1, 1, 1, 1)
 
-[node name="StatLabel4" type="Label" parent="ShopUI/StatDisplay/StatPanel" unique_id=1761833364]
+[node name="StatLabel4" type="Label" parent="ShopUI/StatDisplay/StatPanel" unique_id=1761833364 node_paths=PackedStringArray("label")]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -213,6 +218,11 @@ theme_override_fonts/font = ExtResource("9_bro3p")
 theme_override_font_sizes/font_size = 22
 text = "Statistiques"
 vertical_alignment = 1
+script = ExtResource("6_m0krc")
+label = NodePath(".")
+pop = false
+STAT_TO_DISPLAY = 3
+BASE_COLOR = Color(1, 1, 1, 1)
 
 [node name="Rope" type="TextureRect" parent="ShopUI/StatDisplay/StatPanel" unique_id=1997965807]
 layout_mode = 1
@@ -245,7 +255,7 @@ offset_bottom = 11.0
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_ehe3h")
 
-[node name="MoneyLabel" type="Label" parent="ShopUI/StatDisplay/Wallet" unique_id=1137196574]
+[node name="MoneyLabel" type="Label" parent="ShopUI/StatDisplay/Wallet" unique_id=1137196574 node_paths=PackedStringArray("label")]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -262,6 +272,9 @@ text = "Money
 "
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("9_m0krc")
+label = NodePath(".")
+pop = false
 
 [node name="MarketDisplay" type="Panel" parent="ShopUI" unique_id=307249659]
 layout_mode = 1
@@ -300,9 +313,9 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_mm1bc")
 [node name="Rope" type="TextureRect" parent="ShopUI/MarketDisplay/MarketSign" unique_id=450058942]
 layout_mode = 1
 offset_left = 75.0
-offset_top = -56.0
+offset_top = -53.0
 offset_right = 201.0
-offset_bottom = 64.0
+offset_bottom = 67.0
 texture = ExtResource("4_l27bl")
 expand_mode = 1
 
@@ -312,9 +325,9 @@ anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -178.0
-offset_top = -56.0
+offset_top = -53.0
 offset_right = -52.0
-offset_bottom = 64.0
+offset_bottom = 67.0
 grow_horizontal = 0
 texture = ExtResource("4_l27bl")
 expand_mode = 1
@@ -459,3 +472,5 @@ offset_top = 38.0
 offset_right = 245.0
 offset_bottom = 103.0
 text = "Back To Tama"
+
+[connection signal="pressed" from="ShopUI/TamaDisplay/Button" to="." method="_on_back_button_pressed"]

@@ -10,9 +10,9 @@ var shop : Shop
 func _ready() -> void:
 	control = $"."
 
-func initialize_attributes(items : Array[StationaryBuffItem]) -> void:
-	for i in items.size():
-		buttons[i].text = "Buy : " + items[i].NAME + "\n Cost : "  + str(items[i].COST) + "\n Effect : " + str(items[i].EFFECT)
+#func initialize_attributes(items : Array[StationaryBuffItem]) -> void:
+	#for i in items.size():
+		#buttons[i].text = "Buy : " + items[i].NAME + "\n Cost : "  + str(items[i].COST) + "\n Effect : " + str(items[i].EFFECT)
 
 
 func _on_back_button_pressed() -> void:
