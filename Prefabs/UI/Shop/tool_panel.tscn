@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://d3xvkdw532k5g"]
 
-[ext_resource type="Texture2D" uid="uid://cqaic74i1ay7t" path="res://Visuals/Shop/Panel.png" id="1_oludc"]
-[ext_resource type="Texture2D" uid="uid://djuhd67u7gd2" path="res://Visuals/Shop/Sticker.png" id="2_cudl5"]
-[ext_resource type="Texture2D" uid="uid://g8ne6434eab1" path="res://Visuals/Shop/LvlPanel.png" id="3_osel5"]
-[ext_resource type="Texture2D" uid="uid://bbwt17q2da3wd" path="res://Visuals/Shop/PanelRope.png" id="4_jnfpi"]
+[ext_resource type="Texture2D" uid="uid://cqaic74i1ay7t" path="res://Visuals/Shop/Market/Panel.png" id="1_oludc"]
+[ext_resource type="Texture2D" uid="uid://djuhd67u7gd2" path="res://Visuals/Shop/Market/Sticker.png" id="2_cudl5"]
+[ext_resource type="Texture2D" uid="uid://g8ne6434eab1" path="res://Visuals/Shop/Market/LvlPanel.png" id="3_osel5"]
+[ext_resource type="Texture2D" uid="uid://bbwt17q2da3wd" path="res://Visuals/Shop/Market/PanelRope.png" id="4_jnfpi"]
 [ext_resource type="FontFile" uid="uid://c5xkegqdb61lw" path="res://Visuals/Fonts/The Last Shuriken.ttf" id="5_mr6v8"]
 [ext_resource type="Texture2D" uid="uid://ubi0s8cfkty5" path="res://Visuals/Shop/Objects/Foot.png" id="6_2f0we"]
 [ext_resource type="Texture2D" uid="uid://ctet3tqv20gvi" path="res://Visuals/Shop/Objects/Automatisation.png" id="7_g2t22"]

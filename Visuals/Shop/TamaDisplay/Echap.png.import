@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://g8ne6434eab1"
-path="res://.godot/imported/LvlPanel.png-0e14fd43afa6a7d3c514f70d1f3d7e38.ctex"
+uid="uid://b1u2d1cdjtxmm"
+path="res://.godot/imported/Echap.png-0b66bbdfd0296c3fb5a48d53a2717771.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Visuals/Shop/LvlPanel.png"
-dest_files=["res://.godot/imported/LvlPanel.png-0e14fd43afa6a7d3c514f70d1f3d7e38.ctex"]
+source_file="res://Visuals/Shop/TamaDisplay/Echap.png"
+dest_files=["res://.godot/imported/Echap.png-0b66bbdfd0296c3fb5a48d53a2717771.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://sojnd3o4dobp"
-path="res://.godot/imported/MarketPanel.png-c02d89586ad6bef79f6173e32306c553.ctex"
+path="res://.godot/imported/MarketPanel.png-5f5a69aa0196aec414d3e4a40fe296c4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Visuals/Shop/MarketPanel.png"
-dest_files=["res://.godot/imported/MarketPanel.png-c02d89586ad6bef79f6173e32306c553.ctex"]
+source_file="res://Visuals/Shop/Market/MarketPanel.png"
+dest_files=["res://.godot/imported/MarketPanel.png-5f5a69aa0196aec414d3e4a40fe296c4.ctex"]
 
 [params]
 

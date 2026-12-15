@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://djuhd67u7gd2"
-path="res://.godot/imported/Sticker.png-d87a2c20405cdaf87d917aedab7802b3.ctex"
+uid="uid://g8ne6434eab1"
+path="res://.godot/imported/LvlPanel.png-2508668c3400bc276af519b67754e3e9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Visuals/Shop/Sticker.png"
-dest_files=["res://.godot/imported/Sticker.png-d87a2c20405cdaf87d917aedab7802b3.ctex"]
+source_file="res://Visuals/Shop/Market/LvlPanel.png"
+dest_files=["res://.godot/imported/LvlPanel.png-2508668c3400bc276af519b67754e3e9.ctex"]
 
 [params]
 

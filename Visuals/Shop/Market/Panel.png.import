@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkhmojl7f7gb1"
-path="res://.godot/imported/RopeMArket.png-10b4c76d66e20a4ea9fc75e8ba954a67.ctex"
+uid="uid://cqaic74i1ay7t"
+path="res://.godot/imported/Panel.png-ba4c7e10e477b2ef0dce16aa09e2b03f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Visuals/Shop/RopeMArket.png"
-dest_files=["res://.godot/imported/RopeMArket.png-10b4c76d66e20a4ea9fc75e8ba954a67.ctex"]
+source_file="res://Visuals/Shop/Market/Panel.png"
+dest_files=["res://.godot/imported/Panel.png-ba4c7e10e477b2ef0dce16aa09e2b03f.ctex"]
 
 [params]
 
