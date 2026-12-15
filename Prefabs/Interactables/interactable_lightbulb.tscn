@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://cb5ysswnwvgrv"]
 
-[ext_resource type="Script" uid="uid://bupja3t0pdj5h" path="res://Scripts/Interactions/InteractableModelAndLight.gd" id="1_51a3e"]
+[ext_resource type="Script" uid="uid://da3ghn8iq5cjo" path="res://Scripts/Interactions/InteractableLightbulb.gd" id="1_io85u"]
 [ext_resource type="Material" uid="uid://p8h2wrihimi2" path="res://Visuals/_Shaders/shader_outline.tres" id="2_i3sy8"]
 [ext_resource type="Shader" uid="uid://ycv2rb4exlth" path="res://Scripts/outline.gdshader" id="3_2ykdg"]
 
@@ -22,6 +22,7 @@ albedo_color = Color(0, 0, 0, 1)
 metallic = 1.0
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.25
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ije5n"]
 _surfaces = [{
@@ -129,12 +130,17 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_ije5n")
 
-[node name="Lightbulb" type="StaticBody3D" unique_id=857944213 node_paths=PackedStringArray("model_active", "model_inactive", "light_source")]
+[node name="Lightbulb" type="StaticBody3D" unique_id=857944213 node_paths=PackedStringArray("sound_blink", "model_active", "model_inactive", "light_source", "sound_on", "sound_off")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8375933, 0.46582425, 1.4782103)
-script = ExtResource("1_51a3e")
+script = ExtResource("1_io85u")
+light_intensity_range = Vector2(0, 0.25)
+light_lerp_speed = 25.0
+sound_blink = NodePath("Sound_Blink")
 model_active = NodePath("Model/Model_On")
 model_inactive = NodePath("Model/Model_Off")
 light_source = NodePath("LightbulbLight")
+sound_on = NodePath("Sound_On")
+sound_off = NodePath("Sound_Off")
 active = true
 
 [node name="Model" type="CollisionShape3D" parent="." unique_id=170893111]
@@ -156,3 +162,15 @@ light_energy = 0.25
 light_size = 0.15
 light_specular = 0.01
 shadow_enabled = true
+
+[node name="Sound_On" type="FmodEventEmitter3D" parent="." unique_id=278017710]
+event_name = "event:/EVENTS/Light On"
+event_guid = "{3de9c12d-cf37-4998-b8ff-37f29444d175}"
+
+[node name="Sound_Off" type="FmodEventEmitter3D" parent="." unique_id=1036468177]
+event_name = "event:/EVENTS/Light Off"
+event_guid = "{c3517d8a-5a54-4985-9172-44d3a883c2b1}"
+
+[node name="Sound_Blink" type="FmodEventEmitter3D" parent="." unique_id=1331238590]
+event_name = "event:/EVENTS/Light Blink"
+event_guid = "{9cba34c6-03f5-4171-b3e2-8ecbc5daca7d}"

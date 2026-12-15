@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cn8w0s602sa51"]
 
 [ext_resource type="PackedScene" uid="uid://1ge5b3unth3l" path="res://Prefabs/Player/player_controller.tscn" id="1_vwlnn"]
+[ext_resource type="Script" uid="uid://cjwq1q08p4x3o" path="res://Scripts/Audio/AudioAmbienceManager.gd" id="42_qmvrr"]
 [ext_resource type="Texture2D" uid="uid://ddth26dac6shk" path="res://Visuals/Room/NanoGroupe5-3DAsset-Background-Room-1_texture.png" id="43_bfl5n"]
 [ext_resource type="PackedScene" uid="uid://cb5ysswnwvgrv" path="res://Prefabs/Interactables/interactable_lightbulb.tscn" id="43_q6vl4"]
 [ext_resource type="PackedScene" uid="uid://512ngblv4hmj" path="res://Prefabs/Interactables/interactable_curtains.tscn" id="44_hc2tt"]
@@ -2537,6 +2538,17 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.7
 light_energy = 0.1
 area_range = 217.055
 area_size = Vector2(0.955, 1.035)
+
+[node name="SoundAmbience" type="FmodEventEmitter2D" parent="Lighting" unique_id=1165551166 node_paths=PackedStringArray("emitter")]
+event_name = "event:/AMBS/Ambs"
+event_guid = "{7e06f1b1-03dd-4579-bbe8-225aac75733d}"
+autoplay = true
+fmod_parameters/Flipometre/id = 5877050755565614356
+fmod_parameters/Flipometre = 0.0
+fmod_parameters/Flipometre/variant_type = 3
+script = ExtResource("42_qmvrr")
+emitter = NodePath(".")
+step_time = 10.0
 
 [node name="CameraPositions" type="Node3D" parent="." unique_id=1281760282]
 
