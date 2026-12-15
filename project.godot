@@ -54,6 +54,10 @@ folder_colors={
 "res://Visuals/": "pink"
 }
 
+[filesystem]
+
+import/blender/enabled=false
+
 [gui]
 
 theme/default_font_hinting=2
