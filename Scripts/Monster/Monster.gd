@@ -70,6 +70,7 @@ func _tick(delta : float) -> void:
 	#otherwise it is lowered
 	money_value = base_money_value * money_boost_over_satisfaction_curve.sample(MonsterRegularStats[MonsterStatType.SATISFACTION].current_value)
 	
+	generate_money()
 	tick_stats()
 
 #stats decay increases as growth increases
@@ -78,6 +79,9 @@ func tick_stats() -> void :
 		stat._tick(growth)
 		
 	MonsterRegularStats[MonsterStatType.SATISFACTION]._tick(satisfaction_decay)
+
+func generate_money() -> void:
+	IncrementalGameManager.gain_money(money_value)
 
 func get_money_value() -> float :
 	return money_value

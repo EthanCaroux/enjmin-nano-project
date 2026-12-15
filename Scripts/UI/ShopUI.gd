@@ -14,10 +14,6 @@ func initialize_attributes(items : Array[StationaryBuffItem]) -> void:
 	for i in items.size():
 		buttons[i].text = "Buy : " + items[i].NAME + "\n Cost : "  + str(items[i].COST) + "\n Effect : " + str(items[i].EFFECT)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
 
 func _on_back_button_pressed() -> void:
 	control.visible = !control.visible
