@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LightTool" format=3 uid="uid://b6dmp6u52sxno"]
+
+[ext_resource type="Script" uid="uid://dd8da4mukwrby" path="res://Scripts/Incremental/Tools/LightTool.gd" id="1_ttw4g"]
+[ext_resource type="Texture2D" uid="uid://ctrauc2le2kgk" path="res://Visuals/Tools/Sleep/Sofa.png" id="1_xv54o"]
+
+[resource]
+script = ExtResource("1_ttw4g")
+VALUE_PER_TICK = 40.0
+NAME = "Sofa"
+TOOL_IMAGE = ExtResource("1_xv54o")
+metadata/_custom_type_script = "uid://dd8da4mukwrby"

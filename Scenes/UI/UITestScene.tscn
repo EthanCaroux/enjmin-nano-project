@@ -6,11 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://bpt2x4d48s11t" path="res://Visuals/NanoGroupe5-Canva-PresentationDay1-v1.png" id="7_oylfw"]
 [ext_resource type="Script" uid="uid://by8dbgplribo8" path="res://Scripts/UI/ToolUpgradeButtonUI.gd" id="19_qnwef"]
 [ext_resource type="Script" uid="uid://ckkf0u6bkhbd0" path="res://Scripts/UI/MonsterStatUI.gd" id="21_bcjlv"]
-[ext_resource type="Script" uid="uid://ypoxunfxau08" path="res://Scripts/UI/LightUI.gd" id="22_6b4jt"]
+[ext_resource type="Script" uid="uid://ypoxunfxau08" path="res://Scripts/UI/Tools/LightUI.gd" id="22_6b4jt"]
 [ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="22_bcjlv"]
 [ext_resource type="Script" uid="uid://djkyb0p2mu2t8" path="res://Scripts/UI/ItemsDisplayUI.gd" id="22_bpsyq"]
 [ext_resource type="Script" uid="uid://d0l678thp680y" path="res://Scripts/UI/ToolButtonUI.gd" id="22_islx7"]
-[ext_resource type="Script" uid="uid://cnh1v3crwcdfv" path="res://Scripts/Incremental/Unclean/LightTool.gd" id="23_6b4jt"]
 [ext_resource type="PackedScene" uid="uid://bypvjwsyd8k7d" path="res://Prefabs/tool_cooldown_bar.tscn" id="23_nxw12"]
 [ext_resource type="Script" uid="uid://cqvp0iwdhvele" path="res://Scripts/UI/MoneyUI.gd" id="24_yqlp8"]
 [ext_resource type="Script" uid="uid://cc8t2iwhfcmfw" path="res://Scripts/Incremental/Shop.gd" id="29_tfljs"]
@@ -22,10 +21,6 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kxuq"]
 bg_color = Color(0, 0, 0, 0.6156863)
-
-[sub_resource type="Resource" id="Resource_7pplb"]
-script = ExtResource("23_6b4jt")
-metadata/_custom_type_script = "uid://cnh1v3crwcdfv"
 
 [node name="UiTestScene" type="Control" unique_id=898313410]
 layout_mode = 3
@@ -54,7 +49,6 @@ scale = Vector2(40.039997, 22.64)
 theme_override_styles/panel = SubResource("StyleBoxFlat_4kxuq")
 script = ExtResource("22_6b4jt")
 lightpanel = NodePath(".")
-light = SubResource("Resource_7pplb")
 
 [node name="TimerDisplay" type="Label" parent="." unique_id=1227903948]
 visible = false
@@ -561,7 +555,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="UpgradeFoodButton" type="Button" parent="ShopButtons/Shop/ShopDisplay/UpgradeButtons" unique_id=1898458930 node_paths=PackedStringArray("button")]
+[node name="UpgradeFoodButton" type="Button" parent="ShopButtons/Shop/ShopDisplay/UpgradeButtons" unique_id=1898458930]
 layout_mode = 0
 offset_left = 247.0
 offset_top = 728.0
@@ -571,7 +565,6 @@ theme_override_font_sizes/font_size = 40
 text = "Upgrade Food"
 autowrap_mode = 2
 script = ExtResource("19_qnwef")
-button = NodePath(".")
 
 [node name="ButtonAudio" type="Node3D" parent="ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeFoodButton" unique_id=953410245]
 script = ExtResource("22_bcjlv")
@@ -580,7 +573,7 @@ script = ExtResource("22_bcjlv")
 event_name = "event:/UI/Minigame/BuyUpgrade"
 event_guid = "{8aa84855-4277-44e4-9bd9-8b27a8d17f1c}"
 
-[node name="UpgradeCleanButton" type="Button" parent="ShopButtons/Shop/ShopDisplay/UpgradeButtons" unique_id=1372244813 node_paths=PackedStringArray("button")]
+[node name="UpgradeCleanButton" type="Button" parent="ShopButtons/Shop/ShopDisplay/UpgradeButtons" unique_id=1372244813]
 layout_mode = 0
 offset_left = 537.0
 offset_top = 728.0
@@ -591,7 +584,6 @@ text = "Upgrade Clean"
 autowrap_mode = 2
 script = ExtResource("19_qnwef")
 STAT_TO_DISPLAY = 1
-button = NodePath(".")
 
 [node name="ButtonAudio" type="Node3D" parent="ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeCleanButton" unique_id=526731193]
 script = ExtResource("22_bcjlv")
@@ -600,7 +592,7 @@ script = ExtResource("22_bcjlv")
 event_name = "event:/UI/Minigame/BuyUpgrade"
 event_guid = "{8aa84855-4277-44e4-9bd9-8b27a8d17f1c}"
 
-[node name="UpgradeFunButton" type="Button" parent="ShopButtons/Shop/ShopDisplay/UpgradeButtons" unique_id=488752789 node_paths=PackedStringArray("button")]
+[node name="UpgradeFunButton" type="Button" parent="ShopButtons/Shop/ShopDisplay/UpgradeButtons" unique_id=488752789]
 layout_mode = 0
 offset_left = 843.0
 offset_top = 728.0
@@ -612,7 +604,6 @@ text = "Upgrade Fun
 autowrap_mode = 2
 script = ExtResource("19_qnwef")
 STAT_TO_DISPLAY = 2
-button = NodePath(".")
 
 [node name="ButtonAudio" type="Node3D" parent="ShopButtons/Shop/ShopDisplay/UpgradeButtons/UpgradeFunButton" unique_id=568890192]
 script = ExtResource("22_bcjlv")

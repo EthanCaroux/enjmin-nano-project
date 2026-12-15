@@ -1,25 +1,28 @@
-class_name Tool
-extends Resource
+class_name FoodTool
+extends Tool
 
 @export_group("Data")
-@export var NAME : String
 @export var VALUE : float = 20.0
 @export var MONEY_GENERATED: float = 10.0
 @export var COOLDOWN: float = 20.0
-@export var UPGRADE_COST: float = 100.0
-@export var TARGETED_STAT : Monster.MonsterStatType
-@export var TOOL_UPGRADE: Tool
-
-@export_group("Display")
-@export var TOOL_IMAGE : Texture2D
 
 var tool_timer : float = 0
 var readyToUse = false
+
+var STAT_TO_TARGET : Monster.MonsterStatType = Monster.MonsterStatType.SATIATION
+@export var UPGRADE : FoodTool
+
+var bowl_filled : bool = false
+
+func _init() -> void:
+	TOOL_UPGRADE = UPGRADE
+	TARGETED_STAT = STAT_TO_TARGET
 
 func start() -> void:
 	IncrementalGameManager.on_process.connect(_tick)
 
 func reset() -> void:
+	bowl_filled = false
 	readyToUse = false
 	tool_timer = 0
 	
@@ -34,6 +37,7 @@ func _tick(delta: float) -> void:
 		reset()
 
 func start_cooldown() -> void:
+	bowl_filled = true
 	tool_timer = COOLDOWN
 	readyToUse = false
 	
@@ -43,5 +47,5 @@ func ready_to_use() -> bool :
 func upgrade_tool() -> void:
 	if(IncrementalGameManager.money >= UPGRADE_COST and TOOL_UPGRADE != null):
 		IncrementalGameManager.gain_money(-UPGRADE_COST)
-		IncrementalGameManager.MonsterStatTools[TARGETED_STAT] = TOOL_UPGRADE
-		IncrementalGameManager.on_tool_changed.emit(TARGETED_STAT)
+		ToolManager.foodTool = UPGRADE
+		ToolManager.on_tool_changed.emit(TARGETED_STAT)

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Tool" format=3 uid="uid://b4dvftrrfiu5v"]
 
-[ext_resource type="Script" uid="uid://cq412m1wlkw46" path="res://Scripts/Tool.gd" id="1_0bmuh"]
-[ext_resource type="Resource" uid="uid://d1kaoggsql1e6" path="res://Resources/Tools/FunTool2.tres" id="1_yd0xm"]
+[ext_resource type="Script" uid="uid://cq412m1wlkw46" path="res://Scripts/Incremental/Tools/Tool.gd" id="1_0bmuh"]
+[ext_resource type="Resource" uid="uid://d1kaoggsql1e6" path="res://Resources/Tools/Old/FunTool2.tres" id="1_yd0xm"]
 
 [resource]
 script = ExtResource("1_0bmuh")

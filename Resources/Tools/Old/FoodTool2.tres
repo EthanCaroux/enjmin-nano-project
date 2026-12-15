@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Tool" format=3 uid="uid://tjp0wh21dx4i"]
 
-[ext_resource type="Script" uid="uid://cq412m1wlkw46" path="res://Scripts/Tool.gd" id="1_7lb6p"]
+[ext_resource type="Script" uid="uid://cq412m1wlkw46" path="res://Scripts/Incremental/Tools/Tool.gd" id="1_7lb6p"]
 [ext_resource type="Texture2D" uid="uid://0cr0bsdvtq2m" path="res://Visuals/Tools/Food/Potatoes.png" id="1_edu6x"]
 
 [resource]

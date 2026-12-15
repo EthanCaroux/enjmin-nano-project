@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Tool" format=3 uid="uid://bghcehdwt3ch2"]
 
-[ext_resource type="Script" uid="uid://cq412m1wlkw46" path="res://Scripts/Tool.gd" id="1_mt7c2"]
+[ext_resource type="Script" uid="uid://cq412m1wlkw46" path="res://Scripts/Incremental/Tools/Tool.gd" id="1_mt7c2"]
 
 [resource]
 script = ExtResource("1_mt7c2")

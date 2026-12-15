@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LightTool" format=3 uid="uid://bfogfa6c71hkh"]
+
+[ext_resource type="Script" uid="uid://dd8da4mukwrby" path="res://Scripts/Incremental/Tools/LightTool.gd" id="1_gb04q"]
+[ext_resource type="Texture2D" uid="uid://b424cacbte458" path="res://Visuals/Tools/Sleep/Bed.png" id="1_tn1gt"]
+[ext_resource type="Resource" uid="uid://b6dmp6u52sxno" path="res://Resources/Tools/Light/LightTool2.tres" id="2_uhsyk"]
+
+[resource]
+script = ExtResource("1_gb04q")
+UPGRADE = ExtResource("2_uhsyk")
+NAME = "Bed"
+TOOL_IMAGE = ExtResource("1_tn1gt")
+metadata/_custom_type_script = "uid://dd8da4mukwrby"

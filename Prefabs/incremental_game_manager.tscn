@@ -2,18 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c3wqle8qxw3m4" path="res://Scripts/Incremental/IncrementalGameManager.gd" id="1_xwina"]
 [ext_resource type="Resource" uid="uid://chgoe6gdk4m6j" path="res://Resources/Monster/Monster.tres" id="2_6pk3b"]
-[ext_resource type="Resource" uid="uid://yd1ymjp6rkk3" path="res://Resources/Tools/LightTool1.tres" id="2_vo8uc"]
-[ext_resource type="Script" uid="uid://cq412m1wlkw46" path="res://Scripts/Tool.gd" id="3_6pk3b"]
-[ext_resource type="Resource" uid="uid://3uydebteb78r" path="res://Resources/Tools/BaseFoodTool.tres" id="4_h3yxn"]
-[ext_resource type="Resource" uid="uid://d338kxg3ynj2y" path="res://Resources/Tools/BaseCleanTool.tres" id="5_ks15q"]
-[ext_resource type="Resource" uid="uid://b4dvftrrfiu5v" path="res://Resources/Tools/BaseFunTool.tres" id="6_gw521"]
 
 [node name="IncrementalGameManager" type="Node" unique_id=426185823]
 script = ExtResource("1_xwina")
 monster = ExtResource("2_6pk3b")
-light_tool = ExtResource("2_vo8uc")
-MonsterStatTools = Dictionary[int, ExtResource("3_6pk3b")]({
-0: ExtResource("4_h3yxn"),
-1: ExtResource("5_ks15q"),
-2: ExtResource("6_gw521")
-})
