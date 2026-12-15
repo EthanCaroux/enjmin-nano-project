@@ -10,12 +10,14 @@ var tool_timer : float = 0
 var readyToUse = false
 
 var STAT_TO_TARGET : Monster.MonsterStatType = Monster.MonsterStatType.SATIATION
-@export var UPGRADE : FoodTool
+@export var UPGRADE : FoodTool:
+	set(value):
+		UPGRADE = value
+		TOOL_UPGRADE = value
 
 var bowl_filled : bool = false
 
 func _init() -> void:
-	TOOL_UPGRADE = UPGRADE
 	TARGETED_STAT = STAT_TO_TARGET
 
 func start() -> void:

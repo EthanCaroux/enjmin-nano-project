@@ -6,12 +6,14 @@ extends Tool
 @export var MONEY_GENERATED_PER_TICK: float = 10.0
 
 var STAT_TO_TARGET : Monster.MonsterStatType = Monster.MonsterStatType.RESTFULNESS
-@export var UPGRADE : LightTool
+@export var UPGRADE : LightTool:
+	set(value):
+		UPGRADE = value
+		TOOL_UPGRADE = value
 
 var onOff : bool = true
 
 func _init() -> void:
-	TOOL_UPGRADE = UPGRADE
 	TARGETED_STAT = STAT_TO_TARGET
 
 func toggle() -> void:

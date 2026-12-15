@@ -12,12 +12,14 @@ var tool_timer : float = 0
 var readyToUse = false
 
 var STAT_TO_TARGET : Monster.MonsterStatType = Monster.MonsterStatType.CLEANLINESS
-@export var UPGRADE : FoodTool
+@export var UPGRADE : CleanTool:
+	set(value):
+		UPGRADE = value
+		TOOL_UPGRADE = value
 
 var bowl_filled : bool = false
 
 func _init() -> void:
-	TOOL_UPGRADE = UPGRADE
 	TARGETED_STAT = STAT_TO_TARGET
 
 func start() -> void:
@@ -49,5 +51,5 @@ func ready_to_use() -> bool :
 func upgrade_tool() -> void:
 	if(IncrementalGameManager.money >= UPGRADE_COST and TOOL_UPGRADE != null):
 		IncrementalGameManager.gain_money(-UPGRADE_COST)
-		ToolManager.foodTool = UPGRADE
+		ToolManager.cleanTool = UPGRADE
 		ToolManager.on_tool_changed.emit(TARGETED_STAT)

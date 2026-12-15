@@ -30,4 +30,4 @@ func update_tool(toolType : Monster.MonsterStatType) -> void:
 
 func upgrade_tool() -> void :
 	if(current_tool):
-		current_tool.upgrade_tool()
+		ToolManager.try_upgrade_tool(STAT_TO_DISPLAY)

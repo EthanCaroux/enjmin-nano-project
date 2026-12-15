@@ -10,6 +10,7 @@ var MonsterStatTools: Dictionary[Monster.MonsterStatType, Tool]
 @export var cleanTool : CleanTool
 
 func _ready() -> void:
+	on_tool_changed.connect(tool_changed)
 	MonsterStatTools[lightTool.TARGETED_STAT] = lightTool
 	MonsterStatTools[funTool.TARGETED_STAT] = funTool
 	MonsterStatTools[foodTool.TARGETED_STAT] = foodTool

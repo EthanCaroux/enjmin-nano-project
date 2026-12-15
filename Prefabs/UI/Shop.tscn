@@ -408,6 +408,7 @@ offset_right = 396.0
 offset_bottom = 492.0
 grow_horizontal = 2
 grow_vertical = 2
+STAT_TO_DISPLAY = 3
 
 [node name="TamaDisplay" type="Panel" parent="ShopUI" unique_id=1581225053]
 layout_mode = 1

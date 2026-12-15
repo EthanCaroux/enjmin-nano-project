@@ -21,10 +21,12 @@ var playing = false
 var readyToUse = false
 
 var STAT_TO_TARGET : Monster.MonsterStatType = Monster.MonsterStatType.FUN
-@export var UPGRADE : FunTool
+@export var UPGRADE : FunTool:
+	set(value):
+		UPGRADE = value
+		TOOL_UPGRADE = value
 
 func _init() -> void:
-	TOOL_UPGRADE = UPGRADE
 	TARGETED_STAT = STAT_TO_TARGET
 
 func start() -> void:
