@@ -81,13 +81,17 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_mti6b")
 
 [node name="StatDisplay" type="Panel" parent="ShopUI" unique_id=987172064]
 layout_mode = 1
-anchors_preset = 1
+anchors_preset = 3
 anchor_left = 1.0
+anchor_top = 1.0
 anchor_right = 1.0
-offset_left = -964.0
-offset_right = -19.0
-offset_bottom = 581.0
+anchor_bottom = 1.0
+offset_left = -960.0
+offset_top = -609.0
+offset_right = -15.0
+offset_bottom = -28.0
 grow_horizontal = 0
+grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_m0krc")
 
 [node name="Background" type="Panel" parent="ShopUI/StatDisplay" unique_id=1800031535]
@@ -407,17 +411,14 @@ grow_vertical = 2
 
 [node name="TamaDisplay" type="Panel" parent="ShopUI" unique_id=1581225053]
 layout_mode = 1
-anchors_preset = 3
+anchors_preset = 1
 anchor_left = 1.0
-anchor_top = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -962.0
-offset_top = -505.0
-offset_right = -15.0
-offset_bottom = -23.0
+offset_left = -960.0
+offset_top = 41.0
+offset_right = -13.0
+offset_bottom = 523.0
 grow_horizontal = 0
-grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_svxdf")
 
 [node name="Background" type="Panel" parent="ShopUI/TamaDisplay" unique_id=2008165398]
