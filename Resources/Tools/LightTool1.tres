@@ -1,7 +1,13 @@
 [gd_resource type="Resource" script_class="LightTool" format=3 uid="uid://yd1ymjp6rkk3"]
 
 [ext_resource type="Script" uid="uid://cnh1v3crwcdfv" path="res://Scripts/Incremental/Unclean/LightTool.gd" id="1_lan8l"]
+[ext_resource type="Resource" uid="uid://dydl3kij5wm8r" path="res://Resources/Tools/LightTool2.tres" id="1_mmfqv"]
 
 [resource]
 script = ExtResource("1_lan8l")
+NAME = "LightTool"
+VALUE_PER_TICK = 10.0
+MONEY_GENERATED_PER_TICK = 15.0
+UPGRADE_COST = 0.0
+TOOL_UPGRADE = ExtResource("1_mmfqv")
 metadata/_custom_type_script = "uid://cnh1v3crwcdfv"
