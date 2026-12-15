@@ -24,7 +24,7 @@
 [ext_resource type="Curve" uid="uid://fpqxbvute8xe" path="res://Resources/Curves/MoneyMultiplierOverSatisfaction.tres" id="21_65ss1"]
 [ext_resource type="Script" uid="uid://ckkf0u6bkhbd0" path="res://Scripts/UI/MonsterStatUI.gd" id="21_bcjlv"]
 [ext_resource type="Script" uid="uid://ypoxunfxau08" path="res://Scripts/UI/LightUI.gd" id="22_6b4jt"]
-[ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="22_bcjlv"]
+[ext_resource type="Script" uid="uid://c3eox3rdhralw" path="res://addons/fmod/AUDIOButtonPlay.gd" id="22_bcjlv"]
 [ext_resource type="Script" uid="uid://djkyb0p2mu2t8" path="res://Scripts/UI/ItemsDisplayUI.gd" id="22_bpsyq"]
 [ext_resource type="Script" uid="uid://d0l678thp680y" path="res://Scripts/UI/ToolButtonUI.gd" id="22_islx7"]
 [ext_resource type="Script" uid="uid://my84no4r257k" path="res://Scripts/UI/ActionButtonsUI.gd" id="22_pox5h"]

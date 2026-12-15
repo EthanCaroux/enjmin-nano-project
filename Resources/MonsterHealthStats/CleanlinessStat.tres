@@ -9,4 +9,5 @@ script = ExtResource("3_35j04")
 DECAY_CURVE_OVER_GROWTH = ExtResource("1_ys4q2")
 SATISFACTION_DECAY_CURVE_OVER_STAT = ExtResource("2_ys4q2")
 NAME = "Cleanliness"
+STARTING_VALUE = 60.0
 metadata/_custom_type_script = "uid://cmnk2j1jtv3y6"
