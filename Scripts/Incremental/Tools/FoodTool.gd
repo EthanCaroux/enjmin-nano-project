@@ -9,9 +9,6 @@ extends Tool
 	set(value):
 		UPGRADE = value
 		TOOL_UPGRADE = value
-		
-@export_group("Visuals")
-@export var SCENE_SPRITE_FULL : Texture2D
 
 var tool_timer : float = 0
 var readyToUse = false

@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://ml0ntd8e3f0f" path="res://Visuals/Incremental/Room/FondScene2D3D.png" id="7_qnuqv"]
 [ext_resource type="Texture2D" uid="uid://b460bssn0hj6l" path="res://Visuals/Incremental/Room/Sleep/BEDLVL2.png" id="8_qnuqv"]
 [ext_resource type="Texture2D" uid="uid://cc8jnye8ki7qj" path="res://Visuals/Incremental/Room/Fun/PlaisirLVL2.png" id="9_gqpw4"]
+[ext_resource type="Script" uid="uid://beemeoxvtf3c1" path="res://Scripts/UI/Tools/LightToolUI.gd" id="9_utkdh"]
 [ext_resource type="Texture2D" uid="uid://dbs0meefupjrw" path="res://Visuals/Incremental/Room/Food/1Gamelle.png" id="10_xgpqk"]
 [ext_resource type="Texture2D" uid="uid://clejoxj4m1qwy" path="res://Visuals/Incremental/Room/Sleep/3LampAuto.png" id="10_ypfhe"]
 [ext_resource type="Script" uid="uid://e3pp4y5ej1kp" path="res://Scripts/UI/Tools/FoodToolUI.gd" id="11_xgpqk"]
@@ -67,10 +68,12 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -0.56, 0, 1, -2.4478377e-08, 
 mesh = SubResource("PlaneMesh_4kxuq")
 surface_material_override/0 = SubResource("StandardMaterial3D_dtb4o")
 
-[node name="SleepUpgrade" type="Sprite3D" parent="Node3D" unique_id=1726435767]
+[node name="SleepUpgrade" type="Sprite3D" parent="Node3D" unique_id=1726435767 node_paths=PackedStringArray("sleepUpgrade")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6184275, 0.31263518, -0.07840854)
 pixel_size = 0.0007
 texture = ExtResource("8_qnuqv")
+script = ExtResource("9_utkdh")
+sleepUpgrade = NodePath(".")
 
 [node name="FunUpgrade" type="Sprite3D" parent="Node3D" unique_id=2037998900]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.218, 0.099, -0.096)

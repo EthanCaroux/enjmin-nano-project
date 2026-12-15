@@ -4,12 +4,14 @@ extends Tool
 @export_group("Data")
 @export var VALUE_PER_TICK : float = 20.0
 @export var MONEY_GENERATED_PER_TICK: float = 10.0
-
-var STAT_TO_TARGET : Monster.MonsterStatType = Monster.MonsterStatType.RESTFULNESS
 @export var UPGRADE : LightTool:
 	set(value):
 		UPGRADE = value
 		TOOL_UPGRADE = value
+
+
+var STAT_TO_TARGET : Monster.MonsterStatType = Monster.MonsterStatType.RESTFULNESS
+
 
 var onOff : bool = true
 
