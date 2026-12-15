@@ -48,10 +48,9 @@ metadata/_custom_type_script = "uid://cnh1v3crwcdfv"
 
 [node name="UiTestScene" type="Control" unique_id=898313410 node_paths=PackedStringArray("gameManager")]
 layout_mode = 3
-anchor_right = 1.2
-anchor_bottom = 1.2
-offset_right = -314.00012
-offset_bottom = -177.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0mwnr")
@@ -73,9 +72,12 @@ LightToolDisplay = NodePath("../LightPanel")
 UpgradeButtonsDisplay = NodePath("../ShopButtons/Shop/ShopDisplay/UpgradeButtons")
 
 [node name="Background" type="TextureRect" parent="." unique_id=358605311]
-layout_mode = 0
-offset_right = 1598.0
-offset_bottom = 906.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("7_oylfw")
 
 [node name="Monster" type="TextureRect" parent="." unique_id=495093156 node_paths=PackedStringArray("MonsterUI")]
@@ -84,7 +86,6 @@ offset_left = 621.0
 offset_top = 268.0
 offset_right = 1043.0
 offset_bottom = 674.0
-texture = ExtResource("1_cxmxh")
 script = ExtResource("3_bfblu")
 MonsterUI = NodePath("../Monster Stats")
 MonsterRegularStats = Dictionary[int, ExtResource("11_seu67")]({

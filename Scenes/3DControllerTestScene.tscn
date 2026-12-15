@@ -2323,11 +2323,12 @@ ssao_intensity = 6.75
 
 [node name="3dControllerTestScene" type="Node3D" unique_id=1045989738]
 
-[node name="PlayerController" parent="." unique_id=1863820526 node_paths=PackedStringArray("camera_positions", "camera_position_screen") instance=ExtResource("1_vwlnn")]
-transform = Transform3D(0.98347145, 0.0012798567, 0.18105906, -1.6074366e-05, 0.9999756, -0.0069812406, -0.18106359, 0.00686294, 0.9834475, 0.7622853, 1.2778634, -1.5814698)
+[node name="PlayerController" parent="." unique_id=1863820526 node_paths=PackedStringArray("camera_positions", "camera_position_screen", "camera_position_screen_zoomed") instance=ExtResource("1_vwlnn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 camera_default_position = 2
 camera_positions = [NodePath("../CameraPositions/CamPosDoor"), NodePath("../CameraPositions/CamPosBed"), NodePath("../CameraPositions/CamPosDesk"), NodePath("../CameraPositions/CamPosBack")]
 camera_position_screen = NodePath("../CameraPositions/CamPosScreen")
+camera_position_screen_zoomed = NodePath("../CameraPositions/CamPosScreenZoomed")
 
 [node name="Environment" type="Node3D" parent="." unique_id=1369071969]
 
@@ -2543,7 +2544,10 @@ area_size = Vector2(0.955, 1.035)
 transform = Transform3D(0.97401685, 0.058505997, -0.21878782, 0.00029820646, 0.96572393, 0.25957155, 0.22647507, -0.25289235, 0.9406138, 0.48090786, 1.4600502, -1.0267527)
 
 [node name="CamPosScreen" type="Node3D" parent="CameraPositions" unique_id=1587285095]
-transform = Transform3D(0.98766005, 0.0012798568, 0.15660754, -0.00018924479, 0.9999756, -0.006978695, -0.15661262, 0.0068629403, 0.9876361, 0.7256274, 1.2655544, -1.5748082)
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.9999998, 0.6703461, 1.2656733, -1.5944064)
+
+[node name="CamPosScreenZoomed" type="Node3D" parent="CameraPositions" unique_id=431012363]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.99999976, 0.655536, 1.332125, -1.7070354)
 
 [node name="CamPosBed" type="Node3D" parent="CameraPositions" unique_id=966541908]
 transform = Transform3D(0.70674175, -0.08473155, 0.70237935, 0.022085957, 0.99496084, 0.09780394, -0.707127, -0.053609412, 0.70505154, -0.031494826, 1.4453212, -0.84017015)

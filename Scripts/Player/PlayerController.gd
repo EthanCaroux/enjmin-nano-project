@@ -9,6 +9,7 @@ enum TouchedEdge {
 	BOTTOM
 }
 
+signal screen_mode_toggled_on
 signal screen_mode_toggled_off
 
 @export var playerHUD : PlayerHUD
@@ -23,6 +24,7 @@ signal screen_mode_toggled_off
 @export var camera_wrap_around : bool
 @export var camera_positions : Array[Node3D]
 @export var camera_position_screen : Node3D
+@export var camera_position_screen_zoomed : Node3D
 
 @export_category("Sound")
 @export var sound_switchangle : FmodEventEmitter3D
@@ -34,12 +36,36 @@ var current_camera_target : Node3D
 var viewport_size : Vector2
 var last_touched_edge : TouchedEdge
 var is_in_screen_mode : bool
+var is_in_tutorial_mode : bool
 
 func _ready() -> void:
 	Input.set_use_accumulated_input(false)
 	viewport_size = get_viewport().get_visible_rect().size
 	current_camera_position = clampi(camera_default_position, 0, camera_positions.size()-1)
-	current_camera_target = camera_positions[current_camera_position]
+	
+	get_tree().create_timer(0.1).timeout.connect(_tutorial_mode)
+	
+func _tutorial_mode() -> void:
+	# Prevents interaction with camera 
+	is_in_tutorial_mode = true
+	is_in_screen_mode = true
+	
+	# Starts in zoomed in mode
+	current_camera_target = camera_position_screen_zoomed
+	
+	# Hides HUD edges
+	playerHUD.update_edges_available(false, false, false)
+	
+	# Signals the game monitor to be active
+	screen_mode_toggled_on.emit()
+	
+	get_tree().create_timer(5.0).timeout.connect(_end_tutorial_mode)
+
+func _end_tutorial_mode() -> void:
+	is_in_tutorial_mode = false
+	current_camera_target = camera_position_screen
+	playerHUD.update_edges_available(false, false, true)
+	sound_unzoom.play()
 
 func _unhandled_input(event) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
@@ -72,6 +98,9 @@ func update_camera(delta : float) -> void:
 	transform = transform.interpolate_with(target.transform, weight)
 
 func on_touched_edge(touched_edge: TouchedEdge) -> void:
+	if is_in_tutorial_mode:
+		return
+	
 	var old_camera_position = current_camera_position
 	var size := camera_positions.size()
 	if size == 0:
@@ -123,6 +152,9 @@ func get_touched_edge(mouse_pos) -> TouchedEdge:
 	return touched_edge
 
 func toggle_screen_mode(active : bool):
+	if is_in_tutorial_mode:
+		return
+	
 	is_in_screen_mode = active
 	if active:
 		current_camera_target = camera_position_screen
@@ -135,6 +167,9 @@ func toggle_screen_mode(active : bool):
 	update_hud()
 		
 func update_hud():
+	if is_in_tutorial_mode:
+		return
+	
 	var visible_left : bool = !is_in_screen_mode && current_camera_position > 0
 	var visible_right : bool = !is_in_screen_mode && current_camera_position < camera_positions.size()-1
 	playerHUD.update_edges_available(visible_left, visible_right, is_in_screen_mode)
