@@ -20,7 +20,7 @@ func toggle() -> void:
 	onOff = !onOff
 
 func start() -> void:
-	IncrementalGameManager.on_process.connect(_tick)
+	IncrementalGameManager.on_tick.connect(_tick)
 	
 func _tick(delta: float) -> void:
 	if(!onOff):

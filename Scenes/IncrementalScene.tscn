@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://e80e22achvu"]
+
+[ext_resource type="PackedScene" uid="uid://dpbfm3nd7ujhg" path="res://Prefabs/incremental_game_manager.tscn" id="1_h35if"]
+[ext_resource type="PackedScene" uid="uid://bjvv7tp4onfg4" path="res://Prefabs/tool_manager.tscn" id="2_wprbu"]
+[ext_resource type="PackedScene" uid="uid://bwtoh2buewnbk" path="res://Prefabs/UI/incremental_scene_ui.tscn" id="3_wprbu"]
+
+[node name="IncrementalScene" type="Node3D" unique_id=423854651]
+
+[node name="IncrementalGameManager" parent="." unique_id=426185823 instance=ExtResource("1_h35if")]
+
+[node name="ToolManager" parent="." unique_id=644661104 instance=ExtResource("2_wprbu")]
+
+[node name="IncrementalSceneUI" parent="." unique_id=839002418 instance=ExtResource("3_wprbu")]
