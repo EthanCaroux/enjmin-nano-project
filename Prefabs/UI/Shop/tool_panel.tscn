@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://d3xvkdw532k5g"]
 
-[ext_resource type="Texture2D" uid="uid://cqaic74i1ay7t" path="res://Visuals/Shop/Market/Panel.png" id="1_oludc"]
-[ext_resource type="Texture2D" uid="uid://djuhd67u7gd2" path="res://Visuals/Shop/Market/Sticker.png" id="2_cudl5"]
+[ext_resource type="Texture2D" uid="uid://cqaic74i1ay7t" path="res://Visuals/Shop/Market/Market Panel/Panel.png" id="1_oludc"]
+[ext_resource type="Texture2D" uid="uid://djuhd67u7gd2" path="res://Visuals/Shop/Market/Market Panel/Sticker.png" id="2_cudl5"]
 [ext_resource type="Script" uid="uid://by8dbgplribo8" path="res://Scripts/UI/ToolUpgradeButtonUI.gd" id="2_osel5"]
-[ext_resource type="Texture2D" uid="uid://g8ne6434eab1" path="res://Visuals/Shop/Market/LvlPanel.png" id="3_osel5"]
-[ext_resource type="Texture2D" uid="uid://bbwt17q2da3wd" path="res://Visuals/Shop/Market/PanelRope.png" id="4_jnfpi"]
+[ext_resource type="Texture2D" uid="uid://g8ne6434eab1" path="res://Visuals/Shop/Market/Market Panel/LvlPanel.png" id="3_osel5"]
+[ext_resource type="Texture2D" uid="uid://bbwt17q2da3wd" path="res://Visuals/Shop/Market/Market Panel/PanelRope.png" id="4_jnfpi"]
 [ext_resource type="FontFile" uid="uid://c5xkegqdb61lw" path="res://Visuals/Fonts/The Last Shuriken.ttf" id="5_mr6v8"]
 [ext_resource type="Texture2D" uid="uid://ubi0s8cfkty5" path="res://Visuals/Shop/Objects/Foot.png" id="6_2f0we"]
 [ext_resource type="Texture2D" uid="uid://ctet3tqv20gvi" path="res://Visuals/Shop/Objects/Automatisation.png" id="7_g2t22"]
+[ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="9_osel5"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_62yky"]
 texture = ExtResource("1_oludc")
@@ -185,5 +186,12 @@ grow_vertical = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_oludc")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_osel5")
 theme_override_styles/hover = SubResource("StyleBoxFlat_cudl5")
+
+[node name="ButtonAudio" type="Node3D" parent="Button" unique_id=775171199]
+script = ExtResource("9_osel5")
+
+[node name="Cash" type="FmodEventEmitter3D" parent="Button/ButtonAudio" unique_id=74496699]
+event_name = "event:/UI/Minigame/BuyUpgrade"
+event_guid = "{8aa84855-4277-44e4-9bd9-8b27a8d17f1c}"
 
 [connection signal="pressed" from="Button" to="." method="upgrade_tool"]
