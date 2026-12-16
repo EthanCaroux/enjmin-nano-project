@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://sojnd3o4dobp" path="res://Visuals/Shop/Market/MarketPanel.png" id="12_fagdh"]
 [ext_resource type="Texture2D" uid="uid://bkhmojl7f7gb1" path="res://Visuals/Shop/Market/RopeMArket.png" id="13_ahjp6"]
 [ext_resource type="PackedScene" uid="uid://d3xvkdw532k5g" path="res://Prefabs/UI/Shop/tool_panel.tscn" id="14_ed2mw"]
+[ext_resource type="Resource" uid="uid://6e34yn082l3r" path="res://Resources/Automatics/AutomaticFood.tres" id="15_qcrqr"]
 [ext_resource type="Texture2D" uid="uid://btyj36chd17j1" path="res://Visuals/Shop/TamaDisplay/Background.png" id="15_yp81t"]
 [ext_resource type="Texture2D" uid="uid://18gf24b02g54" path="res://Visuals/Shop/TamaDisplay/Ellipse.png" id="16_vabs4"]
 [ext_resource type="Texture2D" uid="uid://bclb2n1xpka12" path="res://Visuals/Shop/TamaDisplay/House.png" id="17_so5p4"]
@@ -360,6 +361,7 @@ offset_right = 396.0
 offset_bottom = -42.0
 grow_horizontal = 2
 grow_vertical = 2
+automatic = ExtResource("15_qcrqr")
 
 [node name="ToolPanel2" parent="ShopUI/MarketDisplay" unique_id=1919360635 instance=ExtResource("14_ed2mw")]
 layout_mode = 1
