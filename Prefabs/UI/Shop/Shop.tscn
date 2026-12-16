@@ -17,6 +17,8 @@
 [ext_resource type="Resource" uid="uid://6e34yn082l3r" path="res://Resources/Automatics/AutomaticFood.tres" id="15_qcrqr"]
 [ext_resource type="Texture2D" uid="uid://btyj36chd17j1" path="res://Visuals/Shop/TamaDisplay/Background.png" id="15_yp81t"]
 [ext_resource type="Texture2D" uid="uid://18gf24b02g54" path="res://Visuals/Shop/TamaDisplay/Ellipse.png" id="16_vabs4"]
+[ext_resource type="Resource" uid="uid://dsbkn6k886efp" path="res://Resources/Automatics/AutomaticClean.tres" id="16_wkvyd"]
+[ext_resource type="Resource" uid="uid://dqapbntb2h31c" path="res://Resources/Automatics/AutomaticFun.tres" id="17_05jnm"]
 [ext_resource type="Texture2D" uid="uid://bclb2n1xpka12" path="res://Visuals/Shop/TamaDisplay/House.png" id="17_so5p4"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mti6b"]
@@ -377,6 +379,7 @@ offset_bottom = 134.0
 grow_horizontal = 2
 grow_vertical = 2
 STAT_TO_DISPLAY = 1
+automatic = ExtResource("16_wkvyd")
 
 [node name="ToolPanel3" parent="ShopUI/MarketDisplay" unique_id=482365119 instance=ExtResource("14_ed2mw")]
 layout_mode = 1
@@ -392,6 +395,7 @@ offset_bottom = 314.0
 grow_horizontal = 2
 grow_vertical = 2
 STAT_TO_DISPLAY = 2
+automatic = ExtResource("17_05jnm")
 
 [node name="ToolPanel4" parent="ShopUI/MarketDisplay" unique_id=624498326 instance=ExtResource("14_ed2mw")]
 layout_mode = 1

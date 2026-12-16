@@ -9,6 +9,7 @@ extends Resource
 @export var SHOP_IMAGE : Texture2D
 @export var BOUGHT_SHOP_IMAGE : Texture2D
 @export var SCENE_SPRITE_FULL : Texture2D
+var TARGETED_STAT : Monster.MonsterStatType
 
 var activated : bool = false
 

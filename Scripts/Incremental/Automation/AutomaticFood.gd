@@ -7,6 +7,9 @@ extends Automatic
 var foodTool : FoodTool
 var automatic_timer : float = 0
 
+func _init() -> void:
+	TARGETED_STAT = Monster.MonsterStatType.SATIATION
+
 func start() -> void:
 	automatic_timer = COOLDOWN
 	IncrementalGameManager.on_tick.connect(_tick)

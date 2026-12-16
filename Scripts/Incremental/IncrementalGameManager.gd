@@ -5,6 +5,7 @@ extends Node
 #Signals
 signal on_process(delta : float)
 signal on_tick(delta : float)
+signal on_new_item(stat : Monster.MonsterStatType)
 
 var money : float = 0
 @export var monster : Monster
@@ -49,3 +50,4 @@ func gain_money(value : float) -> void :
 func add_stationary_item(item : Automatic) -> void:
 	StationaryItems.append(item)
 	item.start()
+	on_new_item.emit(item)

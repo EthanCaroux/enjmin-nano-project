@@ -5,6 +5,9 @@ extends Automatic
 @export var TURN_OFF_THRESHOLD : int
 var lightTool : LightTool
 
+func _init() -> void:
+	TARGETED_STAT = Monster.MonsterStatType.RESTFULNESS
+
 func start() -> void:
 	lightTool = ToolManager.get_tool_by_type(Monster.MonsterStatType.RESTFULNESS)
 	IncrementalGameManager.on_tick.connect(_tick)
