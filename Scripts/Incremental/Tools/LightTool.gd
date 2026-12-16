@@ -21,6 +21,9 @@ func _init() -> void:
 func toggle() -> void:
 	onOff = !onOff
 
+func set_light(turnOn : bool) -> void:
+	onOff = turnOn
+
 func start() -> void:
 	IncrementalGameManager.on_tick.connect(_tick)
 	

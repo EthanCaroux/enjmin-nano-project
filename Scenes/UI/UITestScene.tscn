@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://bypvjwsyd8k7d" path="res://Prefabs/tool_cooldown_bar.tscn" id="23_nxw12"]
 [ext_resource type="Script" uid="uid://cqvp0iwdhvele" path="res://Scripts/UI/MoneyUI.gd" id="24_yqlp8"]
 [ext_resource type="Script" uid="uid://cc8t2iwhfcmfw" path="res://Scripts/Incremental/Shop.gd" id="29_tfljs"]
-[ext_resource type="Script" uid="uid://chkv3wx6i0tcc" path="res://Scripts/Incremental/StationaryBuffItem.gd" id="30_c5qls"]
+[ext_resource type="Script" uid="uid://chkv3wx6i0tcc" path="res://Scripts/Incremental/Automation/Automatic.gd" id="30_c5qls"]
 [ext_resource type="Resource" uid="uid://bqtc1o03eu1py" path="res://Resources/StationaryItems/TestFoodItem.tres" id="31_bpsyq"]
 [ext_resource type="Script" uid="uid://c11egj43a6c8x" path="res://Scripts/UI/ShopUI.gd" id="32_c5qls"]
 [ext_resource type="Resource" uid="uid://bf47hhrodojxg" path="res://Resources/StationaryItems/TestCleanItem.tres" id="35_y7psq"]

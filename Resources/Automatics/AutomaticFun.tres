@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="AutomaticFun" format=3 uid="uid://dqapbntb2h31c"]
+
+[ext_resource type="Script" uid="uid://cn1po1rmr64n2" path="res://Scripts/Incremental/Automation/AutomaticFun.gd" id="1_ewhjo"]
+
+[resource]
+script = ExtResource("1_ewhjo")
+metadata/_custom_type_script = "uid://cn1po1rmr64n2"

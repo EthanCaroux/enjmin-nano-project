@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="AutomaticClean" format=3 uid="uid://dsbkn6k886efp"]
+
+[ext_resource type="Script" uid="uid://ehw4pq68ou2w" path="res://Scripts/Incremental/Automation/AutomaticClean.gd" id="1_tsaj7"]
+
+[resource]
+script = ExtResource("1_tsaj7")
+metadata/_custom_type_script = "uid://ehw4pq68ou2w"
