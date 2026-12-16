@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxff75e34uj5j"
-path="res://.godot/imported/Fond jaune Market.png-2ee45d8cd273c7cdadec7ec6df356824.ctex"
+uid="uid://1jgaic2uoa5j"
+path="res://.godot/imported/Echap.png-28711a5671c1b190fe2d9c7de03f867d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Visuals/Shop/Market/Fond jaune Market.png"
-dest_files=["res://.godot/imported/Fond jaune Market.png-2ee45d8cd273c7cdadec7ec6df356824.ctex"]
+source_file="res://Visuals/Shop/Market/RightBottomScreen/Echap.png"
+dest_files=["res://.godot/imported/Echap.png-28711a5671c1b190fe2d9c7de03f867d.ctex"]
 
 [params]
 

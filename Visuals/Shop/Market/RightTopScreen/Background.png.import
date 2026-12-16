@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://sojnd3o4dobp"
-path="res://.godot/imported/MarketPanel.png-5f5a69aa0196aec414d3e4a40fe296c4.ctex"
+uid="uid://d3t3hfyg6hs4"
+path="res://.godot/imported/Background.png-29918d557aa6e56ec1508d1025159716.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Visuals/Shop/Market/MarketPanel.png"
-dest_files=["res://.godot/imported/MarketPanel.png-5f5a69aa0196aec414d3e4a40fe296c4.ctex"]
+source_file="res://Visuals/Shop/Market/RightTopScreen/Background.png"
+dest_files=["res://.godot/imported/Background.png-29918d557aa6e56ec1508d1025159716.ctex"]
 
 [params]
 

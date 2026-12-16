@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbwt17q2da3wd"
-path="res://.godot/imported/PanelRope.png-9a02724779d071eaa429288a24ef2e19.ctex"
+uid="uid://brrmpvmjmgt6x"
+path="res://.godot/imported/Rope.png-88426b289366077f12e5fd25be8a7e23.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Visuals/Shop/Market/PanelRope.png"
-dest_files=["res://.godot/imported/PanelRope.png-9a02724779d071eaa429288a24ef2e19.ctex"]
+source_file="res://Visuals/Shop/Market/RightTopScreen/Rope.png"
+dest_files=["res://.godot/imported/Rope.png-88426b289366077f12e5fd25be8a7e23.ctex"]
 
 [params]
 
