@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brlsxdsxtoysn"
-path="res://.godot/imported/fakescreen_badending2.png-a46f4f2d86f259a3525b90d7784d0f0f.ctex"
+uid="uid://dui2yeojekfrg"
+path="res://.godot/imported/fakescreen_goodending.png-fdff3c1aaf766539af8331d58fad6f92.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Visuals/creature/kowaii/fakescreen_badending2.png"
-dest_files=["res://.godot/imported/fakescreen_badending2.png-a46f4f2d86f259a3525b90d7784d0f0f.ctex"]
+source_file="res://Visuals/Endings/fakescreen_goodending.png"
+dest_files=["res://.godot/imported/fakescreen_goodending.png-fdff3c1aaf766539af8331d58fad6f92.ctex"]
 
 [params]
 

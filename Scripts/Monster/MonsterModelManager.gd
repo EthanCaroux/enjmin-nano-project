@@ -90,3 +90,6 @@ func switch_monster_type(value : MonsterTypes):
 
 func switch_to_kowaii():
 	switch_monster_type(MonsterTypes.Kowaii)
+
+func monster_is_kawaii() -> bool:
+	return monster_type == MonsterTypes.Kawaii

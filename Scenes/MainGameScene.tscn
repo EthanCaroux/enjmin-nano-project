@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://ct3viwgluabi5" path="res://Prefabs/Interactables/interactable_tv.tscn" id="7_csd4b"]
 [ext_resource type="PackedScene" uid="uid://cb5ysswnwvgrv" path="res://Prefabs/Interactables/interactable_lightbulb.tscn" id="8_4mvcx"]
 [ext_resource type="PackedScene" uid="uid://512ngblv4hmj" path="res://Prefabs/Interactables/interactable_curtains.tscn" id="9_2norl"]
-[ext_resource type="PackedScene" uid="uid://e80e22achvu" path="res://Scenes/IncrementalScene.tscn" id="10_pjxf3"]
+[ext_resource type="PackedScene" uid="uid://e80e22achvu" path="res://Scenes/Testing/IncrementalScene.tscn" id="10_pjxf3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vwlnn"]
 sky_top_color = Color(0.09292873, 0.15647829, 0.22505194, 1)
@@ -47,14 +47,16 @@ viewport_path = NodePath("../../../../IncrementalScene/SubViewportCamera")
 
 [node name="3dControllerTestScene" type="Node3D" unique_id=1045989738]
 
-[node name="GameManager" type="Node" parent="." unique_id=990633746 node_paths=PackedStringArray("player_controller", "audio_ambience_manager", "interactables", "phone_interactable", "lightbulb_interactable")]
+[node name="GameManager" type="Node" parent="." unique_id=990633746 node_paths=PackedStringArray("player_controller", "monster_model", "audio_ambience_manager", "interactables", "phone_interactable", "lightbulb_interactable")]
 script = ExtResource("1_uk12x")
 tutorial_duration = 2.0
 player_controller = NodePath("../PlayerController")
+monster_model = NodePath("../IncrementalScene/MonsterModelManager")
 audio_ambience_manager = NodePath("../Lighting/SoundAmbience")
 interactables = [NodePath("../Interactables/Television"), NodePath("../Interactables/Curtains"), NodePath("../Interactables/Lightbulb")]
 phone_interactable = NodePath("../Interactables/Phone")
 lightbulb_interactable = NodePath("../Interactables/Lightbulb")
+END_SCREEN_PATH = "uid://bpebvjialhoxj"
 metadata/_custom_type_script = "uid://q45une6x2o6b"
 
 [node name="PlayerController" parent="." unique_id=1863820526 node_paths=PackedStringArray("camera_positions", "camera_position_screen", "camera_position_screen_zoomed") instance=ExtResource("2_hqxbx")]

@@ -1,12 +1,5 @@
-# GameManager.gd
 class_name GameManager
 extends Node
-
-enum EndingTypes {
-	BadKawaii,
-	BadKowaii,
-	Good
-}
 
 # Signals
 signal on_process(delta : float)
@@ -29,10 +22,20 @@ var lightbulb_blink_timer
 
 @export_category("References")
 @export var player_controller : PlayerController
+@export var monster_model : MonsterModelManager
 @export var audio_ambience_manager : AudioAmbienceManager
 @export var interactables : Array[Interactable]
 @export var phone_interactable : InteractableModelAndLight
 @export var lightbulb_interactable : InteractableLightbulb
+
+@export_category("Ending")
+@export_file("*.tscn")  var END_SCREEN_PATH : String
+static var current_ending: EndingTypes
+enum EndingTypes {
+	BadKawaii,
+	BadKowaii,
+	Good
+}
 
 func _ready() -> void:
 	IncrementalGameManager.setup(tick_cooldown)
@@ -45,6 +48,10 @@ func _ready() -> void:
 	get_tree().create_timer(0.1).timeout.connect(start_tutorial)
 
 func _process(delta: float) -> void:
+	# Check for death
+	if IncrementalGameManager.monster.get_stat_by_type(Monster.MonsterStatType.SATISFACTION).current_value <= 0.5:
+		game_end_auto()
+	
 	if pause_timers:
 		return
 	
@@ -85,14 +92,25 @@ func end_tutorial():
 	player_controller.end_tutorial_mode()
 	phone_interactable.interact()
 
-func game_end(ending_type : EndingTypes):
-	match ending_type:
+func go_to_ending(ending: EndingTypes) -> void:
+	current_ending = ending
+	get_tree().change_scene_to_file(END_SCREEN_PATH)
+
+func game_end_auto():
+	if monster_model.monster_is_kawaii():
+		game_end(EndingTypes.BadKawaii)
+	else:
+		game_end(EndingTypes.BadKowaii)
+
+func game_end(ending: EndingTypes) -> void:
+	match ending:
 		EndingTypes.BadKawaii:
-			pass
-		
+			go_to_ending(ending)
+
 		EndingTypes.BadKowaii:
-			pass
-		
+			audio_ambience_manager.force_max_flipometre()
+			go_to_ending(ending)
+
 		EndingTypes.Good:
 			player_controller.is_in_ending_mode = true
 			audio_ambience_manager.force_max_flipometre()

@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bpebvjialhoxj"]
+
+[ext_resource type="Script" uid="uid://cttm7hult83m1" path="res://Scripts/UI/Menus/GameEndMenu.gd" id="1_7aq2v"]
+[ext_resource type="Texture2D" uid="uid://bqyklepgemvjb" path="res://Visuals/Endings/fakescreen_badending1.png" id="1_ly27f"]
+[ext_resource type="Texture2D" uid="uid://ckfto8hi6fg27" path="res://Visuals/Endings/fakescreen_badending2.png" id="3_xhwm0"]
+[ext_resource type="Texture2D" uid="uid://dui2yeojekfrg" path="res://Visuals/Endings/fakescreen_goodending.png" id="4_2nylt"]
+
+[node name="GameEndScene" type="Control" unique_id=1411148025 node_paths=PackedStringArray("ending_image", "restart_button", "quit_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7aq2v")
+ending_images = Array[Texture2D]([ExtResource("1_ly27f"), ExtResource("3_xhwm0"), ExtResource("4_2nylt")])
+main_scene_path = "uid://cn8w0s602sa51"
+ending_image = NodePath("FakescreenImage")
+restart_button = NodePath("Button_TryAgain")
+quit_button = NodePath("Button_Quit")
+
+[node name="FakescreenImage" type="TextureRect" parent="." unique_id=448376631]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ly27f")
+
+[node name="Button_TryAgain" type="Button" parent="." unique_id=1479955219]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -530.0
+offset_top = -315.0
+offset_right = -50.0
+offset_bottom = -195.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 48
+text = "Try Again"
+
+[node name="Button_Quit" type="Button" parent="." unique_id=1240931006]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -530.0
+offset_top = -170.0
+offset_right = -50.0
+offset_bottom = -50.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 48
+text = "Quit Game"
