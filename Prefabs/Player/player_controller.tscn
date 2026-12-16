@@ -43,6 +43,7 @@ script = ExtResource("1_cs8a0")
 playerHUD = NodePath("PlayerHUD")
 mouse_screen_border_size_sides = 250
 mouse_screen_border_size_bottom = 150
+camera_wrap_around = true
 sound_switchangle = NodePath("Sound/Event_SwitchAngle")
 sound_zoom = NodePath("Sound/Event_Zoom")
 sound_unzoom = NodePath("Sound/Event_UnZoom")
