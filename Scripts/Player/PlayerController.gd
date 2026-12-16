@@ -83,6 +83,14 @@ func _unhandled_input(event) -> void:
 		
 		if (in_window and left_edge):
 			on_touched_edge(value)
+	
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_LEFT:
+			on_touched_edge(TouchedEdge.LEFT)
+		elif event.keycode == KEY_RIGHT:
+			on_touched_edge(TouchedEdge.RIGHT)
+		elif event.keycode == KEY_DOWN:
+			on_touched_edge(TouchedEdge.BOTTOM)
 
 
 func _process(delta : float) -> void:
