@@ -14,7 +14,7 @@ var tick_timer : float
 var tick_cooldown : float = 1
 
 # Items
-var StationaryItems : Array[StationaryBuffItem]
+var StationaryItems : Array[Automatic]
 
 func _ready() -> void:
 	if(FollowsGameManager) :
@@ -46,6 +46,6 @@ func gain_money(value : float) -> void :
 	money += value
 	money = maxf(money, 0)
 			
-func add_stationary_item(item : StationaryBuffItem) -> void:
+func add_stationary_item(item : Automatic) -> void:
 	StationaryItems.append(item)
 	item.start()

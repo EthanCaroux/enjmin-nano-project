@@ -2,7 +2,7 @@ class_name Shop
 extends Node
 
 @export var ShopDisplay : ShopUI
-@export var ITEMS_ON_SALE : Array[StationaryBuffItem]
+@export var ITEMS_ON_SALE : Array[Automatic]
 
 func _ready() -> void:
 	ShopDisplay.initialize_attributes(ITEMS_ON_SALE)
