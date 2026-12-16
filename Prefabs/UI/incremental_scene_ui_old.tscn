@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://bwtoh2buewnbk"]
 
-[ext_resource type="Texture2D" uid="uid://bpt2x4d48s11t" path="res://Visuals/NanoGroupe5-Canva-PresentationDay1-v1.png" id="1_ufq4b"]
-[ext_resource type="Script" uid="uid://ypoxunfxau08" path="res://Scripts/UI/Tools/LightToolButtonUI.gd" id="2_b6dh2"]
-[ext_resource type="Script" uid="uid://ckkf0u6bkhbd0" path="res://Scripts/UI/MonsterStatUI.gd" id="3_31rrp"]
-[ext_resource type="Script" uid="uid://cqvp0iwdhvele" path="res://Scripts/UI/MoneyUI.gd" id="4_alygl"]
-[ext_resource type="Script" uid="uid://d4any1y1a1bel" path="res://Scripts/UI/Tools/FoodToolButtonUI.gd" id="5_bhhpe"]
-[ext_resource type="PackedScene" uid="uid://bypvjwsyd8k7d" path="res://Prefabs/tool_cooldown_bar.tscn" id="6_8awdn"]
-[ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="7_kjarb"]
-[ext_resource type="Script" uid="uid://bjp0uvkvaewi8" path="res://Scripts/UI/Tools/CleanToolButtonUI.gd" id="8_eg5mh"]
-[ext_resource type="Script" uid="uid://ddykix21fqbv7" path="res://Scripts/UI/Tools/FunToolButtonUI.gd" id="9_np534"]
-[ext_resource type="PackedScene" uid="uid://cgrch2yafavjp" path="res://Prefabs/UI/Shop.tscn" id="10_30r5c"]
+[ext_resource type="Texture2D" uid="uid://bpt2x4d48s11t" path="res://Visuals/NanoGroupe5-Canva-PresentationDay1-v1.png" id="1_5fgu0"]
+[ext_resource type="Script" uid="uid://ypoxunfxau08" path="res://Scripts/UI/Tools/LightToolButtonUI.gd" id="2_prdx3"]
+[ext_resource type="Script" uid="uid://ckkf0u6bkhbd0" path="res://Scripts/UI/MonsterStatUI.gd" id="3_5keqd"]
+[ext_resource type="Script" uid="uid://cqvp0iwdhvele" path="res://Scripts/UI/MoneyUI.gd" id="4_dowx4"]
+[ext_resource type="Script" uid="uid://d4any1y1a1bel" path="res://Scripts/UI/Tools/FoodToolButtonUI.gd" id="5_runs8"]
+[ext_resource type="PackedScene" uid="uid://bypvjwsyd8k7d" path="res://Prefabs/tool_cooldown_bar.tscn" id="6_qjuk0"]
+[ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="7_pftqf"]
+[ext_resource type="Script" uid="uid://bjp0uvkvaewi8" path="res://Scripts/UI/Tools/CleanToolButtonUI.gd" id="8_8ryxt"]
+[ext_resource type="Script" uid="uid://ddykix21fqbv7" path="res://Scripts/UI/Tools/FunToolButtonUI.gd" id="9_ng4sf"]
+[ext_resource type="PackedScene" uid="uid://cgrch2yafavjp" path="res://Prefabs/UI/Shop.tscn" id="10_3qp8n"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kxuq"]
 bg_color = Color(0, 0, 0, 0.6156863)
@@ -30,7 +30,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_ufq4b")
+texture = ExtResource("1_5fgu0")
 
 [node name="LightPanel" type="Panel" parent="." unique_id=1177497279 node_paths=PackedStringArray("lightpanel")]
 visible = false
@@ -46,7 +46,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2, 2)
 theme_override_styles/panel = SubResource("StyleBoxFlat_4kxuq")
-script = ExtResource("2_b6dh2")
+script = ExtResource("2_prdx3")
 lightpanel = NodePath(".")
 
 [node name="TimerDisplay" type="Label" parent="." unique_id=1153856222]
@@ -60,10 +60,10 @@ theme_override_font_sizes/font_size = 40
 
 [node name="Monster Stats" type="Control" parent="." unique_id=1472439965]
 anchors_preset = 0
-offset_left = 1265.0
-offset_top = 291.0
-offset_right = 1305.0
-offset_bottom = 331.0
+offset_left = 1603.0
+offset_top = 642.0
+offset_right = 1643.0
+offset_bottom = 682.0
 
 [node name="Growth" type="Label" parent="Monster Stats" unique_id=864132290]
 layout_mode = 0
@@ -84,7 +84,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
 text = "Satisfaction"
-script = ExtResource("3_31rrp")
+script = ExtResource("3_5keqd")
 label = NodePath(".")
 number_pop_position = NodePath("PopPosition")
 STAT_TO_DISPLAY = 4
@@ -107,7 +107,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
 text = "Satiation : 100"
-script = ExtResource("3_31rrp")
+script = ExtResource("3_5keqd")
 label = NodePath(".")
 number_pop_position = NodePath("PopPosition")
 
@@ -129,7 +129,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
 text = "Cleanliness : 100"
-script = ExtResource("3_31rrp")
+script = ExtResource("3_5keqd")
 label = NodePath(".")
 number_pop_position = NodePath("PopPosition")
 STAT_TO_DISPLAY = 1
@@ -152,7 +152,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
 text = "Fun : 100"
-script = ExtResource("3_31rrp")
+script = ExtResource("3_5keqd")
 label = NodePath(".")
 number_pop_position = NodePath("PopPosition")
 STAT_TO_DISPLAY = 2
@@ -177,7 +177,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
 text = "Restfulness : 95"
-script = ExtResource("3_31rrp")
+script = ExtResource("3_5keqd")
 label = NodePath(".")
 number_pop_position = NodePath("PopPosition")
 STAT_TO_DISPLAY = 3
@@ -194,8 +194,10 @@ offset_transform_position = Vector2(51.81, 0)
 
 [node name="General Stats" type="Control" parent="." unique_id=1360063378]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 340.0
+offset_top = 113.0
+offset_right = 380.0
+offset_bottom = 153.0
 
 [node name="Money" type="Label" parent="General Stats" unique_id=1810815779 node_paths=PackedStringArray("label", "number_pop_position")]
 layout_mode = 0
@@ -207,7 +209,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 34
 text = "Money : 0"
-script = ExtResource("4_alygl")
+script = ExtResource("4_dowx4")
 label = NodePath(".")
 number_pop_position = NodePath("PopPosition")
 
@@ -223,9 +225,9 @@ offset_transform_position = Vector2(51.81, 0)
 
 [node name="ActionButtons" type="Control" parent="." unique_id=1305520571]
 anchors_preset = 0
-offset_top = -191.0
+offset_top = -22.0
 offset_right = 40.0
-offset_bottom = -151.0
+offset_bottom = 18.0
 
 [node name="FoodButton" type="Button" parent="ActionButtons" unique_id=1753119472 node_paths=PackedStringArray("cooldown_bar", "button")]
 layout_mode = 0
@@ -235,15 +237,15 @@ offset_right = 234.0
 offset_bottom = 543.0
 theme_override_font_sizes/font_size = 40
 text = "Food"
-script = ExtResource("5_bhhpe")
+script = ExtResource("5_runs8")
 cooldown_bar = NodePath("ToolCooldownBar")
 button = NodePath(".")
 
-[node name="ToolCooldownBar" parent="ActionButtons/FoodButton" unique_id=1292087603 instance=ExtResource("6_8awdn")]
+[node name="ToolCooldownBar" parent="ActionButtons/FoodButton" unique_id=1292087603 instance=ExtResource("6_qjuk0")]
 layout_mode = 0
 
 [node name="ButtonAudio" type="Node3D" parent="ActionButtons/FoodButton" unique_id=1865937517]
-script = ExtResource("7_kjarb")
+script = ExtResource("7_pftqf")
 
 [node name="Feed" type="FmodEventEmitter3D" parent="ActionButtons/FoodButton/ButtonAudio" unique_id=97252741]
 event_name = "event:/UI/Minigame/Feed"
@@ -257,18 +259,18 @@ offset_right = 234.0
 offset_bottom = 680.0
 theme_override_font_sizes/font_size = 40
 text = "Clean"
-script = ExtResource("8_eg5mh")
+script = ExtResource("8_8ryxt")
 cooldown_bar = NodePath("ToolCooldownBar")
 button = NodePath(".")
 
 [node name="ButtonAudio" type="Node3D" parent="ActionButtons/CleanButton" unique_id=677386874]
-script = ExtResource("7_kjarb")
+script = ExtResource("7_pftqf")
 
 [node name="Clean" type="FmodEventEmitter3D" parent="ActionButtons/CleanButton/ButtonAudio" unique_id=2134537948]
 event_name = "event:/UI/Minigame/Clean"
 event_guid = "{2967376b-6915-4b52-aef2-984bb6538ef7}"
 
-[node name="ToolCooldownBar" parent="ActionButtons/CleanButton" unique_id=320052909 instance=ExtResource("6_8awdn")]
+[node name="ToolCooldownBar" parent="ActionButtons/CleanButton" unique_id=320052909 instance=ExtResource("6_qjuk0")]
 layout_mode = 0
 
 [node name="FunButton" type="Button" parent="ActionButtons" unique_id=1865842181 node_paths=PackedStringArray("cooldown_bar", "button")]
@@ -280,18 +282,18 @@ offset_bottom = 820.0
 theme_override_font_sizes/font_size = 40
 text = "Fun
 "
-script = ExtResource("9_np534")
+script = ExtResource("9_ng4sf")
 cooldown_bar = NodePath("ToolCooldownBar")
 button = NodePath(".")
 
 [node name="ButtonAudio" type="Node3D" parent="ActionButtons/FunButton" unique_id=111019138]
-script = ExtResource("7_kjarb")
+script = ExtResource("7_pftqf")
 
 [node name="Fun" type="FmodEventEmitter3D" parent="ActionButtons/FunButton/ButtonAudio" unique_id=1210332573]
 event_name = "event:/UI/Minigame/Play"
 event_guid = "{946df4a3-3138-442d-a53f-27d91dc534b3}"
 
-[node name="ToolCooldownBar" parent="ActionButtons/FunButton" unique_id=716795305 instance=ExtResource("6_8awdn")]
+[node name="ToolCooldownBar" parent="ActionButtons/FunButton" unique_id=716795305 instance=ExtResource("6_qjuk0")]
 layout_mode = 0
 
 [node name="RestButton" type="Button" parent="ActionButtons" unique_id=1906628420]
@@ -304,22 +306,23 @@ theme_override_font_sizes/font_size = 40
 text = "Rest"
 
 [node name="ButtonAudio" type="Node3D" parent="ActionButtons/RestButton" unique_id=1737075424]
-script = ExtResource("7_kjarb")
+script = ExtResource("7_pftqf")
 
 [node name="Rest" type="FmodEventEmitter3D" parent="ActionButtons/RestButton/ButtonAudio" unique_id=625666424]
 event_name = "event:/UI/Minigame/Sleep"
 event_guid = "{b4fd4524-b8dc-4fa1-a4ee-903a60a6d5bf}"
 
-[node name="ToolCooldownBar" parent="ActionButtons/RestButton" unique_id=1457362056 instance=ExtResource("6_8awdn")]
+[node name="ToolCooldownBar" parent="ActionButtons/RestButton" unique_id=1457362056 instance=ExtResource("6_qjuk0")]
 visible = false
 layout_mode = 0
 
 [node name="ShopButtons" type="Control" parent="." unique_id=1782706533]
 z_index = 1
 anchors_preset = 0
-offset_top = 6.0
-offset_right = 40.0
-offset_bottom = 46.0
+offset_left = 331.0
+offset_top = -292.0
+offset_right = 371.0
+offset_bottom = -252.0
 
 [node name="Button" type="Button" parent="ShopButtons" unique_id=145708293]
 layout_mode = 0
@@ -329,7 +332,7 @@ offset_right = 1461.0
 offset_bottom = 596.0
 text = "SHOP"
 
-[node name="Shop" parent="." unique_id=1857711841 instance=ExtResource("10_30r5c")]
+[node name="Shop" parent="." unique_id=1857711841 instance=ExtResource("10_3qp8n")]
 visible = false
 layout_mode = 1
 offset_top = 6.0
