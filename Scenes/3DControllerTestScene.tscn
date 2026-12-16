@@ -5,8 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://bb7nwq1e8gdt3" path="res://Visuals/Room/room.tscn" id="2_x6ycb"]
 [ext_resource type="PackedScene" uid="uid://dler3a6byw3ly" path="res://Prefabs/Interactables/interactable_game_monitor.tscn" id="5_l8r6y"]
 [ext_resource type="PackedScene" uid="uid://ct3viwgluabi5" path="res://Prefabs/Interactables/interactable_tv.tscn" id="5_x6ycb"]
-[ext_resource type="PackedScene" uid="uid://dpbfm3nd7ujhg" path="res://Prefabs/incremental_game_manager.tscn" id="10_ikv0e"]
-[ext_resource type="PackedScene" uid="uid://bjvv7tp4onfg4" path="res://Prefabs/tool_manager.tscn" id="11_06jcy"]
 [ext_resource type="Texture2D" uid="uid://cfkkgy6jnqii8" path="res://Visuals/Incremental/Room/ParquetScene2D3D.png" id="12_gd5k6"]
 [ext_resource type="Texture2D" uid="uid://dtyn83p28v7xm" path="res://Visuals/Incremental/Room/PlafondScene2D3D.png" id="13_urwm4"]
 [ext_resource type="Texture2D" uid="uid://baca5q7bagqta" path="res://Visuals/Incremental/Room/CotéGaucheDroiteScene2D3D.png" id="14_rnbo2"]
@@ -166,10 +164,6 @@ transform = Transform3D(-0.73296535, 0, 1.0125521, 0, 1.25, 0, -1.0125521, 0, -0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.832731, 0, 0)
 
 [node name="IncrementalScene" type="Node3D" parent="Incremental" unique_id=423854651]
-
-[node name="IncrementalGameManager" parent="Incremental/IncrementalScene" unique_id=426185823 instance=ExtResource("10_ikv0e")]
-
-[node name="ToolManager" parent="Incremental/IncrementalScene" unique_id=644661104 instance=ExtResource("11_06jcy")]
 
 [node name="Node3D" type="Node3D" parent="Incremental/IncrementalScene" unique_id=1924116512]
 

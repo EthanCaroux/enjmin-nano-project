@@ -6,3 +6,4 @@
 [node name="IncrementalGameManager" type="Node" unique_id=426185823]
 script = ExtResource("1_xwina")
 monster = ExtResource("2_6pk3b")
+FollowsGameManager = false

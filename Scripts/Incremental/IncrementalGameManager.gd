@@ -2,18 +2,32 @@
 #class_name IncrementalGameManager
 extends Node
 
-#S  ignals
+#Signals
 signal on_process(delta : float)
 signal on_tick(delta : float)
 
 var money : float = 0
 @export var monster : Monster
+@export var FollowsGameManager = true
 
 var tick_timer : float
-var tick_cooldown : float = 0
+var tick_cooldown : float = 1
 
 # Items
 var StationaryItems : Array[StationaryBuffItem]
+
+func _ready() -> void:
+	if(FollowsGameManager) :
+		return
+	else :
+		monster.start()
+		tick_timer = tick_cooldown
+		
+func _process(delta: float) -> void:
+	if(FollowsGameManager) :
+		return
+	else :
+		tick(delta)
 
 func setup(value : float) -> void:
 	monster.start()
