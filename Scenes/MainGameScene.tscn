@@ -143,3 +143,5 @@ transform = Transform3D(-0.73296535, 0, 1.0125521, 0, 1.25, 0, -1.0125521, 0, -0
 [editable path="Interactables/GameMonitor"]
 [editable path="Interactables/GameMonitor/SubViewport_UI/IncrementalUI"]
 [editable path="IncrementalScene"]
+[editable path="IncrementalScene/MonsterModelManager/Model_Kawaii"]
+[editable path="IncrementalScene/MonsterModelManager/Model_Kowaii"]

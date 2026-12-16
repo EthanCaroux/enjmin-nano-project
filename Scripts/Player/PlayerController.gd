@@ -25,6 +25,7 @@ signal screen_mode_toggled_off
 @export var camera_positions : Array[Node3D]
 @export var camera_position_screen : Node3D
 @export var camera_position_screen_zoomed : Node3D
+@export var camera_position_ending : Node3D
 
 @export_category("Sound")
 @export var sound_switchangle : FmodEventEmitter3D
@@ -37,6 +38,7 @@ var viewport_size : Vector2
 var last_touched_edge : TouchedEdge
 var is_in_screen_mode : bool
 var is_in_tutorial_mode : bool
+var is_in_ending_mode : bool
 
 func _ready() -> void:
 	Input.set_use_accumulated_input(false)
@@ -65,6 +67,9 @@ func end_tutorial_mode() -> void:
 	sound_unzoom.play()
 
 func _unhandled_input(event) -> void:
+	if is_in_ending_mode:
+		return
+	
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		if event is InputEventKey:
 			if event.is_action_pressed("ui_cancel"):
@@ -103,7 +108,7 @@ func update_camera(delta : float) -> void:
 	transform = transform.interpolate_with(target.transform, weight)
 
 func on_touched_edge(touched_edge: TouchedEdge) -> void:
-	if is_in_tutorial_mode:
+	if is_in_tutorial_mode or is_in_ending_mode:
 		return
 	
 	var old_camera_position = current_camera_position
@@ -170,7 +175,12 @@ func toggle_screen_mode(active : bool):
 		screen_mode_toggled_off.emit()
 	
 	update_hud()
-		
+
+func set_to_ending_mode():
+	is_in_ending_mode = true
+	current_camera_target = camera_position_ending
+	playerHUD.update_edges_available(false, false, false)
+
 func update_hud():
 	if is_in_tutorial_mode:
 		return

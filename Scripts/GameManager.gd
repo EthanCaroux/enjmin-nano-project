@@ -2,12 +2,20 @@
 class_name GameManager
 extends Node
 
+enum EndingTypes {
+	BadKawaii,
+	BadKowaii,
+	Good
+}
+
 # Signals
 signal on_process(delta : float)
 signal on_tick(delta : float)
 
 var tick_timer : float
 @export var tick_cooldown : float = 1
+
+var pause_timers : bool
 
 @export_category("Timers")
 @export var tutorial_duration : float = 60
@@ -36,8 +44,10 @@ func _ready() -> void:
 	# Start tutorial with a short delay for setup
 	get_tree().create_timer(0.1).timeout.connect(start_tutorial)
 
-
 func _process(delta: float) -> void:
+	if pause_timers:
+		return
+	
 	on_process.emit(delta)
 	IncrementalGameManager.tick(delta)
 	
@@ -74,3 +84,15 @@ func end_tutorial():
 	is_in_tutorial = false
 	player_controller.end_tutorial_mode()
 	phone_interactable.interact()
+
+func game_end(ending_type : EndingTypes):
+	match ending_type:
+		EndingTypes.BadKawaii:
+			pass
+		
+		EndingTypes.BadKowaii:
+			pass
+		
+		EndingTypes.Good:
+			player_controller.is_in_ending_mode = true
+			audio_ambience_manager.force_max_flipometre()

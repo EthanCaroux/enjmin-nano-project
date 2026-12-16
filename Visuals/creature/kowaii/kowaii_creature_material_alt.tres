@@ -3,8 +3,13 @@
 [ext_resource type="Texture2D" uid="uid://c167o6fts58e4" path="res://Visuals/creature/kowaii/NanoGroupe5-3DAsset-KowaiiCreature_Texture-ColorFLAT-Map.png" id="1_072um"]
 [ext_resource type="Texture2D" uid="uid://cmlh2cpuo5f8o" path="res://Visuals/creature/kowaii/NanoGroupe5-3DAsset-KowaiiCreature_Texture-AmbientOcclusion-Map.png" id="2_mykmh"]
 [ext_resource type="Texture2D" uid="uid://bgnc8gbgclj4w" path="res://Visuals/creature/kowaii/NanoGroupe5-3DAsset-KowaiiCreature_Texture-Normal-Map.png" id="3_2y0ao"]
+[ext_resource type="Material" uid="uid://p8h2wrihimi2" path="res://Visuals/_Shaders/shader_outline.tres" id="3_ntg75"]
 
 [resource]
+next_pass = ExtResource("3_ntg75")
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
 albedo_texture = ExtResource("1_072um")
 normal_texture = ExtResource("3_2y0ao")
 clearcoat = 0.0
