@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cn8w0s602sa51"]
 
+[ext_resource type="Script" uid="uid://q45une6x2o6b" path="res://Scripts/GameManager.gd" id="1_pn2du"]
 [ext_resource type="PackedScene" uid="uid://1ge5b3unth3l" path="res://Prefabs/Player/player_controller.tscn" id="1_vwlnn"]
 [ext_resource type="PackedScene" uid="uid://bb7nwq1e8gdt3" path="res://Visuals/Room/room.tscn" id="2_x6ycb"]
 [ext_resource type="PackedScene" uid="uid://ct3viwgluabi5" path="res://Prefabs/Interactables/interactable_tv.tscn" id="5_x6ycb"]
@@ -29,10 +30,19 @@ ssao_intensity = 6.75
 
 [node name="3dControllerTestScene" type="Node3D" unique_id=1045989738]
 
-[node name="PlayerController" parent="." unique_id=1863820526 node_paths=PackedStringArray("phone", "tv", "camera_positions", "camera_position_screen", "camera_position_screen_zoomed") instance=ExtResource("1_vwlnn")]
+[node name="GameManager" type="Node" parent="." unique_id=990633746 node_paths=PackedStringArray("player_controller", "audio_ambience_manager", "interactables", "phone_interactable")]
+script = ExtResource("1_pn2du")
+tutorial_duration = 2.0
+audio_ambience_intensity_increase_cooldown = 5.0
+trigger_random_interactable_cooldown = 5.0
+player_controller = NodePath("../PlayerController")
+audio_ambience_manager = NodePath("../Lighting/SoundAmbience")
+interactables = [NodePath("../Interactables/Television"), NodePath("../Interactables/Curtains"), NodePath("../Interactables/Lightbulb")]
+phone_interactable = NodePath("../Interactables/Phone")
+metadata/_custom_type_script = "uid://q45une6x2o6b"
+
+[node name="PlayerController" parent="." unique_id=1863820526 node_paths=PackedStringArray("camera_positions", "camera_position_screen", "camera_position_screen_zoomed") instance=ExtResource("1_vwlnn")]
 transform = Transform3D(-0.70676345, -0.0077930368, 0.70740706, 0.08673978, 0.9914403, 0.09758289, -0.7021123, 0.13032836, -0.7000377, -0.60853356, 1.638221, 0.2652129)
-phone = NodePath("../Interactables/Phone")
-tv = NodePath("../Interactables/Television")
 camera_default_position = 2
 camera_positions = [NodePath("../CameraPositions/CamPosDoor"), NodePath("../CameraPositions/CamPosBed"), NodePath("../CameraPositions/CamPosDesk"), NodePath("../CameraPositions/CamPosBack")]
 camera_position_screen = NodePath("../CameraPositions/CamPosScreen")
@@ -69,7 +79,6 @@ fmod_parameters/Flipometre = 0.0
 fmod_parameters/Flipometre/variant_type = 3
 script = ExtResource("42_qmvrr")
 emitter = NodePath(".")
-step_time = 20.0
 
 [node name="CameraPositions" type="Node3D" parent="." unique_id=1281760282]
 

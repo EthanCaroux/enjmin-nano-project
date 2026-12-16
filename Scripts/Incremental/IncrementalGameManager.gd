@@ -1,8 +1,8 @@
-# GameManager.gd
+# IncrementalGameManager.gd
 #class_name IncrementalGameManager
 extends Node
 
-#Signals
+#S  ignals
 signal on_process(delta : float)
 signal on_tick(delta : float)
 
@@ -10,18 +10,17 @@ var money : float = 0
 @export var monster : Monster
 
 var tick_timer : float
-@export var tick_cooldown : float = 1
+var tick_cooldown : float = 0
 
-#Items
+# Items
 var StationaryItems : Array[StationaryBuffItem]
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+func setup(value : float) -> void:
 	monster.start()
+	tick_cooldown = value
 	tick_timer = tick_cooldown
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func tick(delta: float) -> void:
 	on_process.emit(delta)
 	if(monster == null) : return
 	

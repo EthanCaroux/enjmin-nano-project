@@ -11,12 +11,8 @@ enum TouchedEdge {
 
 signal screen_mode_toggled_on
 signal screen_mode_toggled_off
-signal tutorial_started
-signal tutorial_ended
 
 @export var playerHUD : PlayerHUD
-@export var phone : InteractableModelAndLight
-@export var tv : InteractableModelAndLight
 
 @export_category("Mouse")
 @export_range(25, 500, 5) var mouse_screen_border_size_sides : int  = 100
@@ -46,10 +42,8 @@ func _ready() -> void:
 	Input.set_use_accumulated_input(false)
 	viewport_size = get_viewport().get_visible_rect().size
 	current_camera_position = clampi(camera_default_position, 0, camera_positions.size()-1)
-	
-	get_tree().create_timer(0.1).timeout.connect(_tutorial_mode)
-	
-func _tutorial_mode() -> void:
+
+func start_tutorial_mode() -> void:
 	# Prevents interaction with camera 
 	is_in_tutorial_mode = true
 	is_in_screen_mode = true
@@ -63,15 +57,12 @@ func _tutorial_mode() -> void:
 	# Signals the game monitor to be active
 	screen_mode_toggled_on.emit()
 
-	get_tree().create_timer(1.0).timeout.connect(_end_tutorial_mode)
 
-func _end_tutorial_mode() -> void:
+func end_tutorial_mode() -> void:
 	is_in_tutorial_mode = false
 	current_camera_target = camera_position_screen
 	playerHUD.update_edges_available(false, false, true)
 	sound_unzoom.play()
-	# phone.interact()
-	tv.interact()
 
 func _unhandled_input(event) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
