@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Tool" format=3 uid="uid://b0hor1kw6crv5"]
+
+[ext_resource type="Script" uid="uid://cq412m1wlkw46" path="res://Scripts/Tool.gd" id="1_a52u5"]
+
+[resource]
+script = ExtResource("1_a52u5")
+NAME = "FoodTool4"
+VALUE = 80.0
+MONEY_GENERATED = 1500.0
+COOLDOWN = 5.0
+UPGRADE_COST = 16000.0
+metadata/_custom_type_script = "uid://cq412m1wlkw46"

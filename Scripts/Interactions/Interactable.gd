@@ -7,6 +7,7 @@ signal toggled_on
 signal toggled_off
 
 @export var active : bool
+@export var can_only_be_disabled_once : bool
 var shows_interact_cursor = true
 var is_not_disableable : bool
 
@@ -15,6 +16,8 @@ func interact():
 		return
 	
 	active = !active
+	if !active and can_only_be_disabled_once:
+		is_not_disableable = true
 	
 	interacted.emit()
 	if active:

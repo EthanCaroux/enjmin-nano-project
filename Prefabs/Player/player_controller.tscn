@@ -29,11 +29,11 @@ compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_pmmt
 
 [sub_resource type="LabelSettings" id="LabelSettings_3uc41"]
 font_size = 120
-font_color = Color(1, 1, 1, 0.05882353)
+font_color = Color(1, 1, 1, 0.09803922)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2koxc"]
 font_size = 80
-font_color = Color(1, 1, 1, 0.05882353)
+font_color = Color(1, 1, 1, 0.19607843)
 
 [node name="PlayerController" type="Camera3D" unique_id=1407059981 node_paths=PackedStringArray("playerHUD", "sound_switchangle", "sound_zoom", "sound_unzoom")]
 transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.99999976, 0, 0, 0)
@@ -74,7 +74,7 @@ offset_right = 275.0
 offset_bottom = -25.0
 grow_vertical = 2
 mouse_filter = 2
-color = Color(1, 1, 1, 0.05882353)
+color = Color(1, 1, 1, 0.09803922)
 
 [node name="ArrowLabel_Left" type="Label" parent="PlayerHUD/MouseEdge_Left" unique_id=1573561501]
 layout_mode = 1
@@ -101,7 +101,7 @@ offset_bottom = -25.0
 grow_horizontal = 0
 grow_vertical = 2
 mouse_filter = 2
-color = Color(1, 1, 1, 0.05882353)
+color = Color(1, 1, 1, 0.09803922)
 
 [node name="ArrowLabel_Right" type="Label" parent="PlayerHUD/MouseEdge_Right" unique_id=656965246]
 layout_mode = 1
@@ -128,7 +128,7 @@ offset_bottom = -25.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
-color = Color(1, 1, 1, 0.05882353)
+color = Color(1, 1, 1, 0.19607843)
 
 [node name="ArrowLabel_Bottom" type="Label" parent="PlayerHUD/MouseEdge_Bottom" unique_id=169311014]
 layout_mode = 1

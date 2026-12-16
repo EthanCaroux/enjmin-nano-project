@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="MonsterHealthStat" format=3 uid="uid://d02po047q5gim"]
 
 [ext_resource type="Curve" uid="uid://cnppsr7f1k5gb" path="res://Resources/Curves/StatsDecayOverGrowth/SatiationDecayOverGrowthCurve.tres" id="1_ct8dx"]
-[ext_resource type="Script" uid="uid://cmnk2j1jtv3y6" path="res://Scripts/CurveEvents/MonsterHealthStat.gd" id="1_uq0hi"]
+[ext_resource type="Script" uid="uid://cmnk2j1jtv3y6" path="res://Scripts/Monster/MonsterHealthStat.gd" id="1_uq0hi"]
 [ext_resource type="Curve" uid="uid://cjvss1lhhy7xn" path="res://Resources/Curves/SatisfactionDecay/SatiationSatisfactionDecayCurve.tres" id="2_n8b2y"]
 
 [resource]
@@ -9,4 +9,5 @@ script = ExtResource("1_uq0hi")
 DECAY_CURVE_OVER_GROWTH = ExtResource("1_ct8dx")
 SATISFACTION_DECAY_CURVE_OVER_STAT = ExtResource("2_n8b2y")
 NAME = "Satiation"
+STARTING_VALUE = 51.0
 metadata/_custom_type_script = "uid://cmnk2j1jtv3y6"

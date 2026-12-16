@@ -2,11 +2,12 @@
 
 [ext_resource type="Curve" uid="uid://cqs33o2dq276b" path="res://Resources/Curves/StatsDecayOverGrowth/FunDecayOverGrowthCurve.tres" id="1_j4eer"]
 [ext_resource type="Curve" uid="uid://c0qiy7d6h4y4o" path="res://Resources/Curves/SatisfactionDecay/FunSatisfactionDecayCurve.tres" id="2_s84vg"]
-[ext_resource type="Script" uid="uid://cmnk2j1jtv3y6" path="res://Scripts/CurveEvents/MonsterHealthStat.gd" id="3_60p86"]
+[ext_resource type="Script" uid="uid://cmnk2j1jtv3y6" path="res://Scripts/Monster/MonsterHealthStat.gd" id="3_60p86"]
 
 [resource]
 script = ExtResource("3_60p86")
 DECAY_CURVE_OVER_GROWTH = ExtResource("1_j4eer")
 SATISFACTION_DECAY_CURVE_OVER_STAT = ExtResource("2_s84vg")
 NAME = "Fun"
+STARTING_VALUE = 57.0
 metadata/_custom_type_script = "uid://cmnk2j1jtv3y6"

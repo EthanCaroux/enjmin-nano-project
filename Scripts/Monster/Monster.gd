@@ -1,7 +1,5 @@
 class_name Monster
-extends Node
-
-@export var MonsterUI : MonsterStatsUI
+extends Resource
 
 var time_passed : float = 0
 var growth : float
@@ -17,6 +15,7 @@ enum MonsterStatType {
 
 @export var MonsterRegularStats: Dictionary[MonsterStatType, MonsterStat]
 @export var MonsterHealthStats: Dictionary[MonsterStatType, MonsterHealthStat]
+var MonsterAllStats: Dictionary[MonsterStatType, MonsterStat]
 
 #Monster base incremental values
 var base_money_value : float = 1
@@ -37,13 +36,19 @@ var satisfaction_decay : float
 @export_group("Value Curves over Satisfaction")
 @export var money_boost_over_satisfaction_curve : Curve
 
-func _ready() -> void:
+func start() -> void:
+	reset()
+
+	MonsterAllStats.merge(MonsterRegularStats)
+	MonsterAllStats.merge(MonsterHealthStats)
+	IncrementalGameManager.on_tick.connect(_tick)
+	
+func reset() -> void:
 	for key in MonsterHealthStats.keys():
 		MonsterHealthStats[key].reset()
-		MonsterUI.try_initialize_attribute(key,MonsterHealthStats[key])
+		
 	for key in MonsterRegularStats.keys():
 		MonsterRegularStats[key].reset()
-		MonsterUI.try_initialize_attribute(key,MonsterRegularStats[key])
 
 # Similar to process; but instead of being called every frame it's called depending on game speed
 func _tick(delta : float) -> void:
@@ -65,8 +70,8 @@ func _tick(delta : float) -> void:
 	#otherwise it is lowered
 	money_value = base_money_value * money_boost_over_satisfaction_curve.sample(MonsterRegularStats[MonsterStatType.SATISFACTION].current_value)
 	
+	generate_money()
 	tick_stats()
-	MonsterUI._tick(delta)
 
 #stats decay increases as growth increases
 func tick_stats() -> void : 
@@ -75,11 +80,14 @@ func tick_stats() -> void :
 		
 	MonsterRegularStats[MonsterStatType.SATISFACTION]._tick(satisfaction_decay)
 
+func generate_money() -> void:
+	IncrementalGameManager.gain_money(money_value)
+
 func get_money_value() -> float :
 	return money_value
 
-func get_stat_by_type(type : MonsterStatType) -> MonsterHealthStat:
-	return MonsterHealthStats[type]
+func get_stat_by_type(type : MonsterStatType) -> MonsterStat:
+	return MonsterAllStats[type]
 
 func add_to_stat(stat : MonsterStatType, value : float) -> void :
 	MonsterHealthStats[stat].add(value)

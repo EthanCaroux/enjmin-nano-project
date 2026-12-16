@@ -175,10 +175,13 @@ func _update_cursor_shape() -> void:
 	var shape : int = Control.CURSOR_ARROW
 	var hovered := sub_viewport.gui_get_hovered_control()
 	if hovered != null and hovered != fake_cursor:
-		# get_cursor_shape wants a position in the control's local space
 		var local := hovered.get_global_transform_with_canvas().affine_inverse() * mouse_pos
 		shape = hovered.get_cursor_shape(local)
 
+		if shape == Control.CURSOR_ARROW and hovered is BaseButton:
+			if not (hovered as BaseButton).disabled:
+				shape = Control.CURSOR_POINTING_HAND
+	
 	if shape == _current_shape:
 		return
 	_current_shape = shape

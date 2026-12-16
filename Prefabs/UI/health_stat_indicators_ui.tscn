@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://d0y0n1ou1gbcp"]
+
+[ext_resource type="Texture2D" uid="uid://8hclo3o04w8m" path="res://Visuals/UI/IndicationPanel/Panneau besoin cliquable.png" id="1_2eani"]
+[ext_resource type="Texture2D" uid="uid://bjvsvqrf6epte" path="res://Visuals/UI/IndicationPanel/NeedPanel.png" id="2_t8a1s"]
+[ext_resource type="Texture2D" uid="uid://bl36u0sujyx2r" path="res://Visuals/UI/IndicationPanel/ICONEFOOT.png" id="3_1y0t7"]
+[ext_resource type="Script" uid="uid://c1x2n4ccjakky" path="res://Scripts/UI/MonsterStatIconUI.gd" id="4_ns4od"]
+[ext_resource type="Texture2D" uid="uid://dw2f3c65d4pve" path="res://Visuals/UI/IndicationPanel/ICONEPOOP.png" id="5_tqsyl"]
+[ext_resource type="Texture2D" uid="uid://cagm3dtqlg24p" path="res://Visuals/UI/IndicationPanel/ICONESTOMACH.png" id="6_81cw3"]
+[ext_resource type="Texture2D" uid="uid://dxpv5ak7xwrms" path="res://Visuals/UI/IndicationPanel/ICONESLEEP.png" id="7_m5av3"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4kxuq"]
+texture = ExtResource("1_2eani")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mti6b"]
+texture = ExtResource("2_t8a1s")
+
+[node name="HealthStatIndicatorsUI" type="Control" unique_id=1976691548]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Panel" type="Panel" parent="." unique_id=1505579217]
+layout_mode = 1
+offset_left = -1.0
+offset_top = -65.0
+offset_right = 719.0
+offset_bottom = 335.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_4kxuq")
+
+[node name="NeedsPanel" type="Panel" parent="." unique_id=1816573697]
+layout_mode = 1
+offset_left = -1.0
+offset_top = -65.0
+offset_right = 719.0
+offset_bottom = 335.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_mti6b")
+
+[node name="FunIcon" type="TextureRect" parent="NeedsPanel" unique_id=1329667331 node_paths=PackedStringArray("icon")]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 108.0
+offset_right = 203.0
+offset_bottom = 291.0
+texture = ExtResource("3_1y0t7")
+expand_mode = 3
+script = ExtResource("4_ns4od")
+STAT_TO_DISPLAY = 2
+icon = NodePath(".")
+
+[node name="CleanIcon" type="TextureRect" parent="NeedsPanel" unique_id=427946061 node_paths=PackedStringArray("icon")]
+layout_mode = 0
+offset_left = 181.0
+offset_top = 108.0
+offset_right = 367.0
+offset_bottom = 291.0
+texture = ExtResource("5_tqsyl")
+expand_mode = 3
+script = ExtResource("4_ns4od")
+STAT_TO_DISPLAY = 1
+icon = NodePath(".")
+
+[node name="FoodIcon" type="TextureRect" parent="NeedsPanel" unique_id=1606199482 node_paths=PackedStringArray("icon")]
+layout_mode = 0
+offset_left = 351.0
+offset_top = 108.0
+offset_right = 537.0
+offset_bottom = 291.0
+texture = ExtResource("6_81cw3")
+expand_mode = 3
+script = ExtResource("4_ns4od")
+icon = NodePath(".")
+
+[node name="SleepIcon" type="TextureRect" parent="NeedsPanel" unique_id=485822804 node_paths=PackedStringArray("icon")]
+layout_mode = 0
+offset_left = 517.0
+offset_top = 108.0
+offset_right = 703.0
+offset_bottom = 291.0
+texture = ExtResource("7_m5av3")
+expand_mode = 3
+script = ExtResource("4_ns4od")
+STAT_TO_DISPLAY = 3
+icon = NodePath(".")

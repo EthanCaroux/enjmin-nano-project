@@ -5,6 +5,9 @@
 [resource]
 script = ExtResource("1_253if")
 NAME = "FoodItem"
-EFFECT = "Food + 1 per tick"
-COST = 0
+EFFECT = "Feed it regurarly"
+COST = 600
+MONEY_GENERATED_PER_COOLDOWN = 250.0
+COOLDOWN = 10.0
+UPGRADE_COST = 999999999999.0
 metadata/_custom_type_script = "uid://chkv3wx6i0tcc"

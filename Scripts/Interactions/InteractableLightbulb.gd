@@ -1,19 +1,34 @@
 class_name InteractableLightbulb
-extends Interactable
+extends InteractableModelAndLight
 
-@export var light_source : Light3D
+@export var light_intensity_range : Vector2 = Vector2(0.1,0.6)
+@export var light_lerp_speed : float = 2
+@export_range(6, 60) var blinking_frequency : int = 12
+var blinking_duration : float = 2.39
+var light_intensity_target : float = 0.6
 
-func _ready() -> void:
-	toggled_on.connect(_on_toggled_on)
-	toggled_off.connect(_on_toggled_off)
-	_apply_state()
+@export var sound_blink : FmodEventEmitter3D
 
-func _on_toggled_on() -> void:
-	_apply_state()
+var blinking_timer : float
 
-func _on_toggled_off() -> void:
-	_apply_state()
+func _enter_tree() -> void:
+	get_tree().create_timer(blinking_frequency).timeout.connect(_blink)
 
-func _apply_state() -> void:
-	if light_source:
-		light_source.visible = active
+func _process(delta : float) -> void:
+	if not active:
+		light_source.light_energy = 0
+		sound_blink.stop()
+		return
+	
+	light_source.light_energy = lerp(light_source.light_energy, light_intensity_target, delta * light_lerp_speed)
+	
+	if blinking_timer > 0:
+		light_intensity_target = RandomNumberGenerator.new().randf_range(light_intensity_range.x, light_intensity_range.y)
+		blinking_timer -= delta
+	elif blinking_timer <= 0:
+		light_intensity_target = light_intensity_range.y
+
+func _blink():
+	blinking_timer = blinking_duration
+	sound_blink.play()
+	get_tree().create_timer(blinking_frequency).timeout.connect(_blink)
