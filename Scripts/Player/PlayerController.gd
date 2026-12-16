@@ -63,7 +63,7 @@ func _tutorial_mode() -> void:
 	screen_mode_toggled_on.emit()
 
 	
-	get_tree().create_timer(5.0).timeout.connect(_end_tutorial_mode)
+	get_tree().create_timer(1.0).timeout.connect(_end_tutorial_mode)
 
 func _end_tutorial_mode() -> void:
 	is_in_tutorial_mode = false

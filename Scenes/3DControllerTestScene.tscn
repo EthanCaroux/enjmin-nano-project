@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://bhm1vyse7tssm" path="res://Prefabs/Interactables/interactable_phone.tscn" id="43_hc2tt"]
 [ext_resource type="PackedScene" uid="uid://cb5ysswnwvgrv" path="res://Prefabs/Interactables/interactable_lightbulb.tscn" id="43_q6vl4"]
 [ext_resource type="PackedScene" uid="uid://512ngblv4hmj" path="res://Prefabs/Interactables/interactable_curtains.tscn" id="44_hc2tt"]
-[ext_resource type="PackedScene" uid="uid://dler3a6byw3ly" path="res://Prefabs/Interactables/interactable_game_monitor.tscn" id="44_q6vl4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vwlnn"]
 sky_top_color = Color(0.09292873, 0.15647829, 0.22505194, 1)
@@ -98,7 +97,3 @@ transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 1.126993, 1.0727794,
 [node name="Lightbulb" parent="Interactables" unique_id=1541268085 instance=ExtResource("43_q6vl4")]
 
 [node name="Curtains" parent="Interactables" unique_id=1905306005 instance=ExtResource("44_hc2tt")]
-
-[node name="GameMonitor" parent="Interactables" unique_id=841829914 node_paths=PackedStringArray("player_controller") instance=ExtResource("44_q6vl4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65411055, 1.2093488, -2.100698)
-player_controller = NodePath("../../PlayerController")
