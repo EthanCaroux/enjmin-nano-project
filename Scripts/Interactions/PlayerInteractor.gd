@@ -23,12 +23,18 @@ func probe() -> Dictionary:
 	return space_state.intersect_ray(query)
 
 func change_cursor(result : Dictionary) -> void:
-	if not result.is_empty() and result.collider is Interactable and result.collider.shows_interact_cursor:
-		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
-	else:
-		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	var shows_hand_cursor : bool = false
+
+	if not result.is_empty():
+		var collider = result.collider
+		if collider is Interactable:
+			shows_hand_cursor = collider.shows_interact_cursor
+			if shows_hand_cursor and collider.is_not_player_enableable:
+				shows_hand_cursor = collider.active
+
+	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if shows_hand_cursor else Input.CURSOR_ARROW)
 
 func try_interact() -> void:
 	var result = probe()
 	if not result.is_empty() and result.collider is Interactable:
-		result.collider.interact()
+		result.collider.player_interact()

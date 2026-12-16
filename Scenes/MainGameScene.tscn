@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://cn8w0s602sa51"]
+
+[ext_resource type="Script" uid="uid://q45une6x2o6b" path="res://Scripts/GameManager.gd" id="1_uk12x"]
+[ext_resource type="PackedScene" uid="uid://1ge5b3unth3l" path="res://Prefabs/Player/player_controller.tscn" id="2_hqxbx"]
+[ext_resource type="PackedScene" uid="uid://bb7nwq1e8gdt3" path="res://Visuals/Room/room.tscn" id="3_3ldin"]
+[ext_resource type="Script" uid="uid://cjwq1q08p4x3o" path="res://Scripts/Audio/AudioAmbienceManager.gd" id="4_7d3dq"]
+[ext_resource type="PackedScene" uid="uid://dler3a6byw3ly" path="res://Prefabs/Interactables/interactable_game_monitor.tscn" id="5_yg1ar"]
+[ext_resource type="PackedScene" uid="uid://bhm1vyse7tssm" path="res://Prefabs/Interactables/interactable_phone.tscn" id="6_dmtsl"]
+[ext_resource type="PackedScene" uid="uid://ct3viwgluabi5" path="res://Prefabs/Interactables/interactable_tv.tscn" id="7_csd4b"]
+[ext_resource type="PackedScene" uid="uid://cb5ysswnwvgrv" path="res://Prefabs/Interactables/interactable_lightbulb.tscn" id="8_4mvcx"]
+[ext_resource type="PackedScene" uid="uid://512ngblv4hmj" path="res://Prefabs/Interactables/interactable_curtains.tscn" id="9_2norl"]
+[ext_resource type="PackedScene" uid="uid://e80e22achvu" path="res://Scenes/IncrementalScene.tscn" id="10_pjxf3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vwlnn"]
+sky_top_color = Color(0.09292873, 0.15647829, 0.22505194, 1)
+sky_horizon_color = Color(0.5198607, 0.67491114, 0.8063871, 1)
+sky_energy_multiplier = 0.25
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Sky" id="Sky_oumy2"]
+sky_material = SubResource("ProceduralSkyMaterial_vwlnn")
+
+[sub_resource type="Environment" id="Environment_3uc41"]
+background_mode = 2
+sky = SubResource("Sky_oumy2")
+ssao_enabled = true
+ssao_radius = 5.4
+ssao_intensity = 6.75
+
+[sub_resource type="Compositor" id="Compositor_cs8a0"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_uk12x"]
+viewport_path = NodePath("SubViewport_UI")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_hqxbx"]
+viewport_path = NodePath("SubViewport_UI")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ldin"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_uk12x")
+emission_enabled = true
+emission_texture = SubResource("ViewportTexture_hqxbx")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_7d3dq"]
+viewport_path = NodePath("../../../../IncrementalScene/SubViewportCamera")
+
+[node name="3dControllerTestScene" type="Node3D" unique_id=1045989738]
+
+[node name="GameManager" type="Node" parent="." unique_id=990633746 node_paths=PackedStringArray("player_controller", "audio_ambience_manager", "interactables", "phone_interactable")]
+script = ExtResource("1_uk12x")
+tutorial_duration = 2.0
+player_controller = NodePath("../PlayerController")
+audio_ambience_manager = NodePath("../Lighting/SoundAmbience")
+interactables = [NodePath("../Interactables/Television"), NodePath("../Interactables/Curtains"), NodePath("../Interactables/Lightbulb")]
+phone_interactable = NodePath("../Interactables/Phone")
+metadata/_custom_type_script = "uid://q45une6x2o6b"
+
+[node name="PlayerController" parent="." unique_id=1863820526 node_paths=PackedStringArray("camera_positions", "camera_position_screen", "camera_position_screen_zoomed") instance=ExtResource("2_hqxbx")]
+transform = Transform3D(-0.70676345, -0.0077930368, 0.70740706, 0.08673978, 0.9914403, 0.09758289, -0.7021123, 0.13032836, -0.7000377, -0.60853356, 1.638221, 0.2652129)
+current = true
+camera_default_position = 2
+camera_positions = [NodePath("../CameraPositions/CamPosDoor"), NodePath("../CameraPositions/CamPosBed"), NodePath("../CameraPositions/CamPosDesk"), NodePath("../CameraPositions/CamPosBack")]
+camera_position_screen = NodePath("../CameraPositions/CamPosScreen")
+camera_position_screen_zoomed = NodePath("../CameraPositions/CamPosScreenZoomed")
+
+[node name="Environment" type="Node3D" parent="." unique_id=1369071969]
+
+[node name="Room" parent="Environment" unique_id=438415534 instance=ExtResource("3_3ldin")]
+
+[node name="Lighting" type="Node3D" parent="." unique_id=1286344281]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Lighting" unique_id=381026690]
+environment = SubResource("Environment_3uc41")
+compositor = SubResource("Compositor_cs8a0")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lighting" unique_id=1749975576]
+transform = Transform3D(0.75991446, 1.4901161e-08, -0.65002304, 0.23710662, -0.93109906, 0.27719128, -0.6052359, -0.36476642, -0.70755553, -2.5517204, 2.133442, -2.3680615)
+visible = false
+light_energy = 0.1
+shadow_enabled = true
+
+[node name="OutsideLight" type="AreaLight3D" parent="Lighting" unique_id=2065253512]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.7794331, 1.5062048, -5.530471)
+light_energy = 0.2
+area_range = 217.055
+area_size = Vector2(0.955, 1.035)
+
+[node name="SoundAmbience" type="FmodEventEmitter2D" parent="Lighting" unique_id=1165551166 node_paths=PackedStringArray("emitter")]
+event_name = "event:/AMBS/Ambs"
+event_guid = "{7e06f1b1-03dd-4579-bbe8-225aac75733d}"
+autoplay = true
+fmod_parameters/Flipometre/id = 5877050755565614356
+fmod_parameters/Flipometre = 0.0
+fmod_parameters/Flipometre/variant_type = 3
+script = ExtResource("4_7d3dq")
+emitter = NodePath(".")
+
+[node name="CameraPositions" type="Node3D" parent="." unique_id=1281760282]
+
+[node name="CamPosDesk" type="Node3D" parent="CameraPositions" unique_id=701548277]
+transform = Transform3D(0.97401685, 0.058505997, -0.21878782, 0.00029820646, 0.96572393, 0.25957155, 0.22647507, -0.25289235, 0.9406138, 0.48090786, 1.4600502, -1.0267527)
+
+[node name="CamPosScreen" type="Node3D" parent="CameraPositions" unique_id=1587285095]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.9999998, 0.6703461, 1.2656733, -1.5944064)
+
+[node name="CamPosScreenZoomed" type="Node3D" parent="CameraPositions" unique_id=431012363]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.99999976, 0.655536, 1.332125, -1.7070354)
+
+[node name="CamPosBed" type="Node3D" parent="CameraPositions" unique_id=966541908]
+transform = Transform3D(0.70674175, -0.08473155, 0.70237935, 0.022085957, 0.99496084, 0.09780394, -0.707127, -0.053609412, 0.70505154, -0.031494826, 1.4453212, -0.84017015)
+
+[node name="CamPosDoor" type="Node3D" parent="CameraPositions" unique_id=1622384361]
+transform = Transform3D(-0.70676345, -0.0077930326, 0.707407, 0.08673978, 0.9914404, 0.09758289, -0.7021123, 0.13032837, -0.70003766, -0.60853356, 1.638221, 0.2652129)
+
+[node name="CamPosBack" type="Node3D" parent="CameraPositions" unique_id=314485818]
+transform = Transform3D(-0.858286, -0.024639398, -0.51257986, -0.086739786, 0.9914404, 0.09758289, 0.5057881, 0.12821512, -0.85307634, 0.09227222, 1.7709194, -0.14618538)
+
+[node name="Interactables" type="Node3D" parent="." unique_id=1123579132]
+
+[node name="GameMonitor" parent="Interactables" unique_id=841829914 node_paths=PackedStringArray("player_controller") instance=ExtResource("5_yg1ar")]
+player_controller = NodePath("../../PlayerController")
+
+[node name="PCScreen" parent="Interactables/GameMonitor" index="2" unique_id=1769612645]
+material_override = SubResource("StandardMaterial3D_3ldin")
+
+[node name="BackgroundTexture" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI" parent_id_path=PackedInt32Array(841829914, 2127670864) index="0" unique_id=2081541051]
+texture = SubResource("ViewportTexture_7d3dq")
+
+[node name="Phone" parent="Interactables" unique_id=857944213 instance=ExtResource("6_dmtsl")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 1.126993, 1.0727794, -1.7589213)
+
+[node name="Television" parent="Interactables" unique_id=249373916 instance=ExtResource("7_csd4b")]
+transform = Transform3D(-0.73296535, 0, 1.0125521, 0, 1.25, 0, -1.0125521, 0, -0.73296535, -2.6153874, 1.9912341, 1.19208)
+
+[node name="Lightbulb" parent="Interactables" unique_id=1541268085 instance=ExtResource("8_4mvcx")]
+
+[node name="Curtains" parent="Interactables" unique_id=1905306005 instance=ExtResource("9_2norl")]
+
+[node name="IncrementalScene" parent="." unique_id=423854651 instance=ExtResource("10_pjxf3")]
+
+[editable path="Interactables/GameMonitor"]
+[editable path="Interactables/GameMonitor/SubViewport_UI/IncrementalUI"]
+[editable path="IncrementalScene"]

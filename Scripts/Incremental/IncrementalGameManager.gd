@@ -20,7 +20,6 @@ func _ready() -> void:
 	if(FollowsGameManager) :
 		return
 	else :
-		monster.start()
 		tick_timer = tick_cooldown
 		
 func _process(delta: float) -> void:

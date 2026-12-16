@@ -2,7 +2,6 @@ class_name InteractableGameMonitor
 extends Interactable
 
 @export var player_controller : PlayerController
-@export var game_screen : Control
 @export var sub_viewport : SubViewport
 @export var model_outline : Node3D
 @export var model_normal : Node3D
@@ -231,7 +230,6 @@ func _on_screen_mode_toggled_off() -> void:
 	_apply_visuals()
 
 func _apply_visuals() -> void:
-	# game_screen.visible = !active
 	_update_fake_cursor_visibility()
 
 	shows_interact_cursor = active

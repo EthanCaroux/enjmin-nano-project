@@ -12,22 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://clejoxj4m1qwy" path="res://Visuals/Incremental/Room/Sleep/3LampAuto.png" id="10_ypfhe"]
 [ext_resource type="Script" uid="uid://dtq6f3js88ymb" path="res://Scripts/UI/Tools/FunToolUI.gd" id="11_ih37b"]
 [ext_resource type="Script" uid="uid://e3pp4y5ej1kp" path="res://Scripts/UI/Tools/FoodToolUI.gd" id="11_xgpqk"]
-[ext_resource type="Script" uid="uid://bsu2ly8pchkd3" path="res://Scripts/UI/DebugUI.gd" id="15_iql10"]
-[ext_resource type="Script" uid="uid://ypoxunfxau08" path="res://Scripts/UI/Tools/LightToolButtonUI.gd" id="15_smad3"]
-[ext_resource type="PackedScene" uid="uid://d0y0n1ou1gbcp" path="res://Prefabs/UI/health_stat_indicators_ui.tscn" id="16_ohq1e"]
-[ext_resource type="PackedScene" uid="uid://cgrch2yafavjp" path="res://Prefabs/UI/Shop.tscn" id="17_iql10"]
-[ext_resource type="Script" uid="uid://cqvp0iwdhvele" path="res://Scripts/UI/MoneyUI.gd" id="18_6vb4h"]
-[ext_resource type="Script" uid="uid://d4any1y1a1bel" path="res://Scripts/UI/Tools/FoodToolButtonUI.gd" id="19_fnvox"]
-[ext_resource type="PackedScene" uid="uid://bypvjwsyd8k7d" path="res://Prefabs/tool_cooldown_bar.tscn" id="20_xvt1v"]
-[ext_resource type="Script" uid="uid://c3eox3rdhralw" path="res://addons/fmod/AUDIOButtonPlay.gd" id="21_70ixo"]
-[ext_resource type="Script" uid="uid://bjp0uvkvaewi8" path="res://Scripts/UI/Tools/CleanToolButtonUI.gd" id="22_gg3x6"]
-[ext_resource type="Script" uid="uid://ddykix21fqbv7" path="res://Scripts/UI/Tools/FunToolButtonUI.gd" id="23_4eqb0"]
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_iql10"]
-viewport_path = NodePath("Node3D/Node3D/SubViewport")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_32wjl"]
-bg_color = Color(0, 0, 0, 0.6156863)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_4kxuq"]
 
@@ -44,259 +28,61 @@ albedo_texture = ExtResource("5_gujf1")
 albedo_texture = ExtResource("7_qnuqv")
 
 [node name="IncrementalScene" type="Node3D" unique_id=423854651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
 
-[node name="Node3D" type="Node3D" parent="." unique_id=1924116512]
-
-[node name="Node3D" type="Node3D" parent="Node3D" unique_id=1422807707]
-
-[node name="IncrementalUI" type="Control" parent="Node3D/Node3D" unique_id=1279268630]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TextureRect" type="TextureRect" parent="Node3D/Node3D/IncrementalUI" unique_id=1267229826]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("ViewportTexture_iql10")
-
-[node name="TimerDisplay" type="Label" parent="Node3D/Node3D/IncrementalUI" unique_id=1899610341 node_paths=PackedStringArray("label")]
-layout_mode = 0
-offset_left = 1427.0
-offset_top = 10.0
-offset_right = 1737.0
-offset_bottom = 65.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 60
-script = ExtResource("15_iql10")
-label = NodePath(".")
-
-[node name="LightPanel" type="Panel" parent="Node3D/Node3D/IncrementalUI" unique_id=419400769 node_paths=PackedStringArray("lightpanel")]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -1000.0
-offset_top = -577.0
-offset_right = 880.0
-offset_bottom = 463.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(2, 2)
-theme_override_styles/panel = SubResource("StyleBoxFlat_32wjl")
-script = ExtResource("15_smad3")
-lightpanel = NodePath(".")
-
-[node name="HealthStatIndicatorsUI" parent="Node3D/Node3D/IncrementalUI" unique_id=1976691548 instance=ExtResource("16_ohq1e")]
-layout_mode = 0
-
-[node name="ShopButtons" type="Control" parent="Node3D/Node3D/IncrementalUI" unique_id=2129689478]
-anchors_preset = 0
-offset_left = 331.0
-offset_top = -292.0
-offset_right = 371.0
-offset_bottom = -252.0
-
-[node name="Button" type="Button" parent="Node3D/Node3D/IncrementalUI/ShopButtons" unique_id=487753603]
-layout_mode = 0
-offset_left = 1081.0
-offset_top = 405.0
-offset_right = 1569.0
-offset_bottom = 596.0
-theme_override_font_sizes/font_size = 40
-text = "SHOP"
-
-[node name="Shop" parent="Node3D/Node3D/IncrementalUI" unique_id=1857711841 instance=ExtResource("17_iql10")]
-visible = false
-layout_mode = 1
-offset_top = 6.0
-offset_right = -40.0
-offset_bottom = -33.0
-
-[node name="General Stats" type="Control" parent="Node3D/Node3D/IncrementalUI" unique_id=1955003931]
-anchors_preset = 0
-offset_left = 340.0
-offset_top = 113.0
-offset_right = 380.0
-offset_bottom = 153.0
-
-[node name="Money" type="Label" parent="Node3D/Node3D/IncrementalUI/General Stats" unique_id=1739560354 node_paths=PackedStringArray("label", "number_pop_position")]
-layout_mode = 0
-offset_left = 1197.0
-offset_top = 197.0
-offset_right = 1430.0
-offset_bottom = 266.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 50
-text = "Money : 0"
-script = ExtResource("18_6vb4h")
-label = NodePath(".")
-number_pop_position = NodePath("PopPosition")
-
-[node name="PopPosition" type="Control" parent="Node3D/Node3D/IncrementalUI/General Stats/Money" unique_id=129608150]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 40.0
-grow_horizontal = 0
-offset_transform_position = Vector2(51.81, 0)
-
-[node name="ActionButtons" type="Control" parent="Node3D/Node3D/IncrementalUI" unique_id=510510106]
-anchors_preset = 0
-offset_top = -22.0
-offset_right = 40.0
-offset_bottom = 18.0
-
-[node name="FoodButton" type="Button" parent="Node3D/Node3D/IncrementalUI/ActionButtons" unique_id=1058306974 node_paths=PackedStringArray("cooldown_bar", "button")]
-layout_mode = 0
-offset_left = 622.0
-offset_top = 942.0
-offset_right = 820.0
-offset_bottom = 1066.0
-theme_override_font_sizes/font_size = 40
-text = "Food"
-script = ExtResource("19_fnvox")
-cooldown_bar = NodePath("ToolCooldownBar")
-button = NodePath(".")
-
-[node name="ToolCooldownBar" parent="Node3D/Node3D/IncrementalUI/ActionButtons/FoodButton" unique_id=1292087603 instance=ExtResource("20_xvt1v")]
-layout_mode = 0
-
-[node name="ButtonAudio" type="Node3D" parent="Node3D/Node3D/IncrementalUI/ActionButtons/FoodButton" unique_id=1382732118]
-script = ExtResource("21_70ixo")
-
-[node name="Feed" type="FmodEventEmitter3D" parent="Node3D/Node3D/IncrementalUI/ActionButtons/FoodButton/ButtonAudio" unique_id=743061525]
-event_name = "event:/UI/Minigame/Feed"
-event_guid = "{eb9f4c4a-1a58-4e5a-b105-652f4fca4d2c}"
-
-[node name="CleanButton" type="Button" parent="Node3D/Node3D/IncrementalUI/ActionButtons" unique_id=674929135 node_paths=PackedStringArray("cooldown_bar", "button")]
-layout_mode = 0
-offset_left = 36.0
-offset_top = 556.0
-offset_right = 234.0
-offset_bottom = 680.0
-theme_override_font_sizes/font_size = 40
-text = "Clean"
-script = ExtResource("22_gg3x6")
-cooldown_bar = NodePath("ToolCooldownBar")
-button = NodePath(".")
-
-[node name="ButtonAudio" type="Node3D" parent="Node3D/Node3D/IncrementalUI/ActionButtons/CleanButton" unique_id=765657481]
-script = ExtResource("21_70ixo")
-
-[node name="Clean" type="FmodEventEmitter3D" parent="Node3D/Node3D/IncrementalUI/ActionButtons/CleanButton/ButtonAudio" unique_id=582275007]
-event_name = "event:/UI/Minigame/Clean"
-event_guid = "{2967376b-6915-4b52-aef2-984bb6538ef7}"
-
-[node name="ToolCooldownBar" parent="Node3D/Node3D/IncrementalUI/ActionButtons/CleanButton" unique_id=44762043 instance=ExtResource("20_xvt1v")]
-layout_mode = 0
-
-[node name="FunButton" type="Button" parent="Node3D/Node3D/IncrementalUI/ActionButtons" unique_id=1690214981 node_paths=PackedStringArray("cooldown_bar", "button")]
-layout_mode = 0
-offset_left = 1078.0
-offset_top = 935.0
-offset_right = 1276.0
-offset_bottom = 1059.0
-theme_override_font_sizes/font_size = 40
-text = "Fun
-"
-script = ExtResource("23_4eqb0")
-cooldown_bar = NodePath("ToolCooldownBar")
-button = NodePath(".")
-
-[node name="ButtonAudio" type="Node3D" parent="Node3D/Node3D/IncrementalUI/ActionButtons/FunButton" unique_id=129156049]
-script = ExtResource("21_70ixo")
-
-[node name="Fun" type="FmodEventEmitter3D" parent="Node3D/Node3D/IncrementalUI/ActionButtons/FunButton/ButtonAudio" unique_id=1599509967]
-event_name = "event:/UI/Minigame/Play"
-event_guid = "{946df4a3-3138-442d-a53f-27d91dc534b3}"
-
-[node name="ToolCooldownBar" parent="Node3D/Node3D/IncrementalUI/ActionButtons/FunButton" unique_id=186219198 instance=ExtResource("20_xvt1v")]
-layout_mode = 0
-
-[node name="RestButton" type="Button" parent="Node3D/Node3D/IncrementalUI/ActionButtons" unique_id=1325027255]
-layout_mode = 0
-offset_left = 871.0
-offset_top = 68.0
-offset_right = 1069.0
-offset_bottom = 192.0
-theme_override_font_sizes/font_size = 40
-text = "Rest"
-
-[node name="ButtonAudio" type="Node3D" parent="Node3D/Node3D/IncrementalUI/ActionButtons/RestButton" unique_id=2034585452]
-script = ExtResource("21_70ixo")
-
-[node name="Rest" type="FmodEventEmitter3D" parent="Node3D/Node3D/IncrementalUI/ActionButtons/RestButton/ButtonAudio" unique_id=996488995]
-event_name = "event:/UI/Minigame/Sleep"
-event_guid = "{b4fd4524-b8dc-4fa1-a4ee-903a60a6d5bf}"
-
-[node name="ToolCooldownBar" parent="Node3D/Node3D/IncrementalUI/ActionButtons/RestButton" unique_id=1891270546 instance=ExtResource("20_xvt1v")]
-visible = false
-layout_mode = 0
-
-[node name="SubViewport" type="SubViewport" parent="Node3D/Node3D" unique_id=1707367874]
+[node name="SubViewportCamera" type="SubViewport" parent="." unique_id=1707367874]
 size = Vector2i(1920, 1080)
 
-[node name="Camera3D" type="Camera3D" parent="Node3D/Node3D/SubViewport" unique_id=1353159118]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5339983, 1.5108806)
+[node name="Camera3D" type="Camera3D" parent="SubViewportCamera" unique_id=1353159118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.534, 1.511)
 fov = 40.0
 
-[node name="Room" type="Node3D" parent="Node3D" unique_id=831335317]
+[node name="Room" type="Node3D" parent="." unique_id=831335317]
 
-[node name="Floor" type="MeshInstance3D" parent="Node3D/Room" unique_id=231857945]
+[node name="Floor" type="MeshInstance3D" parent="Room" unique_id=231857945]
 mesh = SubResource("PlaneMesh_4kxuq")
 surface_material_override/0 = SubResource("StandardMaterial3D_mti6b")
 
-[node name="Ceilling" type="MeshInstance3D" parent="Node3D/Room" unique_id=1873741137]
+[node name="Ceilling" type="MeshInstance3D" parent="Room" unique_id=1873741137]
 transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 1.0507517, 0)
 mesh = SubResource("PlaneMesh_4kxuq")
 surface_material_override/0 = SubResource("StandardMaterial3D_4kxuq")
 
-[node name="LeftWall" type="MeshInstance3D" parent="Node3D/Room" unique_id=17253136]
+[node name="LeftWall" type="MeshInstance3D" parent="Room" unique_id=17253136]
 transform = Transform3D(-4.371139e-08, 1, -2.4478377e-08, 0, -4.371139e-08, -0.56, -1, -4.371139e-08, 1.0699839e-15, -1.033, 0.5, 0.013)
 mesh = SubResource("PlaneMesh_4kxuq")
 surface_material_override/0 = SubResource("StandardMaterial3D_mm1bc")
 
-[node name="RightWall" type="MeshInstance3D" parent="Node3D/Room" unique_id=546154185]
+[node name="RightWall" type="MeshInstance3D" parent="Room" unique_id=546154185]
 transform = Transform3D(-4.371139e-08, -1, 2.4478377e-08, 0, -4.371139e-08, -0.56, 1, -4.371139e-08, 1.0699839e-15, 0.969, 0.5201024, 0)
 mesh = SubResource("PlaneMesh_4kxuq")
 surface_material_override/0 = SubResource("StandardMaterial3D_mm1bc")
 
-[node name="BackWall" type="MeshInstance3D" parent="Node3D/Room" unique_id=1642125101]
+[node name="BackWall" type="MeshInstance3D" parent="Room" unique_id=1642125101]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -0.56, 0, 1, -2.4478377e-08, -0.004, 0.51353216, -0.8595496)
 mesh = SubResource("PlaneMesh_4kxuq")
 surface_material_override/0 = SubResource("StandardMaterial3D_dtb4o")
 
-[node name="SleepUpgrade" type="Sprite3D" parent="Node3D" unique_id=1726435767 node_paths=PackedStringArray("sleepUpgrade")]
+[node name="SleepUpgrade" type="Sprite3D" parent="." unique_id=1726435767 node_paths=PackedStringArray("sleepUpgrade")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6184275, 0.31263518, -0.07840854)
 pixel_size = 0.0007
 texture = ExtResource("8_qnuqv")
 script = ExtResource("9_utkdh")
 sleepUpgrade = NodePath(".")
 
-[node name="Monster" type="Sprite3D" parent="Node3D" unique_id=980329716]
+[node name="Monster" type="Sprite3D" parent="." unique_id=980329716]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003, 0.313, 0.097)
 pixel_size = 0.0007
 texture = ExtResource("10_shlo3")
 
-[node name="FunUpgrade" type="Sprite3D" parent="Node3D" unique_id=2037998900 node_paths=PackedStringArray("funUpgrade")]
+[node name="FunUpgrade" type="Sprite3D" parent="." unique_id=2037998900 node_paths=PackedStringArray("funUpgrade")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.218, 0.099, -0.096)
 pixel_size = 0.0003
 texture = ExtResource("9_gqpw4")
 script = ExtResource("11_ih37b")
 funUpgrade = NodePath(".")
 
-[node name="FoodUpgrade" type="Sprite3D" parent="Node3D" unique_id=1283685803 node_paths=PackedStringArray("foodUpgrade")]
+[node name="FoodUpgrade" type="Sprite3D" parent="." unique_id=1283685803 node_paths=PackedStringArray("foodUpgrade")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.212, 0.144, 0.034)
 sorting_offset = 1.0
 pixel_size = 0.0002
@@ -305,16 +91,10 @@ script = ExtResource("11_xgpqk")
 foodUpgrade = NodePath(".")
 EMPTY_SPRITE = ExtResource("10_xgpqk")
 
-[node name="Lamp" type="Sprite3D" parent="Node3D" unique_id=1596918947]
+[node name="Lamp" type="Sprite3D" parent="." unique_id=1596918947]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013, 0.924, 0.144)
 pixel_size = 0.0002
 texture = ExtResource("10_ypfhe")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Node3D" unique_id=1494459425]
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1494459425]
 transform = Transform3D(1, 0, 0, 0, -0.66375524, -0.74794984, 0, 0.74794984, -0.66375524, 0, 0.9298384, 0)
-
-[connection signal="pressed" from="Node3D/Node3D/IncrementalUI/ShopButtons/Button" to="Node3D/Node3D/IncrementalUI/Shop" method="_on_back_button_pressed"]
-[connection signal="pressed" from="Node3D/Node3D/IncrementalUI/ActionButtons/FoodButton" to="Node3D/Node3D/IncrementalUI/ActionButtons/FoodButton" method="start_tool"]
-[connection signal="pressed" from="Node3D/Node3D/IncrementalUI/ActionButtons/CleanButton" to="Node3D/Node3D/IncrementalUI/ActionButtons/CleanButton" method="start_tool"]
-[connection signal="pressed" from="Node3D/Node3D/IncrementalUI/ActionButtons/FunButton" to="Node3D/Node3D/IncrementalUI/ActionButtons/FunButton" method="start_tool"]
-[connection signal="pressed" from="Node3D/Node3D/IncrementalUI/ActionButtons/RestButton" to="Node3D/Node3D/IncrementalUI/LightPanel" method="toggle_light"]

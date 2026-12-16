@@ -3,13 +3,11 @@
 [ext_resource type="Script" uid="uid://b3rgog6sp54ll" path="res://Scripts/Incremental/Tools/FoodTool.gd" id="1_48y1o"]
 [ext_resource type="Texture2D" uid="uid://upmnnthtp11r" path="res://Visuals/Tools/Food/Carott.png" id="1_s0hwf"]
 [ext_resource type="Texture2D" uid="uid://bme5ssidwoev3" path="res://Visuals/Incremental/Room/Food/2Carot.png" id="1_sfu0h"]
-[ext_resource type="Resource" uid="uid://51lt26l7q4u2" path="res://Resources/Tools/Food/FoodTool2.tres" id="3_8xcdc"]
 
 [resource]
 script = ExtResource("1_48y1o")
-COOLDOWN = 4.0
-UPGRADE = ExtResource("3_8xcdc")
-NAME = "Carrots"
+COOLDOWN = 1.0
+NAME = "Carrot"
 TOOL_IMAGE = ExtResource("1_s0hwf")
 SCENE_SPRITE_FULL = ExtResource("1_sfu0h")
 metadata/_custom_type_script = "uid://b3rgog6sp54ll"

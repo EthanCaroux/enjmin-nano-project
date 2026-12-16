@@ -29,14 +29,17 @@ func try_interact_with(type : Monster.MonsterStatType) -> void:
 		foodTool.reset()
 	if(type == Monster.MonsterStatType.SATIATION):
 		if(lightTool.onOff):
-			funTool.reset()
-			foodTool.start_cooldown()
+			if(!foodTool.bowl_filled):
+				funTool.reset()
+				foodTool.start_cooldown()
 	if(type == Monster.MonsterStatType.FUN):
 		if(lightTool.onOff):
-			foodTool.reset()
-			funTool.click_fun()
+			if(!funTool.playing):
+				foodTool.reset()
+				funTool.click_fun()
 	if(type == Monster.MonsterStatType.CLEANLINESS):
-		cleanTool.start_cooldown()
+		if(!cleanTool.bowl_filled):
+			cleanTool.start_cooldown()
 
 func try_upgrade_tool(type : Monster.MonsterStatType) -> void:
 	if(type == Monster.MonsterStatType.RESTFULNESS):
