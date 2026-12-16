@@ -15,7 +15,6 @@ var readyToUse = false
 
 var STAT_TO_TARGET : Monster.MonsterStatType = Monster.MonsterStatType.SATIATION
 
-
 var bowl_filled : bool = false
 
 func _init() -> void:
