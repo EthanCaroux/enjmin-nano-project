@@ -2,9 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://cdeb10pmihp77" path="res://Visuals/Tools/Clean/Brush.png" id="1_4jvpu"]
 [ext_resource type="Script" uid="uid://c7fe7cc552idh" path="res://Scripts/Incremental/Tools/CleanTool.gd" id="1_tva4o"]
+[ext_resource type="Resource" uid="uid://bvwny187g1gm6" path="res://Resources/Tools/Clean/CleanTool2.tres" id="2_wmojo"]
 
 [resource]
 script = ExtResource("1_tva4o")
-NAME = "CleanTool"
+MONEY_GENERATED = 50.0
+COOLDOWN = 5.0
+UPGRADE = ExtResource("2_wmojo")
+NAME = "Brush"
+UPGRADE_COST = 600.0
 TOOL_IMAGE = ExtResource("1_4jvpu")
 metadata/_custom_type_script = "uid://c7fe7cc552idh"

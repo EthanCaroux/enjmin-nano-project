@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FoodTool" format=3 uid="uid://51lt26l7q4u2"]
+
+[ext_resource type="Texture2D" uid="uid://5kasurrtutpl" path="res://Visuals/Incremental/Room/Food/3potatoes.png" id="1_8lwqo"]
+[ext_resource type="Texture2D" uid="uid://0cr0bsdvtq2m" path="res://Visuals/Tools/Food/Potatoes.png" id="2_mctlu"]
+[ext_resource type="Resource" uid="uid://mwr4uu6pa7k6" path="res://Resources/Tools/Food/FoodTool3.tres" id="3_8lwqo"]
+[ext_resource type="Script" uid="uid://b3rgog6sp54ll" path="res://Scripts/Incremental/Tools/FoodTool.gd" id="3_mctlu"]
+
+[resource]
+script = ExtResource("3_mctlu")
+VALUE = 25.0
+MONEY_GENERATED = 20.0
+COOLDOWN = 4.0
+UPGRADE = ExtResource("3_8lwqo")
+NAME = "Cat food"
+UPGRADE_COST = 350.0
+TOOL_IMAGE = ExtResource("2_mctlu")
+SCENE_SPRITE_FULL = ExtResource("1_8lwqo")
+metadata/_custom_type_script = "uid://b3rgog6sp54ll"
