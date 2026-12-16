@@ -9,12 +9,13 @@
 script = ExtResource("1_2g8cn")
 INCENTIVE_MIN = 3
 INCENTIVE_MAX = 8
-MINIMUM_SPENT_TIME = 2.0
-MAXIMUM_SPENT_TIME = 10.0
+MINIMUM_SPENT_TIME = 3.0
+MAXIMUM_SPENT_TIME = 6.0
 VALUE = 100.0
 MONEY_GENERATED = 50.0
 UPGRADE = ExtResource("3_4innw")
 NAME = "Tennis Ball"
+UPGRADE_COST = 300.0
 TOOL_IMAGE = ExtResource("1_70jqt")
 SCENE_SPRITE_FULL = ExtResource("1_q6mie")
 metadata/_custom_type_script = "uid://dc52y0svsh0x5"

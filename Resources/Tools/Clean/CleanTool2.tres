@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("2_jci6r")
+VALUE = 60.0
 MONEY_GENERATED = 150.0
 COOLDOWN = 3.0
 NAME = "Mop"
