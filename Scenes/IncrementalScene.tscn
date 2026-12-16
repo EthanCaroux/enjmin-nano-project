@@ -53,12 +53,14 @@ bg_color = Color(0, 0, 0, 0.6156863)
 
 [node name="Node3D" type="Node3D" parent="." unique_id=1924116512]
 
-[node name="SubViewport" type="SubViewport" parent="Node3D" unique_id=1707367874]
-size = Vector2i(1920, 1080)
+[node name="Node3D" type="Node3D" parent="Node3D" unique_id=1422807707]
 
-[node name="Camera3D" type="Camera3D" parent="Node3D/SubViewport" unique_id=1353159118]
+[node name="Camera3D" type="Camera3D" parent="Node3D/Node3D" unique_id=1353159118]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5339983, 1.5108806)
 fov = 40.0
+
+[node name="SubViewport" type="SubViewport" parent="Node3D/Node3D" unique_id=1707367874]
+size = Vector2i(1920, 1080)
 
 [node name="Room" type="Node3D" parent="Node3D" unique_id=831335317]
 
