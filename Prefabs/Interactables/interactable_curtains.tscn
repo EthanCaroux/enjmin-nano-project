@@ -81,12 +81,14 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_u5r8x")
 
-[node name="Curtains" type="StaticBody3D" unique_id=1905306005 node_paths=PackedStringArray("model_active", "model_inactive", "light_source")]
+[node name="Curtains" type="StaticBody3D" unique_id=1905306005 node_paths=PackedStringArray("model_active", "model_inactive", "light_source", "sound_on", "sound_off")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8375933, 0.32006598, 1.4782103)
 script = ExtResource("1_ihvlw")
 model_active = NodePath("Model/Curtains_Open")
 model_inactive = NodePath("Model/Curtains_Closed")
 light_source = NodePath("WindowLight")
+sound_on = NodePath("Sound_On")
+sound_off = NodePath("Sound_Off")
 active = true
 
 [node name="Model" type="CollisionShape3D" parent="." unique_id=372208612]
@@ -125,3 +127,11 @@ spot_range = 26.54429
 transform = Transform3D(1.0000001, 1.4901161e-08, 2.9802322e-08, -1.4901161e-08, 1.0000001, -1.4901161e-08, -2.9802322e-08, -1.4901161e-08, 1, -0.12729192, 0.031129003, 0.047400117)
 light_energy = 0.05
 light_size = 0.5
+
+[node name="Sound_On" type="FmodEventEmitter3D" parent="." unique_id=1532459004]
+event_name = "event:/EVENTS/Curtains_On"
+event_guid = "{14c09b83-62ef-43f9-8be2-ba02eb7fdd61}"
+
+[node name="Sound_Off" type="FmodEventEmitter3D" parent="." unique_id=463287441]
+event_name = "event:/EVENTS/Curtains_Off"
+event_guid = "{05c0f8f5-f57f-420d-b427-e173c778cccf}"
