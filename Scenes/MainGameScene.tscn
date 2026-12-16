@@ -49,7 +49,6 @@ viewport_path = NodePath("../../../../IncrementalScene/SubViewportCamera")
 
 [node name="GameManager" type="Node" parent="." unique_id=990633746 node_paths=PackedStringArray("player_controller", "audio_ambience_manager", "interactables", "phone_interactable")]
 script = ExtResource("1_uk12x")
-tutorial_duration = 2.0
 player_controller = NodePath("../PlayerController")
 audio_ambience_manager = NodePath("../Lighting/SoundAmbience")
 interactables = [NodePath("../Interactables/Television"), NodePath("../Interactables/Curtains"), NodePath("../Interactables/Lightbulb")]

@@ -13,6 +13,7 @@ var tick_timer : float
 @export var tutorial_duration : float = 60
 @export var audio_ambience_intensity_increase_cooldown : float = 60
 @export var trigger_random_interactable_cooldown : float = 45
+var is_in_tutorial : bool
 var ambience_intensity_timer
 var rand_interact_timer
 
@@ -47,6 +48,9 @@ func _process(delta: float) -> void:
 		audio_ambience_manager.increase_flipometre()
 		ambience_intensity_timer = audio_ambience_intensity_increase_cooldown
 	
+	if is_in_tutorial:
+		return
+	
 	rand_interact_timer -= delta
 	if rand_interact_timer <= 0:
 		var rand_int = RandomNumberGenerator.new().randi_range(0, interactables.size()-1)
@@ -54,9 +58,11 @@ func _process(delta: float) -> void:
 		rand_interact_timer = trigger_random_interactable_cooldown
 
 func start_tutorial():
+	is_in_tutorial = true
 	player_controller.start_tutorial_mode()
 	get_tree().create_timer(tutorial_duration).timeout.connect(end_tutorial)
 
 func end_tutorial():
+	is_in_tutorial = false
 	player_controller.end_tutorial_mode()
 	phone_interactable.interact()
