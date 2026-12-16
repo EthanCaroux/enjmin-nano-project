@@ -34,7 +34,7 @@ offset_right = 719.0
 offset_bottom = 335.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_mti6b")
 
-[node name="FunIcon" type="TextureRect" parent="NeedsPanel" unique_id=1329667331 node_paths=PackedStringArray("icon")]
+[node name="FunIcon" type="TextureRect" parent="NeedsPanel" unique_id=1329667331 node_paths=PackedStringArray("icon", "sound")]
 visible = false
 modulate = Color(1, 0, 0, 0.78431374)
 z_index = 3
@@ -48,6 +48,7 @@ expand_mode = 3
 script = ExtResource("4_ns4od")
 STAT_TO_DISPLAY = 2
 icon = NodePath(".")
+sound = NodePath("../Needplay")
 
 [node name="FunIcon2" type="TextureRect" parent="NeedsPanel" unique_id=777172719]
 z_index = 2
@@ -59,7 +60,7 @@ offset_bottom = 291.0
 texture = ExtResource("3_1y0t7")
 expand_mode = 3
 
-[node name="CleanIcon" type="TextureRect" parent="NeedsPanel" unique_id=427946061 node_paths=PackedStringArray("icon")]
+[node name="CleanIcon" type="TextureRect" parent="NeedsPanel" unique_id=427946061 node_paths=PackedStringArray("icon", "sound")]
 visible = false
 modulate = Color(1, 0, 0, 0.78431374)
 z_index = 2
@@ -73,6 +74,7 @@ expand_mode = 3
 script = ExtResource("4_ns4od")
 STAT_TO_DISPLAY = 1
 icon = NodePath(".")
+sound = NodePath("../NeedClean")
 
 [node name="CleanIcon2" type="TextureRect" parent="NeedsPanel" unique_id=134550212]
 z_index = 1
@@ -84,7 +86,7 @@ offset_bottom = 291.0
 texture = ExtResource("5_tqsyl")
 expand_mode = 3
 
-[node name="FoodIcon" type="TextureRect" parent="NeedsPanel" unique_id=1606199482 node_paths=PackedStringArray("icon")]
+[node name="FoodIcon" type="TextureRect" parent="NeedsPanel" unique_id=1606199482 node_paths=PackedStringArray("icon", "sound")]
 visible = false
 modulate = Color(1, 0, 0, 0.78431374)
 z_index = 2
@@ -97,6 +99,7 @@ texture = ExtResource("6_81cw3")
 expand_mode = 3
 script = ExtResource("4_ns4od")
 icon = NodePath(".")
+sound = NodePath("../NeedFood")
 
 [node name="FoodIcon2" type="TextureRect" parent="NeedsPanel" unique_id=925418145]
 z_index = 1
@@ -108,7 +111,7 @@ offset_bottom = 292.0
 texture = ExtResource("6_81cw3")
 expand_mode = 3
 
-[node name="SleepIcon" type="TextureRect" parent="NeedsPanel" unique_id=485822804 node_paths=PackedStringArray("icon")]
+[node name="SleepIcon" type="TextureRect" parent="NeedsPanel" unique_id=485822804 node_paths=PackedStringArray("icon", "sound")]
 visible = false
 modulate = Color(1, 0, 0, 0.78431374)
 z_index = 3
@@ -122,6 +125,7 @@ expand_mode = 3
 script = ExtResource("4_ns4od")
 STAT_TO_DISPLAY = 3
 icon = NodePath(".")
+sound = NodePath("../NeedSleep")
 
 [node name="SleepIcon2" type="TextureRect" parent="NeedsPanel" unique_id=2003702729]
 z_index = 1
@@ -132,3 +136,19 @@ offset_right = 704.0
 offset_bottom = 291.0
 texture = ExtResource("7_m5av3")
 expand_mode = 3
+
+[node name="Needplay" type="FmodEventEmitter3D" parent="NeedsPanel" unique_id=759762240]
+event_name = "event:/UI/Minigame/Need/NeedPlay"
+event_guid = "{a969795f-cbd4-4682-b19a-2222e4fa37b1}"
+
+[node name="NeedClean" type="FmodEventEmitter3D" parent="NeedsPanel" unique_id=459239531]
+event_name = "event:/UI/Minigame/Need/NeedClean"
+event_guid = "{10b0e790-5c77-4497-bd95-58a0baf14188}"
+
+[node name="NeedSleep" type="FmodEventEmitter3D" parent="NeedsPanel" unique_id=2030551886]
+event_name = "event:/UI/Minigame/Need/NeedSleep"
+event_guid = "{91085535-0f1d-4858-ba29-69363b6ac3d9}"
+
+[node name="NeedFood" type="FmodEventEmitter3D" parent="NeedsPanel" unique_id=447092175]
+event_name = "event:/UI/Minigame/Need/NeedFood"
+event_guid = "{d445973e-eea6-4412-b87c-94b9f414efce}"

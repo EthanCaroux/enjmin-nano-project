@@ -37,7 +37,7 @@ grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("ViewportTexture_iql10")
 
-[node name="LoseScreen" type="Panel" parent="." unique_id=1036213171 node_paths=PackedStringArray("LoseScreen")]
+[node name="LoseScreen" type="Panel" parent="." unique_id=1036213171 node_paths=PackedStringArray("LoseScreen", "sound")]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -52,6 +52,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_32wjl")
 script = ExtResource("1_3cc25")
 LoseScreen = NodePath(".")
+sound = NodePath("Lose")
 
 [node name="Label" type="Label" parent="LoseScreen" unique_id=1916429623]
 layout_mode = 1
@@ -62,6 +63,10 @@ offset_bottom = 750.0
 theme_override_font_sizes/font_size = 200
 text = "PERDU"
 horizontal_alignment = 1
+
+[node name="Lose" type="FmodEventEmitter3D" parent="LoseScreen" unique_id=721093596]
+event_name = "event:/UI/Minigame/Lose"
+event_guid = "{f4e6c374-1b0f-42cc-ac0c-25864a05f233}"
 
 [node name="TimerDisplay" type="Label" parent="." unique_id=600593008 node_paths=PackedStringArray("label")]
 layout_mode = 0
@@ -110,6 +115,13 @@ offset_bottom = 596.0
 theme_override_font_sizes/font_size = 40
 text = "SHOP"
 
+[node name="ButtonAudio" type="Node3D" parent="ShopButtons/Button" unique_id=1382462187]
+script = ExtResource("9_3ykr2")
+
+[node name="Click" type="FmodEventEmitter3D" parent="ShopButtons/Button/ButtonAudio" unique_id=858164669]
+event_name = "event:/UI/Click"
+event_guid = "{885ba064-3015-4607-9aff-4bb606ea9c24}"
+
 [node name="Shop" parent="." unique_id=1857711841 instance=ExtResource("5_fbt1k")]
 visible = false
 top_level = true
@@ -125,7 +137,7 @@ offset_top = 113.0
 offset_right = 380.0
 offset_bottom = 153.0
 
-[node name="Money" type="Label" parent="General Stats" unique_id=772422633 node_paths=PackedStringArray("label", "number_pop_position")]
+[node name="Money" type="Label" parent="General Stats" unique_id=772422633 node_paths=PackedStringArray("label", "number_pop_position", "soundAdd", "soundLose")]
 layout_mode = 0
 offset_left = 1197.0
 offset_top = 197.0
@@ -138,6 +150,8 @@ text = "Money : 0"
 script = ExtResource("6_rm56d")
 label = NodePath(".")
 number_pop_position = NodePath("PopPosition")
+soundAdd = NodePath("MoneyWin")
+soundLose = NodePath("MoneyLose")
 
 [node name="PopPosition" type="Control" parent="General Stats/Money" unique_id=29863524]
 layout_mode = 1
@@ -148,6 +162,14 @@ offset_left = -40.0
 offset_bottom = 40.0
 grow_horizontal = 0
 offset_transform_position = Vector2(51.81, 0)
+
+[node name="MoneyWin" type="FmodEventEmitter3D" parent="General Stats/Money" unique_id=528909554]
+event_name = "event:/UI/Minigame/Need/ScoreUP"
+event_guid = "{37eea95e-82f9-448c-81c1-acecf20aa989}"
+
+[node name="MoneyLose" type="FmodEventEmitter3D" parent="General Stats/Money" unique_id=56543773]
+event_name = "event:/UI/Minigame/Need/ScoreDown"
+event_guid = "{ab226c1e-e461-4534-88b4-cb7ef594fe2e}"
 
 [node name="ActionButtons" type="Control" parent="." unique_id=1019742228]
 anchors_preset = 0

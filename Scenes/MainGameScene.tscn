@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://cjwq1q08p4x3o" path="res://Scripts/Audio/AudioAmbienceManager.gd" id="4_7d3dq"]
 [ext_resource type="PackedScene" uid="uid://dler3a6byw3ly" path="res://Prefabs/Interactables/interactable_game_monitor.tscn" id="5_yg1ar"]
 [ext_resource type="PackedScene" uid="uid://bhm1vyse7tssm" path="res://Prefabs/Interactables/interactable_phone.tscn" id="6_dmtsl"]
-[ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="6_hqxbx"]
 [ext_resource type="PackedScene" uid="uid://ct3viwgluabi5" path="res://Prefabs/Interactables/interactable_tv.tscn" id="7_csd4b"]
 [ext_resource type="PackedScene" uid="uid://cb5ysswnwvgrv" path="res://Prefabs/Interactables/interactable_lightbulb.tscn" id="8_4mvcx"]
 [ext_resource type="PackedScene" uid="uid://512ngblv4hmj" path="res://Prefabs/Interactables/interactable_curtains.tscn" id="9_2norl"]
@@ -129,13 +128,6 @@ material_override = SubResource("StandardMaterial3D_7d3dq")
 [node name="BackgroundTexture" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI" parent_id_path=PackedInt32Array(841829914, 2127670864) index="0" unique_id=2081541051]
 texture = SubResource("ViewportTexture_yg1ar")
 
-[node name="ButtonAudio" type="Node3D" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/ShopButtons/Button" parent_id_path=PackedInt32Array(841829914, 2127670864, 1316142612) index="0" unique_id=37018971]
-script = ExtResource("6_hqxbx")
-
-[node name="Feed" type="FmodEventEmitter3D" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/ShopButtons/Button/ButtonAudio" unique_id=1552915483]
-event_name = "event:/UI/Click"
-event_guid = "{885ba064-3015-4607-9aff-4bb606ea9c24}"
-
 [node name="Phone" parent="Interactables" unique_id=857944213 instance=ExtResource("6_dmtsl")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 1.126993, 1.0727794, -1.7589213)
 
@@ -147,9 +139,6 @@ transform = Transform3D(-0.73296535, 0, 1.0125521, 0, 1.25, 0, -1.0125521, 0, -0
 [node name="Curtains" parent="Interactables" unique_id=1905306005 instance=ExtResource("9_2norl")]
 
 [node name="IncrementalScene" parent="." unique_id=423854651 instance=ExtResource("10_pjxf3")]
-
-[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=58120775]
-bank_paths = ["res://Audio/FMODBanks/Desktop/Master.bank"]
 
 [editable path="Interactables/GameMonitor"]
 [editable path="Interactables/GameMonitor/SubViewport_UI/IncrementalUI"]
