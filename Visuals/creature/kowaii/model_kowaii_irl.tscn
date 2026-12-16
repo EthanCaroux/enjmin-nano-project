@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://dkgh33ubibuqi"]
+[gd_scene format=4 uid="uid://c4jh26eahdvve"]
 
 [ext_resource type="PackedScene" uid="uid://cm3fdk2bjbkgw" path="res://Visuals/creature/kowaii/NanoGroupe5-3DAsset-Mesh-KowaiiCreature_Export.glb" id="1_ocunv"]
 [ext_resource type="Material" uid="uid://ytgrmwkgxbl" path="res://Visuals/creature/kowaii/kawai_creature_material.tres" id="2_uf2j5"]

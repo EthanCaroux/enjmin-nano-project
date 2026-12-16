@@ -140,8 +140,9 @@ transform = Transform3D(-0.73296535, 0, 1.0125521, 0, 1.25, 0, -1.0125521, 0, -0
 
 [node name="IncrementalScene" parent="." unique_id=423854651 instance=ExtResource("10_pjxf3")]
 
+[node name="MonsterModelManager" parent="IncrementalScene" index="0" unique_id=662822867]
+monster_size_scale = Vector2(1, 1.5)
+
 [editable path="Interactables/GameMonitor"]
 [editable path="Interactables/GameMonitor/SubViewport_UI/IncrementalUI"]
 [editable path="IncrementalScene"]
-[editable path="IncrementalScene/MonsterModelManager/Model_Kawaii"]
-[editable path="IncrementalScene/MonsterModelManager/Model_Kowaii"]
