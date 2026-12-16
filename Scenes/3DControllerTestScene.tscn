@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://1ge5b3unth3l" path="res://Prefabs/Player/player_controller.tscn" id="1_vwlnn"]
 [ext_resource type="PackedScene" uid="uid://bb7nwq1e8gdt3" path="res://Visuals/Room/room.tscn" id="2_x6ycb"]
+[ext_resource type="PackedScene" uid="uid://ct3viwgluabi5" path="res://Prefabs/Interactables/interactable_tv.tscn" id="5_x6ycb"]
 [ext_resource type="Script" uid="uid://cjwq1q08p4x3o" path="res://Scripts/Audio/AudioAmbienceManager.gd" id="42_qmvrr"]
 [ext_resource type="PackedScene" uid="uid://bhm1vyse7tssm" path="res://Prefabs/Interactables/interactable_phone.tscn" id="43_hc2tt"]
 [ext_resource type="PackedScene" uid="uid://cb5ysswnwvgrv" path="res://Prefabs/Interactables/interactable_lightbulb.tscn" id="43_q6vl4"]
@@ -28,9 +29,10 @@ ssao_intensity = 6.75
 
 [node name="3dControllerTestScene" type="Node3D" unique_id=1045989738]
 
-[node name="PlayerController" parent="." unique_id=1863820526 node_paths=PackedStringArray("phone", "camera_positions", "camera_position_screen", "camera_position_screen_zoomed") instance=ExtResource("1_vwlnn")]
+[node name="PlayerController" parent="." unique_id=1863820526 node_paths=PackedStringArray("phone", "tv", "camera_positions", "camera_position_screen", "camera_position_screen_zoomed") instance=ExtResource("1_vwlnn")]
 transform = Transform3D(-0.70676345, -0.0077930368, 0.70740706, 0.08673978, 0.9914403, 0.09758289, -0.7021123, 0.13032836, -0.7000377, -0.60853356, 1.638221, 0.2652129)
 phone = NodePath("../Interactables/Phone")
+tv = NodePath("../Interactables/Television")
 camera_default_position = 2
 camera_positions = [NodePath("../CameraPositions/CamPosDoor"), NodePath("../CameraPositions/CamPosBed"), NodePath("../CameraPositions/CamPosDesk"), NodePath("../CameraPositions/CamPosBack")]
 camera_position_screen = NodePath("../CameraPositions/CamPosScreen")
@@ -93,6 +95,9 @@ transform = Transform3D(-0.858286, -0.024639398, -0.51257986, -0.086739786, 0.99
 
 [node name="Phone" parent="Interactables" unique_id=857944213 instance=ExtResource("43_hc2tt")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 1.126993, 1.0727794, -1.7589213)
+
+[node name="Television" parent="Interactables" unique_id=249373916 instance=ExtResource("5_x6ycb")]
+transform = Transform3D(-0.73296535, 0, 1.0125521, 0, 1.25, 0, -1.0125521, 0, -0.73296535, -2.6153874, 1.9912341, 1.19208)
 
 [node name="Lightbulb" parent="Interactables" unique_id=1541268085 instance=ExtResource("43_q6vl4")]
 

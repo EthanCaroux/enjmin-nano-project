@@ -16,6 +16,7 @@ signal tutorial_ended
 
 @export var playerHUD : PlayerHUD
 @export var phone : InteractableModelAndLight
+@export var tv : InteractableModelAndLight
 
 @export_category("Mouse")
 @export_range(25, 500, 5) var mouse_screen_border_size_sides : int  = 100
@@ -62,7 +63,6 @@ func _tutorial_mode() -> void:
 	# Signals the game monitor to be active
 	screen_mode_toggled_on.emit()
 
-	
 	get_tree().create_timer(1.0).timeout.connect(_end_tutorial_mode)
 
 func _end_tutorial_mode() -> void:
@@ -70,7 +70,8 @@ func _end_tutorial_mode() -> void:
 	current_camera_target = camera_position_screen
 	playerHUD.update_edges_available(false, false, true)
 	sound_unzoom.play()
-	phone.interact()
+	# phone.interact()
+	tv.interact()
 
 func _unhandled_input(event) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:

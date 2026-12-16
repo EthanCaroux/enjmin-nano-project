@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://bb7nwq1e8gdt3"]
 
-[ext_resource type="PackedScene" uid="uid://cleuaid31ndtm" path="res://Visuals/Room/Room.glb" id="1_e5ksg"]
+[ext_resource type="PackedScene" uid="uid://b338u2h2cebey" path="res://Visuals/Room/Room.glb" id="1_e5ksg"]
 [ext_resource type="Material" uid="uid://c5bc25nye4dph" path="res://Visuals/Room/bookshelf.material" id="2_7p1bv"]
 [ext_resource type="Texture2D" uid="uid://c50t2hunr5mwx" path="res://Visuals/Room/Room_NanoGroupe5-3DAsset-Background-Room-1_37.png" id="3_llr4t"]
 [ext_resource type="Texture2D" uid="uid://bhdc2dfyko1xa" path="res://Visuals/Room/Room_NanoGroupe5-3DAsset-Background-Room-1.1_Windows_Texture-Metallic-Map.png-NanoGroupe5-3DAsset-Background-Room-1.1_Windows_Texture-Roughness-Map.png" id="4_n7ewj"]
@@ -244,33 +244,36 @@ shadow_mesh = SubResource("ArrayMesh_itvm8")
 
 [node name="Room" unique_id=438415534 instance=ExtResource("1_e5ksg")]
 
-[node name="Cube_Cube_001" parent="Bookshelf_1" parent_id_path=PackedInt32Array(380464995) index="0" unique_id=1432778340]
+[node name="Cube_Cube_001" parent="Bookshelf_1" parent_id_path=PackedInt32Array(1409233404) index="0" unique_id=1601800762]
 mesh = SubResource("ArrayMesh_mjhla")
 
-[node name="Cube_118" parent="Cabinet_1" parent_id_path=PackedInt32Array(665950236) index="0" unique_id=1220499273]
+[node name="Cube_118" parent="Cabinet_1" parent_id_path=PackedInt32Array(1446596733) index="0" unique_id=820166865]
 transform = Transform3D(0.9469132, 0, 0.32148942, 0, 1, 0, -0.32148942, 0, 0.9469132, 0.11164355, 0, 0.35675898)
 mesh = SubResource("ArrayMesh_h5gli")
 
-[node name="Curtains" parent="." index="5" unique_id=1588400643]
+[node name="Curtains" parent="." index="5" unique_id=608353986]
 visible = false
 
-[node name="Light_1" parent="." index="8" unique_id=1097386416]
+[node name="Light_1" parent="." index="8" unique_id=98507147]
 visible = false
 
-[node name="Phone_001" parent="Phone" parent_id_path=PackedInt32Array(1756752155) index="0" unique_id=932341376]
+[node name="Phone_001" parent="Phone" parent_id_path=PackedInt32Array(1483094632) index="0" unique_id=837478836]
 visible = false
 
-[node name="Television_01_Television_01_0" parent="Sketchfab_model/045a3c797a74410a8a2ace7c13e1d6cb_fbx/RootNode/Television_01" parent_id_path=PackedInt32Array(594389996) index="0" unique_id=2045764335]
+[node name="Sketchfab_model" parent="." index="13" unique_id=1101515564]
+visible = false
+
+[node name="Television_01_Television_01_0" parent="Sketchfab_model/045a3c797a74410a8a2ace7c13e1d6cb_fbx/RootNode/Television_01" parent_id_path=PackedInt32Array(196107220) index="0" unique_id=1647045329]
 transform = Transform3D(1.0536599, -0.6631936, 0, 0.6631936, 1.0536599, 0, 0, 0, 1.245, -0.61647916, -0.32706854, -0.007336676)
 
-[node name="Cube_004" parent="Windows" parent_id_path=PackedInt32Array(565654686) index="2" unique_id=2108735546]
+[node name="Cube_004" parent="Windows" parent_id_path=PackedInt32Array(1562028045) index="2" unique_id=1994207973]
 mesh = SubResource("ArrayMesh_lsy6o")
 
-[node name="Cube_108" parent="Windows" parent_id_path=PackedInt32Array(565654686) index="3" unique_id=1806857019]
+[node name="Cube_108" parent="Windows" parent_id_path=PackedInt32Array(1562028045) index="3" unique_id=845576747]
 mesh = SubResource("ArrayMesh_0ki1u")
 
-[node name="PC" parent="Workstation" parent_id_path=PackedInt32Array(852699208) index="1" unique_id=1663326570]
+[node name="PC" parent="Workstation" parent_id_path=PackedInt32Array(1768245265) index="1" unique_id=236206918]
 visible = false
 
-[node name="PC Screen" parent="Workstation" parent_id_path=PackedInt32Array(852699208) index="2" unique_id=1478275395]
+[node name="PC Screen" parent="Workstation" parent_id_path=PackedInt32Array(1768245265) index="2" unique_id=383867527]
 visible = false
