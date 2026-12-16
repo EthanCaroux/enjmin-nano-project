@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://e80e22achvu"]
 
+[ext_resource type="Script" uid="uid://c71l7tvvglr00" path="res://Scripts/Prototype/TempLoseConditionUI.gd" id="1_smad3"]
 [ext_resource type="Texture2D" uid="uid://cfkkgy6jnqii8" path="res://Visuals/Incremental/Room/ParquetScene2D3D.png" id="4_wxdeo"]
 [ext_resource type="Texture2D" uid="uid://dtyn83p28v7xm" path="res://Visuals/Incremental/Room/PlafondScene2D3D.png" id="5_dtb4o"]
 [ext_resource type="Texture2D" uid="uid://baca5q7bagqta" path="res://Visuals/Incremental/Room/CotéGaucheDroiteScene2D3D.png" id="5_gujf1"]
@@ -65,6 +66,32 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("ViewportTexture_iql10")
+
+[node name="LoseScreen" type="Panel" parent="Node3D/Node3D/IncrementalUI" unique_id=1633490638 node_paths=PackedStringArray("LoseScreen")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 17.0
+offset_top = 3.0
+offset_right = 17.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_32wjl")
+script = ExtResource("1_smad3")
+LoseScreen = NodePath(".")
+
+[node name="Label" type="Label" parent="Node3D/Node3D/IncrementalUI/LoseScreen" unique_id=1716741359]
+layout_mode = 1
+offset_left = 573.0
+offset_top = 315.0
+offset_right = 1272.0
+offset_bottom = 750.0
+theme_override_font_sizes/font_size = 200
+text = "PERDU"
+horizontal_alignment = 1
 
 [node name="TimerDisplay" type="Label" parent="Node3D/Node3D/IncrementalUI" unique_id=1899610341 node_paths=PackedStringArray("label")]
 layout_mode = 0
