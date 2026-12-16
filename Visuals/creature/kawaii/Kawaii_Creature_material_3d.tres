@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dg348voxvrbit"]
+
+[ext_resource type="Texture2D" uid="uid://lkqymti8n4vg" path="res://Visuals/creature/kawaii/NanoGroup5-3DAsset-KawaiiCreature_Texture-Color-Map.png" id="1_s38gd"]
+
+[resource]
+albedo_texture = ExtResource("1_s38gd")

@@ -1,5 +1,20 @@
 [gd_scene format=3 uid="uid://dsjytarxmv3qn"]
 
 [ext_resource type="PackedScene" uid="uid://dpb2ec7h1sj00" path="res://Visuals/creature/kawaii/NanoGroupe5-Asset-Mesh-KawaiiCreature_v1.glb" id="1_htdf8"]
+[ext_resource type="Material" uid="uid://dg348voxvrbit" path="res://Visuals/creature/kawaii/Kawaii_Creature_material_3d.tres" id="2_1wwp7"]
 
-[node name="NanoGroupe5-Asset-Mesh-KawaiiCreature_v1" unique_id=2084637739 instance=ExtResource("1_htdf8")]
+[node name="NanoGroupe5-Asset-Mesh-KawaiiCreature_v1" unique_id=792469407 instance=ExtResource("1_htdf8")]
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1775580603) index="0" unique_id=886535964]
+bones/1/rotation = Quaternion(0.9751452, 2.641286e-08, -1.16246355e-07, -0.22156717)
+bones/4/position = Vector3(-0.51351357, 0.7506363, -0.5281579)
+bones/4/rotation = Quaternion(-0.65358657, 0.40366098, 0.08349871, 0.6347523)
+bones/5/position = Vector3(0.5102395, 0.75063634, -0.528158)
+bones/5/rotation = Quaternion(-0.51421493, -0.013557704, -0.41198352, 0.7521095)
+bones/6/rotation = Quaternion(0.933888, -0.22731099, 0.042475358, -0.2727247)
+bones/7/rotation = Quaternion(0.7379332, -0.075571544, 0.36617053, 0.56183875)
+bones/8/rotation = Quaternion(0.72552246, -0.029938169, 0.5944463, -0.34547725)
+bones/9/rotation = Quaternion(0.4234931, 0.08065052, 0.7140612, 0.5516029)
+
+[node name="Cube" parent="Armature/Skeleton3D" index="0" unique_id=1460291874]
+material_override = ExtResource("2_1wwp7")
