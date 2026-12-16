@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://c11egj43a6c8x" path="res://Scripts/UI/ShopUI.gd" id="1_w2r1n"]
 [ext_resource type="Texture2D" uid="uid://5tde6nc25a0t" path="res://Visuals/Shop/Shop_background.png" id="2_3duwf"]
 [ext_resource type="Texture2D" uid="uid://csdfiu7t8t8n6" path="res://Visuals/Shop/StatDisplay/Background.png" id="2_b6n7b"]
-[ext_resource type="Texture2D" uid="uid://bxff75e34uj5j" path="res://Visuals/Shop/Market/Fond jaune Market.png" id="2_f2pws"]
+[ext_resource type="Texture2D" uid="uid://bxff75e34uj5j" path="res://Visuals/Shop/Market/Market Panel/Fond jaune Market.png" id="2_f2pws"]
 [ext_resource type="Texture2D" uid="uid://4h6ix7ewven5" path="res://Visuals/Shop/StatDisplay/PanelKowaigotchi.png" id="3_ehe3h"]
-[ext_resource type="Texture2D" uid="uid://sojnd3o4dobp" path="res://Visuals/Shop/Market/MarketPanel.png" id="3_miy6b"]
-[ext_resource type="Texture2D" uid="uid://bkhmojl7f7gb1" path="res://Visuals/Shop/Market/RopeMArket.png" id="4_l27bl"]
+[ext_resource type="Texture2D" uid="uid://sojnd3o4dobp" path="res://Visuals/Shop/Market/Market Panel/MarketPanel.png" id="3_miy6b"]
+[ext_resource type="Texture2D" uid="uid://bkhmojl7f7gb1" path="res://Visuals/Shop/Market/Market Panel/RopeMArket.png" id="4_l27bl"]
 [ext_resource type="Texture2D" uid="uid://dm7dyunypdc7f" path="res://Visuals/Shop/StatDisplay/WoodPanel.png" id="4_mkhex"]
 [ext_resource type="Script" uid="uid://ckkf0u6bkhbd0" path="res://Scripts/UI/MonsterStatUI.gd" id="6_m0krc"]
 [ext_resource type="PackedScene" uid="uid://d3xvkdw532k5g" path="res://Prefabs/UI/Shop/tool_panel.tscn" id="6_miy6b"]
@@ -17,6 +17,7 @@
 [ext_resource type="FontFile" uid="uid://c5xkegqdb61lw" path="res://Visuals/Fonts/The Last Shuriken.ttf" id="9_bro3p"]
 [ext_resource type="Script" uid="uid://cqvp0iwdhvele" path="res://Scripts/UI/MoneyUI.gd" id="9_m0krc"]
 [ext_resource type="Texture2D" uid="uid://bclb2n1xpka12" path="res://Visuals/Shop/TamaDisplay/House.png" id="9_o146f"]
+[ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="18_svxdf"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mti6b"]
 texture = ExtResource("2_3duwf")
@@ -472,5 +473,14 @@ offset_top = 38.0
 offset_right = 245.0
 offset_bottom = 103.0
 text = "Back To Tama"
+
+[node name="ButtonAudio" type="Node3D" parent="ShopUI/TamaDisplay/Button" unique_id=978788764]
+script = ExtResource("18_svxdf")
+
+[node name="Click" type="FmodEventEmitter3D" parent="ShopUI/TamaDisplay/Button/ButtonAudio" unique_id=252967149]
+event_name = "event:/UI/Click"
+event_guid = "{885ba064-3015-4607-9aff-4bb606ea9c24}"
+
+[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=199663680]
 
 [connection signal="pressed" from="ShopUI/TamaDisplay/Button" to="." method="_on_back_button_pressed"]
