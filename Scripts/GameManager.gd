@@ -49,7 +49,8 @@ func _process(delta: float) -> void:
 	
 	rand_interact_timer -= delta
 	if rand_interact_timer <= 0:
-		interactables[RandomNumberGenerator.new().randi_range(0, interactables.size()-1)].interact()
+		var rand_int = RandomNumberGenerator.new().randi_range(0, interactables.size()-1)
+		interactables[rand_int].interact()
 		rand_interact_timer = trigger_random_interactable_cooldown
 
 func start_tutorial():

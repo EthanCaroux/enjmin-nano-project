@@ -199,7 +199,7 @@ model_inactive = NodePath("Model/Phone_Off")
 light_source = NodePath("PCLight")
 sound_on = NodePath("Sound_Start")
 sound_off = NodePath("Sound_Stop")
-can_only_be_disabled_once = true
+is_not_player_enableable = true
 
 [node name="Model" type="CollisionShape3D" parent="." unique_id=170893111]
 shape = SubResource("BoxShape3D_3r2g7")

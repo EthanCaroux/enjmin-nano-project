@@ -30,19 +30,19 @@ ssao_intensity = 6.75
 
 [sub_resource type="Compositor" id="Compositor_cs8a0"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_cm0q7"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_uk12x"]
 viewport_path = NodePath("SubViewport_UI")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_ic3u8"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_hqxbx"]
 viewport_path = NodePath("SubViewport_UI")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_08u6o"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ldin"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_cm0q7")
+albedo_texture = SubResource("ViewportTexture_uk12x")
 emission_enabled = true
-emission_texture = SubResource("ViewportTexture_ic3u8")
+emission_texture = SubResource("ViewportTexture_hqxbx")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_6iyem"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_7d3dq"]
 viewport_path = NodePath("../../../../IncrementalScene/SubViewportCamera")
 
 [node name="3dControllerTestScene" type="Node3D" unique_id=1045989738]
@@ -122,10 +122,10 @@ transform = Transform3D(-0.858286, -0.024639398, -0.51257986, -0.086739786, 0.99
 player_controller = NodePath("../../PlayerController")
 
 [node name="PCScreen" parent="Interactables/GameMonitor" index="2" unique_id=1769612645]
-material_override = SubResource("StandardMaterial3D_08u6o")
+material_override = SubResource("StandardMaterial3D_3ldin")
 
 [node name="BackgroundTexture" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI" parent_id_path=PackedInt32Array(841829914, 2127670864) index="0" unique_id=2081541051]
-texture = SubResource("ViewportTexture_6iyem")
+texture = SubResource("ViewportTexture_7d3dq")
 
 [node name="Phone" parent="Interactables" unique_id=857944213 instance=ExtResource("6_dmtsl")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 1.126993, 1.0727794, -1.7589213)
