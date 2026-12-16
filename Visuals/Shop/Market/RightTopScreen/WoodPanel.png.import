@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqaic74i1ay7t"
-path="res://.godot/imported/Panel.png-ba4c7e10e477b2ef0dce16aa09e2b03f.ctex"
+uid="uid://d26vuspitlekf"
+path="res://.godot/imported/WoodPanel.png-8acda4d12736178c341498a0757ebb0c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Visuals/Shop/Market/Panel.png"
-dest_files=["res://.godot/imported/Panel.png-ba4c7e10e477b2ef0dce16aa09e2b03f.ctex"]
+source_file="res://Visuals/Shop/Market/RightTopScreen/WoodPanel.png"
+dest_files=["res://.godot/imported/WoodPanel.png-8acda4d12736178c341498a0757ebb0c.ctex"]
 
 [params]
 
