@@ -3,6 +3,7 @@ extends Node
 
 @export var STAT_TO_DISPLAY : Monster.MonsterStatType
 @export var icon : TextureRect
+@export var gradient : Sprite2D
 
 var stat : MonsterStat
 
@@ -12,13 +13,14 @@ var last_int_value : int
 var blinking_timer = 0
 var in_warning : bool = false
 var in_danger : bool = false
-var warning_cooldown : float = 0.3
-var danger_cooldown : float = 0.1
+var warning_cooldown : float = 0.4
+var danger_cooldown : float = 0.15
 
 
 func _ready() -> void:
 	stat = IncrementalGameManager.monster.get_stat_by_type(STAT_TO_DISPLAY)
 	IncrementalGameManager.on_tick.connect(_tick)
+	
 	
 func _tick(delta : float) -> void:
 	var int_value : int = stat.current_value
@@ -49,5 +51,4 @@ func _process(delta : float) -> void :
 				else :
 					blinking_timer = warning_cooldown
 		else : 
-			icon.visible = true
-			
+			icon.visible = false
