@@ -81,6 +81,7 @@ func _process(delta: float) -> void:
 	lightbulb_blink_timer -= delta
 	if lightbulb_blink_timer <= 0:
 		lightbulb_interactable.blink()
+		lightbulb_blink_timer = trigger_lightbulb_blink
 
 func start_tutorial():
 	is_in_tutorial = true
