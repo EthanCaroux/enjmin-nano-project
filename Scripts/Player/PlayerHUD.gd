@@ -25,12 +25,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			get_tree().quit()
 
 func toggle_fullscreen() -> void:
-	var mode := DisplayServer.window_get_mode()
-	var is_fullscreen := mode in [
-		DisplayServer.WINDOW_MODE_FULLSCREEN,
-		DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
-	]
-	DisplayServer.window_set_mode(
-		DisplayServer.WINDOW_MODE_WINDOWED if is_fullscreen
-		else DisplayServer.WINDOW_MODE_FULLSCREEN
-	)
+	var window := get_window()
+
+	if window.mode in [Window.MODE_FULLSCREEN, Window.MODE_EXCLUSIVE_FULLSCREEN]:
+		window.mode = Window.MODE_WINDOWED
+		window.size = Vector2i(1600, 900)
+		window.move_to_center()
+	else:
+		window.mode = Window.MODE_FULLSCREEN
