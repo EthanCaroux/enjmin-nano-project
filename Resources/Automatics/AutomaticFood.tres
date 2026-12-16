@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AutomaticFood" format=3 uid="uid://6e34yn082l3r"]
+
+[ext_resource type="Script" uid="uid://ld3ixssmf3pf" path="res://Scripts/Incremental/Automation/AutomaticFood.gd" id="1_72r7a"]
+[ext_resource type="Texture2D" uid="uid://d0360gqf5ty3w" path="res://Visuals/Incremental/Room/Food/1DistributeurD0.png" id="1_k68ph"]
+
+[resource]
+script = ExtResource("1_72r7a")
+NAME = "AutomaticFood"
+COST = 20
+SHOP_IMAGE = ExtResource("1_k68ph")
+SCENE_SPRITE_FULL = ExtResource("1_k68ph")
+metadata/_custom_type_script = "uid://ld3ixssmf3pf"

@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bsu2ly8pchkd3" path="res://Scripts/UI/DebugUI.gd" id="2_d7lyn"]
 [ext_resource type="Script" uid="uid://ypoxunfxau08" path="res://Scripts/UI/Tools/LightToolButtonUI.gd" id="3_k1raw"]
 [ext_resource type="PackedScene" uid="uid://d0y0n1ou1gbcp" path="res://Prefabs/UI/Elements/health_stat_indicators_ui.tscn" id="4_qd11g"]
-[ext_resource type="PackedScene" uid="uid://cgrch2yafavjp" path="res://Prefabs/UI/Elements/Shop.tscn" id="5_fbt1k"]
+[ext_resource type="PackedScene" uid="uid://cgrch2yafavjp" path="res://Prefabs/UI/Shop/Shop.tscn" id="5_fbt1k"]
 [ext_resource type="Script" uid="uid://cqvp0iwdhvele" path="res://Scripts/UI/MoneyUI.gd" id="6_rm56d"]
 [ext_resource type="Script" uid="uid://d4any1y1a1bel" path="res://Scripts/UI/Tools/FoodToolButtonUI.gd" id="7_07ypc"]
 [ext_resource type="PackedScene" uid="uid://bypvjwsyd8k7d" path="res://Prefabs/tool_cooldown_bar.tscn" id="8_7apnn"]

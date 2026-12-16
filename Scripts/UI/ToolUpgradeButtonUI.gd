@@ -4,14 +4,21 @@ extends Node
 var current_tool : Tool
 @export var STAT_TO_DISPLAY : Monster.MonsterStatType
 
-@export_group("Display")
+@export_group("Display Tool")
 @export var statLabel : Label
 @export var upgradeLabel : Label
 @export var currentToolImage : TextureRect
+
+@export_group("Display Automatic")
+@export var automatic : Automatic
 @export var upgradeImage : TextureRect
+@export var automateCostLabel : Label
 @export var automateImage : TextureRect
 
 func _ready() -> void:
+	upgradeImage.texture = automatic.SHOP_IMAGE
+	automateCostLabel.text = str(automatic.COST)
+	automateImage.visible = false
 	update_tool(STAT_TO_DISPLAY)
 	ToolManager.on_tool_changed.connect(update_tool)
 
@@ -23,11 +30,17 @@ func update_tool(toolType : Monster.MonsterStatType) -> void:
 			upgradeLabel.text = "MAX LVL"
 			
 			currentToolImage.texture = current_tool.TOOL_IMAGE
-			upgradeImage.texture = null
+
 			if(current_tool.TOOL_UPGRADE):
 				upgradeLabel.text = "%d" % current_tool.UPGRADE_COST
-				upgradeImage.texture = current_tool.TOOL_UPGRADE.TOOL_IMAGE
 
 func upgrade_tool() -> void :
 	if(current_tool):
 		ToolManager.try_upgrade_tool(STAT_TO_DISPLAY)
+
+func pressed_automatic() -> void:
+	automatic.try_buy()
+	if(automatic.activated):
+		automateCostLabel.text = ""
+		upgradeImage.texture = automatic.BOUGHT_SHOP_IMAGE
+		automateImage.visible = true

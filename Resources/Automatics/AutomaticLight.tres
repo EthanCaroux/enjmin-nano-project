@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AutomaticLight" format=3 uid="uid://fjtnxue7t5mu"]
+
+[ext_resource type="Texture2D" uid="uid://clejoxj4m1qwy" path="res://Visuals/Incremental/Room/Sleep/3LampAuto.png" id="1_6sgxp"]
+[ext_resource type="Texture2D" uid="uid://bthbi13oytm88" path="res://Visuals/Incremental/Room/Sleep/spentLamp.png" id="1_31a4e"]
+[ext_resource type="Script" uid="uid://u41hlybrmrw0" path="res://Scripts/Incremental/Automation/AutomaticLight.gd" id="1_x7mbs"]
+
+[resource]
+script = ExtResource("1_x7mbs")
+TURN_ON_THRESHOLD = 90
+TURN_OFF_THRESHOLD = 10
+NAME = "LightAuto"
+COST = 10
+SHOP_IMAGE = ExtResource("1_6sgxp")
+BOUGHT_SHOP_IMAGE = ExtResource("1_31a4e")
+SCENE_SPRITE_FULL = ExtResource("1_6sgxp")
+metadata/_custom_type_script = "uid://u41hlybrmrw0"
