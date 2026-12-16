@@ -129,9 +129,9 @@ light_energy = 0.05
 light_size = 0.5
 
 [node name="Sound_On" type="FmodEventEmitter3D" parent="." unique_id=1532459004]
-event_name = "event:/EVENTS/Curtains_On"
-event_guid = "{14c09b83-62ef-43f9-8be2-ba02eb7fdd61}"
+event_name = "event:/EVENTS/Window_Open"
+event_guid = "{530c3d2c-52bb-4030-b4c0-f0082471772a}"
 
 [node name="Sound_Off" type="FmodEventEmitter3D" parent="." unique_id=463287441]
-event_name = "event:/EVENTS/Curtains_Off"
-event_guid = "{05c0f8f5-f57f-420d-b427-e173c778cccf}"
+event_name = "event:/EVENTS/Window_Close"
+event_guid = "{ed5290a6-51d1-4586-8f5c-352879fb51ab}"

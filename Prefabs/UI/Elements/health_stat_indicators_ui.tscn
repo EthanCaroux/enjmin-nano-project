@@ -36,7 +36,7 @@ offset_right = 719.0
 offset_bottom = 335.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_mti6b")
 
-[node name="FunIcon" type="TextureProgressBar" parent="NeedsPanel" unique_id=1354874952]
+[node name="FunIcon" type="TextureProgressBar" parent="NeedsPanel" unique_id=1354874952 node_paths=PackedStringArray("sound")]
 z_index = 3
 layout_mode = 0
 offset_left = 17.0
@@ -58,8 +58,9 @@ STAT_TO_DISPLAY = 2
 normal_color = Color(0.41960785, 0.78431374, 0.3137255, 1)
 warning_color = Color(1, 0.5529412, 0.2901961, 1)
 danger_color = Color(1, 0.2784314, 0.28627452, 1)
+sound = NodePath("../PlaySound")
 
-[node name="CleanIcon" type="TextureProgressBar" parent="NeedsPanel" unique_id=1343688770]
+[node name="CleanIcon" type="TextureProgressBar" parent="NeedsPanel" unique_id=1343688770 node_paths=PackedStringArray("sound")]
 z_index = 2
 layout_mode = 0
 offset_left = 181.0
@@ -81,8 +82,9 @@ STAT_TO_DISPLAY = 1
 normal_color = Color(0.41960785, 0.78431374, 0.3137255, 1)
 warning_color = Color(1, 0.5529412, 0.2901961, 1)
 danger_color = Color(1, 0.2784314, 0.28627452, 1)
+sound = NodePath("../CleanSound")
 
-[node name="FoodIcon" type="TextureProgressBar" parent="NeedsPanel" unique_id=778324754]
+[node name="FoodIcon" type="TextureProgressBar" parent="NeedsPanel" unique_id=778324754 node_paths=PackedStringArray("sound")]
 z_index = 2
 layout_mode = 0
 offset_left = 351.0
@@ -103,14 +105,15 @@ script = ExtResource("4_ns4od")
 normal_color = Color(0.41960785, 0.78431374, 0.3137255, 1)
 warning_color = Color(1, 0.5529412, 0.2901961, 1)
 danger_color = Color(1, 0.2784314, 0.28627452, 1)
+sound = NodePath("../FoodSound")
 
-[node name="SleepIcon" type="TextureProgressBar" parent="NeedsPanel" unique_id=1463567083]
+[node name="SleepIcon" type="TextureProgressBar" parent="NeedsPanel" unique_id=1463567083 node_paths=PackedStringArray("sound")]
 z_index = 3
 layout_mode = 0
 offset_left = 517.0
-offset_top = 108.0
+offset_top = 106.999985
 offset_right = 1029.0
-offset_bottom = 620.0
+offset_bottom = 619.0
 scale = Vector2(0.375, 0.375)
 step = 0.0
 value = 50.0
@@ -126,3 +129,20 @@ STAT_TO_DISPLAY = 3
 normal_color = Color(0.41960785, 0.78431374, 0.3137255, 1)
 warning_color = Color(1, 0.5529412, 0.2901961, 1)
 danger_color = Color(1, 0.2784314, 0.28627452, 1)
+sound = NodePath("../SleepSound")
+
+[node name="CleanSound" type="FmodEventEmitter3D" parent="NeedsPanel" unique_id=1661309372]
+event_name = "event:/UI/Minigame/Need/NeedClean"
+event_guid = "{10b0e790-5c77-4497-bd95-58a0baf14188}"
+
+[node name="FoodSound" type="FmodEventEmitter3D" parent="NeedsPanel" unique_id=1606653778]
+event_name = "event:/UI/Minigame/Need/NeedFood"
+event_guid = "{d445973e-eea6-4412-b87c-94b9f414efce}"
+
+[node name="PlaySound" type="FmodEventEmitter3D" parent="NeedsPanel" unique_id=1475665464]
+event_name = "event:/UI/Minigame/Need/NeedPlay"
+event_guid = "{a969795f-cbd4-4682-b19a-2222e4fa37b1}"
+
+[node name="SleepSound" type="FmodEventEmitter3D" parent="NeedsPanel" unique_id=674286797]
+event_name = "event:/UI/Minigame/Need/NeedSleep"
+event_guid = "{91085535-0f1d-4858-ba29-69363b6ac3d9}"

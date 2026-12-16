@@ -130,6 +130,10 @@ material_override = SubResource("StandardMaterial3D_3ldin")
 [node name="BackgroundTexture" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI" parent_id_path=PackedInt32Array(841829914, 2127670864) index="0" unique_id=2081541051]
 texture = SubResource("ViewportTexture_7d3dq")
 
+[node name="Lose" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/LoseScreen" parent_id_path=PackedInt32Array(841829914, 2127670864, 1036213171) index="1" unique_id=721093596]
+event_name = ""
+event_guid = "{00000000-0000-0000-0000-000000000000}"
+
 [node name="Phone" parent="Interactables" unique_id=857944213 instance=ExtResource("6_dmtsl")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 1.126993, 1.0727794, -1.7589213)
 
