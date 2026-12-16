@@ -12,22 +12,26 @@ var tick_timer : float
 @export_category("Timers")
 @export var tutorial_duration : float = 60
 @export var audio_ambience_intensity_increase_cooldown : float = 60
-@export var trigger_random_interactable_cooldown : float = 45
+@export var trigger_random_interactable_cooldown : float = 46
+@export var trigger_lightbulb_blink : float = 13
 var is_in_tutorial : bool
 var ambience_intensity_timer
 var rand_interact_timer
+var lightbulb_blink_timer
 
 @export_category("References")
 @export var player_controller : PlayerController
 @export var audio_ambience_manager : AudioAmbienceManager
 @export var interactables : Array[Interactable]
 @export var phone_interactable : InteractableModelAndLight
+@export var lightbulb_interactable : InteractableLightbulb
 
 func _ready() -> void:
 	IncrementalGameManager.setup(tick_cooldown)
 	tick_timer = tick_cooldown
 	ambience_intensity_timer = audio_ambience_intensity_increase_cooldown
 	rand_interact_timer = trigger_random_interactable_cooldown
+	lightbulb_blink_timer = trigger_lightbulb_blink
 	
 	# Start tutorial with a short delay for setup
 	get_tree().create_timer(0.1).timeout.connect(start_tutorial)
@@ -56,6 +60,10 @@ func _process(delta: float) -> void:
 		var rand_int = RandomNumberGenerator.new().randi_range(0, interactables.size()-1)
 		interactables[rand_int].interact()
 		rand_interact_timer = trigger_random_interactable_cooldown
+	
+	lightbulb_blink_timer -= delta
+	if lightbulb_blink_timer <= 0:
+		lightbulb_interactable.blink()
 
 func start_tutorial():
 	is_in_tutorial = true
