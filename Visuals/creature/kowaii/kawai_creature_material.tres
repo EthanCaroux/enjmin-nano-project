@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ytgrmwkgxbl"]
+
+[ext_resource type="Texture2D" uid="uid://o24rpxt5y1r4" path="res://Visuals/creature/kowaii/NanoGroupe5-3DAsset-KowaiiCreature_Texture-Color-Map.png" id="1_4n4ia"]
+[ext_resource type="Texture2D" uid="uid://cmlh2cpuo5f8o" path="res://Visuals/creature/kowaii/NanoGroupe5-3DAsset-KowaiiCreature_Texture-AmbientOcclusion-Map.png" id="2_27bf3"]
+[ext_resource type="Texture2D" uid="uid://bgnc8gbgclj4w" path="res://Visuals/creature/kowaii/NanoGroupe5-3DAsset-KowaiiCreature_Texture-Normal-Map.png" id="3_ak52c"]
+[ext_resource type="Texture2D" uid="uid://mcbgf2p1m1ib" path="res://Visuals/creature/kowaii/NanoGroupe5-3DAsset-KowaiiCreature_Texture-Roughness-Map.png" id="4_psj7x"]
+
+[resource]
+albedo_texture = ExtResource("1_4n4ia")
+roughness = 0.73
+roughness_texture = ExtResource("4_psj7x")
+normal_enabled = true
+normal_texture = ExtResource("3_ak52c")
+clearcoat = 0.0
+clearcoat_roughness = 0.0
+ao_enabled = true
+ao_light_affect = 0.64
+ao_texture = ExtResource("2_27bf3")
