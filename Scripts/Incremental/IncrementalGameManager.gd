@@ -5,6 +5,7 @@ extends Node
 #Signals
 signal on_process(delta : float)
 signal on_tick(delta : float)
+signal on_new_item(stat : Monster.MonsterStatType)
 
 var money : float = 0
 @export var monster : Monster
@@ -14,7 +15,7 @@ var tick_timer : float
 var tick_cooldown : float = 1
 
 # Items
-var StationaryItems : Array[StationaryBuffItem]
+var StationaryItems : Array[Automatic]
 
 func _ready() -> void:
 	if(FollowsGameManager) :
@@ -46,6 +47,7 @@ func gain_money(value : float) -> void :
 	money += value
 	money = maxf(money, 0)
 			
-func add_stationary_item(item : StationaryBuffItem) -> void:
+func add_stationary_item(item : Automatic) -> void:
 	StationaryItems.append(item)
 	item.start()
+	on_new_item.emit(item)
