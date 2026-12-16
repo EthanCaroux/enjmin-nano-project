@@ -115,6 +115,7 @@ text = "SHOP"
 
 [node name="Shop" parent="Node3D/Node3D/IncrementalUI" unique_id=1857711841 instance=ExtResource("17_iql10")]
 visible = false
+top_level = true
 layout_mode = 1
 offset_top = 6.0
 offset_right = -40.0
