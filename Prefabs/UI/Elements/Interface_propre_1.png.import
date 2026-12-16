@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c68dj1y8htrmo"
-path="res://.godot/imported/Interface_propre_1.png-14da9ba5e058652e7e99f74b5334900b.ctex"
+path="res://.godot/imported/Interface_propre_1.png-56faa423bd564f6609d7480055342641.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Prefabs/UI/Interface_propre_1.png"
-dest_files=["res://.godot/imported/Interface_propre_1.png-14da9ba5e058652e7e99f74b5334900b.ctex"]
+source_file="res://Prefabs/UI/Elements/Interface_propre_1.png"
+dest_files=["res://.godot/imported/Interface_propre_1.png-56faa423bd564f6609d7480055342641.ctex"]
 
 [params]
 

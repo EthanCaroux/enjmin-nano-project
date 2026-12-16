@@ -1,7 +1,10 @@
 [gd_scene format=4 uid="uid://dler3a6byw3ly"]
 
 [ext_resource type="Script" uid="uid://d0peag61nnbey" path="res://Scripts/Interactions/InteractableGameMonitor.gd" id="1_4abhl"]
+[ext_resource type="Texture2D" uid="uid://bobk87d1yr2a5" path="res://Visuals/Cursors/Souris.png" id="2_xrjic"]
+[ext_resource type="Texture2D" uid="uid://b0tknn5f6cu2x" path="res://Visuals/Cursors/Doigt.png" id="3_cc0gy"]
 [ext_resource type="Shader" uid="uid://ycv2rb4exlth" path="res://Scripts/outline.gdshader" id="4_6158j"]
+[ext_resource type="PackedScene" uid="uid://d0avpsba4d67h" path="res://Prefabs/UI/IncrementalUI.tscn" id="5_cc0gy"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_flw0w"]
 size = Vector3(1, 0.755, 0.25)
@@ -220,20 +223,47 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_7vnpi")
 
-[node name="GameMonitor" type="StaticBody3D" unique_id=841829914 node_paths=PackedStringArray("model_outline", "model_normal")]
+[sub_resource type="ViewportTexture" id="ViewportTexture_i873h"]
+viewport_path = NodePath("SubViewport_UI")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_g31ig"]
+viewport_path = NodePath("SubViewport_UI")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_821wt"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_i873h")
+emission_enabled = true
+emission_texture = SubResource("ViewportTexture_g31ig")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3uc41"]
+size = Vector2(0.725, 0.375)
+orientation = 2
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_cc0gy"]
+viewport_path = NodePath("Node3D/Node3D/SubViewport")
+
+[node name="GameMonitor" type="StaticBody3D" unique_id=841829914 node_paths=PackedStringArray("sub_viewport", "model_outline", "model_normal", "screen_quad", "fake_cursor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65411055, 1.2093488, -2.1284642)
 script = ExtResource("1_4abhl")
+sub_viewport = NodePath("SubViewport_UI")
 model_outline = NodePath("Model/Monitor_Outline")
 model_normal = NodePath("Model/Monitor_Normal")
+screen_quad = NodePath("PCScreen")
+fake_cursor = NodePath("SubViewport_UI/IncrementalUI/CanvasLayer/FakeCursor")
+cursor_arrow = ExtResource("2_xrjic")
+cursor_hand = ExtResource("3_cc0gy")
 active = true
 
 [node name="Model" type="CollisionShape3D" parent="." unique_id=1933559871]
 shape = SubResource("BoxShape3D_flw0w")
 
 [node name="Monitor_Outline" type="MeshInstance3D" parent="Model" unique_id=1351438108]
+transform = Transform3D(0.98768836, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98768836, 0, 0, 0)
 mesh = SubResource("ArrayMesh_uxlxp")
 
 [node name="Monitor_Normal" type="MeshInstance3D" parent="Model" unique_id=722954948]
+transform = Transform3D(0.98768836, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98768836, 0, 0, 0)
+visible = false
 mesh = SubResource("ArrayMesh_5nbja")
 
 [node name="PCLight" type="AreaLight3D" parent="." unique_id=1402536990]
@@ -241,3 +271,18 @@ transform = Transform3D(-0.99111855, -0.048476987, -0.123830944, -0.04979121, 0.
 light_color = Color(0.05194713, 0.49569297, 0.60934454, 1)
 light_energy = 0.5
 area_size = Vector2(0.73, 0.42)
+
+[node name="PCScreen" type="MeshInstance3D" parent="." unique_id=1769612645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13988769, 0.03496313)
+material_override = SubResource("StandardMaterial3D_821wt")
+mesh = SubResource("PlaneMesh_3uc41")
+
+[node name="SubViewport_UI" type="SubViewport" parent="." unique_id=1048718435]
+size = Vector2i(1920, 1080)
+
+[node name="IncrementalUI" parent="SubViewport_UI" unique_id=2127670864 instance=ExtResource("5_cc0gy")]
+
+[node name="BackgroundTexture" parent="SubViewport_UI/IncrementalUI" index="0" unique_id=2081541051]
+texture = SubResource("ViewportTexture_cc0gy")
+
+[editable path="SubViewport_UI/IncrementalUI"]
