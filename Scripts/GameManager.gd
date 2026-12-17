@@ -10,7 +10,10 @@ var tick_timer : float
 
 var pause_timers : bool
 
+var time_passed : float
+
 @export_category("Timers")
+@export var time_true_ending : float = 300
 @export var tutorial_duration : float = 60
 @export var trigger_random_interactable_cooldown : float = 46
 @export var trigger_lightbulb_blink : float = 13
@@ -34,6 +37,7 @@ enum EndingTypes {
 	BadKowaii,
 	Good
 }
+var has_ended : bool
 
 func _ready() -> void:
 	IncrementalGameManager.setup(tick_cooldown)
@@ -44,11 +48,15 @@ func _ready() -> void:
 	
 	# Start tutorial with a short delay for setup
 	get_tree().create_timer(0.1).timeout.connect(start_tutorial)
-
+	
 func _process(delta: float) -> void:
+	time_passed += delta
+	if time_passed > time_true_ending:
+		_game_end(EndingTypes.Good)
+	
 	# Check for death
 	if IncrementalGameManager.monster.get_stat_by_type(Monster.MonsterStatType.SATISFACTION).current_value <= 0.5:
-		game_end_auto()
+		game_end()
 	
 	if pause_timers:
 		return
@@ -88,22 +96,25 @@ func end_tutorial():
 	phone_interactable.interact()
 	AudioAmbienceManager.set_mode(AudioAmbienceManager.AmbienceMode.Kawaii)
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_1:
-			game_end(EndingTypes.BadKawaii)
-		elif event.keycode == KEY_2:
-			game_end(EndingTypes.BadKowaii)
-		elif event.keycode == KEY_3:
-			game_end(EndingTypes.Good)
+#func _unhandled_input(event: InputEvent) -> void:
+	#if event is InputEventKey and event.pressed and not event.echo:
+		#if event.keycode == KEY_1:
+			#game_end(EndingTypes.BadKawaii)
+		#elif event.keycode == KEY_2:
+			#game_end(EndingTypes.BadKowaii)
+		#elif event.keycode == KEY_3:
+			#game_end(EndingTypes.Good)
 
-func game_end_auto():
+func game_end():
 	if monster_model.monster_is_kawaii():
-		game_end(EndingTypes.BadKawaii)
+		_game_end(EndingTypes.BadKawaii)
 	else:
-		game_end(EndingTypes.BadKowaii)
+		_game_end(EndingTypes.BadKowaii)
 
-func game_end(ending: EndingTypes) -> void:
+func _game_end(ending: EndingTypes) -> void:
+	if pause_timers:
+		return
+	
 	pause_timers = true
 	current_ending = ending
 	match ending:

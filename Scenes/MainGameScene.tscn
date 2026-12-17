@@ -8,9 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://ct3viwgluabi5" path="res://Prefabs/Interactables/interactable_tv.tscn" id="7_csd4b"]
 [ext_resource type="PackedScene" uid="uid://cb5ysswnwvgrv" path="res://Prefabs/Interactables/interactable_lightbulb.tscn" id="8_4mvcx"]
 [ext_resource type="PackedScene" uid="uid://512ngblv4hmj" path="res://Prefabs/Interactables/interactable_curtains.tscn" id="9_2norl"]
-[ext_resource type="Script" uid="uid://dmcmqd1cubbfs" path="res://Scripts/TrueEndScreen.gd" id="10_7d3dq"]
+[ext_resource type="Script" uid="uid://dmcmqd1cubbfs" path="res://Scripts/UI/Screens/TrueEndScreen.gd" id="10_7d3dq"]
 [ext_resource type="PackedScene" uid="uid://e80e22achvu" path="res://Scenes/Testing/IncrementalScene.tscn" id="10_pjxf3"]
-[ext_resource type="Script" uid="uid://cttm7hult83m1" path="res://Scripts/UI/Menus/GameEndMenu.gd" id="11_hqxbx"]
 [ext_resource type="Material" uid="uid://ytgrmwkgxbl" path="res://Visuals/creature/kowaii/kawai_creature_material.tres" id="11_yg1ar"]
 [ext_resource type="Material" uid="uid://d1sbu8kj4f1i8" path="res://Visuals/creature/kowaii/kowaii_creature_material_alt.tres" id="12_dmtsl"]
 
@@ -1315,6 +1314,7 @@ camera_position_ending = NodePath("../CameraPositions/CamPosTrueEnding")
 
 [node name="GameManager" type="Node" parent="." unique_id=990633746 node_paths=PackedStringArray("player_controller", "monster_model", "interactables", "phone_interactable", "lightbulb_interactable", "true_end_screen")]
 script = ExtResource("1_uk12x")
+tutorial_duration = 30.0
 player_controller = NodePath("../PlayerController")
 monster_model = NodePath("../IncrementalScene/MonsterModelManager")
 interactables = [NodePath("../Interactables/Television"), NodePath("../Interactables/Curtains"), NodePath("../Interactables/Lightbulb")]
@@ -1403,6 +1403,7 @@ label = NodePath("GameEndUI/Label")
 restart_button = NodePath("GameEndUI/Button_TryAgain")
 quit_button = NodePath("GameEndUI/Button_Quit")
 model_anim = NodePath("Model_Kowaii_Irl/AnimationPlayer")
+chars_per_second = 50.0
 
 [node name="Model_Kowaii_Irl" type="Node3D" parent="TrueEndingScene" unique_id=1304018338]
 transform = Transform3D(0.17096363, 0, -0.11312136, 0, 0.205, 0, 0.11312136, 0, 0.17096363, -1.6131097, 0, 0.16329563)
@@ -1750,16 +1751,13 @@ skeleton = NodePath("..")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="TrueEndingScene/Model_Kowaii_Irl" unique_id=1502722466]
 libraries/ = SubResource("AnimationLibrary_5w4po")
 
-[node name="GameEndUI" type="Control" parent="TrueEndingScene" unique_id=1411148025 node_paths=PackedStringArray("restart_button", "quit_button")]
+[node name="GameEndUI" type="Control" parent="TrueEndingScene" unique_id=1411148025]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("11_hqxbx")
-restart_button = NodePath("Button_TryAgain")
-quit_button = NodePath("Button_Quit")
 
 [node name="Button_TryAgain" type="Button" parent="TrueEndingScene/GameEndUI" unique_id=1479955219]
 layout_mode = 1
