@@ -40,6 +40,9 @@ var satisfaction_decay : float
 
 @export_group("Transformation")
 @export var growth_value_to_transform : float
+@export var TRANSFORMATION_TEXT : String = "Wow je me transforme"
+@export var TRANSFORMATION_TEXT_TIME : float = 4.0
+
 var has_transformed : bool
 var ready_to_transform : bool
 
@@ -86,6 +89,7 @@ func _process(delta : float) -> void:
 	
 	if(ready_to_transform and IncrementalGameManager.shop_is_up and !has_transformed):
 		on_transformation.emit()
+		BannerManager.display_on_banner(TRANSFORMATION_TEXT,TRANSFORMATION_TEXT_TIME)
 		has_transformed = true
 
 #stats decay increases as growth increases
