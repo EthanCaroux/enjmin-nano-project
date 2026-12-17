@@ -17,6 +17,8 @@ var tick_cooldown : float = 1
 # Items
 var StationaryItems : Array[Automatic]
 
+var shop_is_up : bool
+
 func _ready() -> void:
 	if(FollowsGameManager) :
 		return
