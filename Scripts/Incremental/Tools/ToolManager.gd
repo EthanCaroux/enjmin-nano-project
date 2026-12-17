@@ -37,7 +37,6 @@ func try_interact_with(type : Monster.MonsterStatType) -> void:
 				foodTool.start_cooldown()
 	if(type == Monster.MonsterStatType.FUN):
 		if(lightTool.onOff):
-			foodTool.reset()
 			funTool.click_fun()
 	if(type == Monster.MonsterStatType.CLEANLINESS):
 		if(!cleanTool.bowl_filled):
