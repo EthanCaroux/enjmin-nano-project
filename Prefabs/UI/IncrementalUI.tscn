@@ -34,6 +34,18 @@ modulate_color = Color(1, 1, 0, 1)
 texture = ExtResource("6_qd11g")
 modulate_color = Color(1, 1, 0.57254905, 1)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rm56d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_07ypc"]
+bg_color = Color(0.66, 0.53900003, 0, 0.6666667)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rm56d"]
+bg_color = Color(1, 0.81666666, 0, 0.6666667)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d6rsd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_07ypc"]
+
 [sub_resource type="LabelSettings" id="LabelSettings_3uc41"]
 font = ExtResource("5_k1raw")
 font_size = 100
@@ -165,8 +177,7 @@ visible = false
 top_level = true
 layout_mode = 1
 offset_top = 6.0
-offset_right = -40.0
-offset_bottom = -33.0
+offset_bottom = 6.0
 
 [node name="General Stats" type="Control" parent="Game" unique_id=868983850]
 anchors_preset = 0
@@ -217,17 +228,20 @@ offset_bottom = 18.0
 
 [node name="FoodButton" type="Button" parent="Game/ActionButtons" unique_id=995018208 node_paths=PackedStringArray("cooldown_bar", "button")]
 layout_mode = 0
-offset_left = 622.0
-offset_top = 942.0
-offset_right = 820.0
-offset_bottom = 1066.0
+offset_left = 649.0
+offset_top = 930.0
+offset_right = 847.0
+offset_bottom = 1054.0
 theme_override_font_sizes/font_size = 40
-text = "Food"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rm56d")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_07ypc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rm56d")
 script = ExtResource("7_07ypc")
 cooldown_bar = NodePath("ToolCooldownBar")
 button = NodePath(".")
 
 [node name="ToolCooldownBar" parent="Game/ActionButtons/FoodButton" unique_id=1292087603 instance=ExtResource("8_7apnn")]
+visible = false
 layout_mode = 0
 
 [node name="ButtonAudio" type="Node3D" parent="Game/ActionButtons/FoodButton" unique_id=304962901]
@@ -239,12 +253,15 @@ event_guid = "{eb9f4c4a-1a58-4e5a-b105-652f4fca4d2c}"
 
 [node name="FunButton" type="Button" parent="Game/ActionButtons" unique_id=935217562 node_paths=PackedStringArray("button")]
 layout_mode = 0
-offset_left = 1078.0
-offset_top = 935.0
-offset_right = 1276.0
-offset_bottom = 1059.0
-theme_override_font_sizes/font_size = 40
-text = "Fun
+offset_left = 1069.0
+offset_top = 897.0
+offset_right = 1265.9734
+offset_bottom = 1084.0
+theme_override_font_sizes/font_size = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_d6rsd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_07ypc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rm56d")
+text = "
 "
 script = ExtResource("11_m2v8r")
 button = NodePath(".")
@@ -256,17 +273,16 @@ script = ExtResource("9_3ykr2")
 event_name = "event:/UI/Minigame/Play"
 event_guid = "{946df4a3-3138-442d-a53f-27d91dc534b3}"
 
-[node name="ToolCooldownBar" parent="Game/ActionButtons/FunButton" unique_id=405586768 instance=ExtResource("8_7apnn")]
-layout_mode = 0
-
 [node name="RestButton" type="Button" parent="Game/ActionButtons" unique_id=1165750099]
 layout_mode = 0
 offset_left = 871.0
-offset_top = 68.0
+offset_top = 25.0
 offset_right = 1069.0
-offset_bottom = 192.0
+offset_bottom = 224.0
 theme_override_font_sizes/font_size = 40
-text = "Rest"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_07ypc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_07ypc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rm56d")
 
 [node name="ButtonAudio" type="Node3D" parent="Game/ActionButtons/RestButton" unique_id=128242326]
 script = ExtResource("9_3ykr2")

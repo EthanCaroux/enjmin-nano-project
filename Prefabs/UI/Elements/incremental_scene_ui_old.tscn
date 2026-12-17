@@ -273,7 +273,7 @@ event_guid = "{2967376b-6915-4b52-aef2-984bb6538ef7}"
 [node name="ToolCooldownBar" parent="ActionButtons/CleanButton" unique_id=320052909 instance=ExtResource("6_qjuk0")]
 layout_mode = 0
 
-[node name="FunButton" type="Button" parent="ActionButtons" unique_id=1865842181 node_paths=PackedStringArray("cooldown_bar", "button")]
+[node name="FunButton" type="Button" parent="ActionButtons" unique_id=1865842181 node_paths=PackedStringArray("button")]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 696.0
@@ -283,7 +283,6 @@ theme_override_font_sizes/font_size = 40
 text = "Fun
 "
 script = ExtResource("9_ng4sf")
-cooldown_bar = NodePath("ToolCooldownBar")
 button = NodePath(".")
 
 [node name="ButtonAudio" type="Node3D" parent="ActionButtons/FunButton" unique_id=111019138]

@@ -19,7 +19,7 @@ func reset() -> void :
 func update_tool(toolType : Monster.MonsterStatType) -> void :
 	if(toolType == STAT_TO_DISPLAY):
 		tool = ToolManager.get_tool_by_type(toolType)
-		button.text = tool.NAME
+		#button.text = tool.NAME
 		reset()
 
 func _process(delta: float) -> void:
