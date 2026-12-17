@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_gb04q")
+VALUE_PER_TICK = 10.0
 UPGRADE = ExtResource("2_uhsyk")
 NAME = "Bed"
 UPGRADE_COST = 800.0
