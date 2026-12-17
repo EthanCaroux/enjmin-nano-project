@@ -36,7 +36,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
 
 [node name="MonsterModelManager" parent="." unique_id=662822867 instance=ExtResource("1_ohq1e")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.12975311, -0.0027227402, -0.5412297)
-visible = false
 
 [node name="SubViewportCamera" type="SubViewport" parent="." unique_id=1707367874]
 size = Vector2i(1920, 1080)
