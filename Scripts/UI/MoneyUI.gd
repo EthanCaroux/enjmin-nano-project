@@ -11,7 +11,7 @@ var last_value : float
 var last_int_value : int
 
 func _ready() -> void:
-	IncrementalGameManager.on_tick.connect(_tick)
+	IncrementalGameManager.on_process.connect(_tick)
 	
 func _tick(delta : float) -> void:
 	var int_value : int = IncrementalGameManager.money

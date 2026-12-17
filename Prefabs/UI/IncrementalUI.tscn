@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://cqvp0iwdhvele" path="res://Scripts/UI/MoneyUI.gd" id="6_rm56d"]
 [ext_resource type="Script" uid="uid://d4any1y1a1bel" path="res://Scripts/UI/Tools/FoodToolButtonUI.gd" id="7_07ypc"]
 [ext_resource type="PackedScene" uid="uid://bypvjwsyd8k7d" path="res://Prefabs/tool_cooldown_bar.tscn" id="8_7apnn"]
-[ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="9_3ykr2"]
+[ext_resource type="Script" uid="uid://c3eox3rdhralw" path="res://addons/fmod/AUDIOButtonPlay.gd" id="9_3ykr2"]
 [ext_resource type="Script" uid="uid://ddykix21fqbv7" path="res://Scripts/UI/Tools/FunToolButtonUI.gd" id="11_m2v8r"]
 [ext_resource type="Texture2D" uid="uid://bobk87d1yr2a5" path="res://Visuals/Cursors/Souris.png" id="12_d7lyn"]
 
@@ -22,6 +22,10 @@ bg_color = Color(0, 0, 0, 0.6156863)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_no2ru"]
 texture = ExtResource("6_qd11g")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k1raw"]
+texture = ExtResource("6_qd11g")
+modulate_color = Color(1, 1, 0, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qd11g"]
 texture = ExtResource("6_qd11g")
@@ -123,7 +127,9 @@ offset_bottom = 573.0
 theme_override_fonts/font = ExtResource("5_k1raw")
 theme_override_font_sizes/font_size = 80
 theme_override_styles/normal = SubResource("StyleBoxTexture_no2ru")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_k1raw")
 theme_override_styles/hover = SubResource("StyleBoxTexture_qd11g")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_k1raw")
 text = "SHOP"
 
 [node name="ButtonAudio" type="Node3D" parent="ShopButtons/Button" unique_id=1382462187]
