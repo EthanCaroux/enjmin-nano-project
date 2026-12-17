@@ -1,7 +1,15 @@
 [gd_resource type="Resource" script_class="AutomaticClean" format=3 uid="uid://dsbkn6k886efp"]
 
+[ext_resource type="Texture2D" uid="uid://xufpoifsnua1" path="res://Visuals/Tools/Clean/AutoRobot.png" id="1_1ofqn"]
 [ext_resource type="Script" uid="uid://ehw4pq68ou2w" path="res://Scripts/Incremental/Automation/AutomaticClean.gd" id="1_tsaj7"]
 
 [resource]
 script = ExtResource("1_tsaj7")
+VALUE_PER_TICK = 40.0
+MONEY_GENERATED_PER_TICK = 150.0
+COOLDOWN = 10.0
+COST = 1000
+SHOP_IMAGE = ExtResource("1_1ofqn")
+BOUGHT_SHOP_IMAGE = ExtResource("1_1ofqn")
+SCENE_SPRITE_FULL = ExtResource("1_1ofqn")
 metadata/_custom_type_script = "uid://ehw4pq68ou2w"
