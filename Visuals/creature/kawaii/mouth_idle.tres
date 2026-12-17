@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://35khij8kgo07"]
+
+[ext_resource type="Texture2D" uid="uid://cdho57v56e3wt" path="res://Visuals/creature/kawaii/NanoGroupe5-3DAsset-KawaiiCreature_mouth1.PNG" id="1_eh5y2"]
+
+[resource]
+transparency = 1
+albedo_texture = ExtResource("1_eh5y2")
