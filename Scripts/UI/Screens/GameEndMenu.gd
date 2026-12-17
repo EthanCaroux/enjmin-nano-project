@@ -4,8 +4,10 @@ extends Control
 @export_file("*.tscn") var main_scene_path: String
 
 @export var ending_image: TextureRect
-@export var restart_button: Button
-@export var quit_button: Button
+@export var restart_button: TextureButton
+@export var quit_button: TextureButton
+@export var text_kawaii : Label
+@export var text_kowaii : Label
 
 func _ready() -> void:
 	restart_button.pressed.connect(_on_restart_pressed)

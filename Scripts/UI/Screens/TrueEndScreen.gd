@@ -4,8 +4,8 @@ class_name TrueEndScreen
 @export_file("*.tscn") var main_scene_path: String
 
 @export var label: Label
-@export var restart_button: Button
-@export var quit_button: Button
+@export var restart_button: TextureButton
+@export var quit_button: TextureButton
 @export var model_anim : AnimationPlayer
 
 ## Characters revealed per second

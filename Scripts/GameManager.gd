@@ -129,7 +129,7 @@ func _on_interruption_stopped() -> void:
 	interruption_death_timer = -50
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo:
+	if OS.has_feature("editor") and event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_1:
 			_game_end(EndingTypes.BadKawaii)
 		elif event.keycode == KEY_2:

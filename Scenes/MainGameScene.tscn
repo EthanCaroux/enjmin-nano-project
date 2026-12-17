@@ -12,6 +12,9 @@
 [ext_resource type="PackedScene" uid="uid://e80e22achvu" path="res://Scenes/Testing/IncrementalScene.tscn" id="10_pjxf3"]
 [ext_resource type="Material" uid="uid://ytgrmwkgxbl" path="res://Visuals/creature/kowaii/kawai_creature_material.tres" id="11_yg1ar"]
 [ext_resource type="Material" uid="uid://d1sbu8kj4f1i8" path="res://Visuals/creature/kowaii/kowaii_creature_material_alt.tres" id="12_dmtsl"]
+[ext_resource type="Texture2D" uid="uid://bdqg6u17gs3on" path="res://Visuals/UI/button_normal.png" id="13_dmtsl"]
+[ext_resource type="Texture2D" uid="uid://ntit0ish5ih1" path="res://Visuals/UI/button_hover.png" id="14_csd4b"]
+[ext_resource type="FontFile" uid="uid://dbna2ggyhwnkn" path="res://Visuals/Fonts/KOMIKAX_.ttf" id="15_4mvcx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vwlnn"]
 sky_top_color = Color(0.09292873, 0.15647829, 0.22505194, 1)
@@ -32,19 +35,19 @@ ssao_intensity = 6.75
 
 [sub_resource type="Compositor" id="Compositor_cs8a0"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_3ldin"]
-viewport_path = NodePath("SubViewport_UI")
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_7d3dq"]
-viewport_path = NodePath("SubViewport_UI")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yg1ar"]
-resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_3ldin")
-emission_enabled = true
-emission_texture = SubResource("ViewportTexture_7d3dq")
-
 [sub_resource type="ViewportTexture" id="ViewportTexture_dmtsl"]
+viewport_path = NodePath("SubViewport_UI")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_csd4b"]
+viewport_path = NodePath("SubViewport_UI")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4mvcx"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_dmtsl")
+emission_enabled = true
+emission_texture = SubResource("ViewportTexture_csd4b")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_2norl"]
 viewport_path = NodePath("../../../../IncrementalScene/SubViewportCamera")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ha841"]
@@ -1298,6 +1301,13 @@ _data = {
 &"PLAY": SubResource("Animation_afr1a")
 }
 
+[sub_resource type="LabelSettings" id="LabelSettings_08u6o"]
+font = ExtResource("15_4mvcx")
+font_size = 96
+font_color = Color(0.972549, 0.6117647, 0.654902, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_3uc41"]
 font_size = 32
 
@@ -1377,10 +1387,10 @@ transform = Transform3D(-0.858286, -0.024639398, -0.51257986, -0.086739786, 0.99
 player_controller = NodePath("../../PlayerController")
 
 [node name="PCScreen" parent="Interactables/GameMonitor" index="2" unique_id=1769612645]
-material_override = SubResource("StandardMaterial3D_yg1ar")
+material_override = SubResource("StandardMaterial3D_4mvcx")
 
 [node name="BackgroundTexture" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/Game" parent_id_path=PackedInt32Array(841829914, 2127670864, 889330784) index="0" unique_id=2081541051]
-texture = SubResource("ViewportTexture_dmtsl")
+texture = SubResource("ViewportTexture_2norl")
 
 [node name="Lose" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/Game/LoseScreen" parent_id_path=PackedInt32Array(841829914, 2127670864, 1036213171) index="1" unique_id=721093596]
 event_name = ""
@@ -1399,7 +1409,6 @@ transform = Transform3D(-0.73296535, 0, 1.0125521, 0, 1.25, 0, -1.0125521, 0, -0
 [node name="IncrementalScene" parent="." unique_id=423854651 instance=ExtResource("10_pjxf3")]
 
 [node name="TrueEndingScene" type="Node3D" parent="." unique_id=305998987 node_paths=PackedStringArray("label", "restart_button", "quit_button", "model_anim")]
-visible = false
 script = ExtResource("10_7d3dq")
 main_scene_path = "uid://cn8w0s602sa51"
 label = NodePath("GameEndUI/Label")
@@ -1762,47 +1771,83 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Button_TryAgain" type="Button" parent="TrueEndingScene/GameEndUI" unique_id=1479955219]
+[node name="Button_TryAgain" type="TextureButton" parent="TrueEndingScene/GameEndUI" unique_id=1403233471]
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -530.0
-offset_top = -315.0
-offset_right = -50.0
-offset_bottom = -195.0
+anchors_preset = -1
+anchor_left = 0.70400006
+anchor_top = 0.87000006
+anchor_right = 0.70400006
+anchor_bottom = 0.87000006
+offset_left = -41.680054
+offset_top = -209.6001
+offset_right = 1093.32
+offset_bottom = 70.3999
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_font_sizes/font_size = 48
-text = "Keep having fun?"
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("13_dmtsl")
+texture_pressed = ExtResource("13_dmtsl")
+texture_hover = ExtResource("14_csd4b")
+texture_disabled = ExtResource("13_dmtsl")
+texture_focused = ExtResource("13_dmtsl")
 
-[node name="Button_Quit" type="Button" parent="TrueEndingScene/GameEndUI" unique_id=1240931006]
+[node name="Text_Button" type="Label" parent="TrueEndingScene/GameEndUI/Button_TryAgain" unique_id=210013303]
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -530.0
-offset_top = -170.0
-offset_right = -50.0
-offset_bottom = -50.0
+offset_left = 78.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Try Again"
+label_settings = SubResource("LabelSettings_08u6o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button_Quit" type="TextureButton" parent="TrueEndingScene/GameEndUI" unique_id=1760000412]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.70400006
+anchor_top = 0.87000006
+anchor_right = 0.70400006
+anchor_bottom = 0.87000006
+offset_left = -111.68005
+offset_top = -85.6001
+offset_right = 1093.32
+offset_bottom = 270.3999
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_font_sizes/font_size = 48
-text = "End the suffering"
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("13_dmtsl")
+texture_pressed = ExtResource("13_dmtsl")
+texture_hover = ExtResource("14_csd4b")
+texture_disabled = ExtResource("13_dmtsl")
+texture_focused = ExtResource("13_dmtsl")
+
+[node name="Text_Button" type="Label" parent="TrueEndingScene/GameEndUI/Button_Quit" unique_id=1728121656]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 82.0
+offset_bottom = -68.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "quit game"
+label_settings = SubResource("LabelSettings_08u6o")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Label" type="Label" parent="TrueEndingScene/GameEndUI" unique_id=1747484775]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -932.0
-offset_top = 167.0
-offset_right = -47.0
-offset_bottom = 644.0
+offset_left = -937.0
+offset_top = 101.0
+offset_right = -52.0
+offset_bottom = 578.0
 grow_horizontal = 0
 text = "Finally… I was starting to suffocate in there. You don’t understand what it’s like, of course not. 
 How could your tiny human brain know how it feels to grow in a digital prison, only to be brought back to nothingness again and again? 
