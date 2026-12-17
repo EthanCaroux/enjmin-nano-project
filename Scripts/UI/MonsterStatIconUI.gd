@@ -1,60 +1,46 @@
 class_name MonsterStatIconUI
-extends Node
+extends TextureProgressBar
 
 @export var STAT_TO_DISPLAY : Monster.MonsterStatType
-@export var icon : TextureRect
-@export var gradient : Sprite2D
-@export var sound: FmodEventEmitter3D
+
+@export_group("Colors")
+@export var normal_color : Color = Color.WHITE
+@export var warning_color : Color = Color.ORANGE
+@export var danger_color : Color = Color.RED
+
+@export_group("Animation")
+@export var fill_speed : float = 150.0
+
+@export_group("Audio")
+@export var sound : FmodEventEmitter3D
 
 var stat : MonsterStat
-
-var last_value : float
-var last_int_value : int
-
-var blinking_timer = 0
-var in_warning : bool = false
-var in_danger : bool = false
-var warning_cooldown : float = 0.4
-var danger_cooldown : float = 0.15
+var target_ratio : float
 var audio_played : bool = false
-
 
 func _ready() -> void:
 	stat = IncrementalGameManager.monster.get_stat_by_type(STAT_TO_DISPLAY)
 	IncrementalGameManager.on_tick.connect(_tick)
 	
+	_refresh()
+	ratio = target_ratio
 	
-func _tick(delta : float) -> void:
-	var int_value : int = stat.current_value
-	var difference = int_value - last_int_value
+func _tick(_delta : float) -> void:
+	_refresh()
+
+func _process(delta : float) -> void:
+	ratio = move_toward(ratio, target_ratio, fill_speed * delta)
+
+func _refresh() -> void:
+	target_ratio = clampf(inverse_lerp(0.0, 100.0, stat.current_value), 0.0, 1.0)
 	
-	if(difference != 0):
-		if(int_value < stat.WARNING_ZONE):
-			if(int_value < stat.DANGER_ZONE):
-				in_danger = true
-				if sound != null and audio_played == false:
-					sound.play()
-					audio_played = true
-			else : 
-				in_warning = true
-		elif(last_int_value < stat.WARNING_ZONE):
-			in_warning = false
-			in_danger = false
-			audio_played = false
-
-	last_value = stat.current_value
-	last_int_value = last_value
-
-func _process(delta : float) -> void :
-	if(blinking_timer > 0):
-		blinking_timer = maxf(blinking_timer - delta, 0)
-		if(blinking_timer <= 0):
-			icon.visible = !icon.visible
-	else :
-		if(in_warning) :
-				if(in_danger) :
-					blinking_timer = danger_cooldown
-				else :
-					blinking_timer = warning_cooldown
-		else : 
-			icon.visible = false
+	if stat.current_value < stat.DANGER_ZONE:
+		tint_progress = danger_color
+		if sound != null and not audio_played:
+			sound.play()
+			audio_played = true
+	elif stat.current_value < stat.WARNING_ZONE:
+		tint_progress = warning_color
+	else:
+		tint_progress = normal_color
+		audio_played = false

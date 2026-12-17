@@ -2,10 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://dpb2ec7h1sj00" path="res://Visuals/creature/kawaii/NanoGroupe5-Asset-Mesh-KawaiiCreature_v1.glb" id="1_htdf8"]
 [ext_resource type="Material" uid="uid://dg348voxvrbit" path="res://Visuals/creature/kawaii/Kawaii_Creature_material_3d.tres" id="2_1wwp7"]
+[ext_resource type="Texture2D" uid="uid://cdho57v56e3wt" path="res://Visuals/creature/kawaii/NanoGroupe5-3DAsset-KawaiiCreature_mouth1.PNG" id="3_ya0e0"]
+[ext_resource type="Texture2D" uid="uid://dhgp68wflods1" path="res://Visuals/creature/kawaii/NanoGroupe5-3DAsset-KawaiiCreature_eye1.PNG" id="4_lpjmd"]
 
-[node name="NanoGroupe5-Asset-Mesh-KawaiiCreature_v1" unique_id=792469407 instance=ExtResource("1_htdf8")]
+[node name="Model_Kawaii" unique_id=792469407 instance=ExtResource("1_htdf8")]
+transform = Transform3D(-0.25, 0, 2.1855694e-08, 0, 0.25, 0, -2.1855694e-08, 0, -0.25, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1775580603) index="0" unique_id=886535964]
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(176954737) index="0" unique_id=1167306741]
 bones/1/rotation = Quaternion(0.9751452, 2.641286e-08, -1.16246355e-07, -0.22156717)
 bones/4/position = Vector3(-0.51351357, 0.7506363, -0.5281579)
 bones/4/rotation = Quaternion(-0.65358657, 0.40366098, 0.08349871, 0.6347523)
@@ -16,5 +19,17 @@ bones/7/rotation = Quaternion(0.7379332, -0.075571544, 0.36617053, 0.56183875)
 bones/8/rotation = Quaternion(0.72552246, -0.029938169, 0.5944463, -0.34547725)
 bones/9/rotation = Quaternion(0.4234931, 0.08065052, 0.7140612, 0.5516029)
 
-[node name="Cube" parent="Armature/Skeleton3D" index="0" unique_id=1460291874]
+[node name="Cube" parent="Armature/Skeleton3D" index="0" unique_id=1361374073]
 material_override = ExtResource("2_1wwp7")
+
+[node name="Mouth" type="Sprite3D" parent="Armature/Skeleton3D/Cube" index="0" unique_id=411178626]
+transform = Transform3D(0.025, 5.629652e-10, -7.374945e-11, -5.629652e-10, 0.024156405, -0.0064395713, -7.374945e-11, 0.0064395713, 0.024156405, -6.05943e-08, 1.1495858, -0.66675365)
+texture = ExtResource("3_ya0e0")
+
+[node name="EyeLeft" type="Sprite3D" parent="Armature/Skeleton3D/Cube" index="1" unique_id=693248415]
+transform = Transform3D(-0.023389658, 4.656613e-10, -0.008827456, 0.0038439666, 0.022505255, -0.010185158, -0.007946566, 0.010886392, 0.021055605, 0.2245526, 1.3341768, -0.5483397)
+texture = ExtResource("4_lpjmd")
+
+[node name="EyeRight" type="Sprite3D" parent="Armature/Skeleton3D/Cube" index="2" unique_id=371605659]
+transform = Transform3D(0.024883427, 5.820766e-10, 0.0024114517, 0.0010500797, 0.022505254, -0.010835628, -0.0021708137, 0.01088639, 0.022400314, -0.24015403, 1.3521895, -0.5851845)
+texture = ExtResource("4_lpjmd")

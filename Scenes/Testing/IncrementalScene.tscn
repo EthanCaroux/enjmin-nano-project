@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://e80e22achvu"]
 
+[ext_resource type="PackedScene" uid="uid://bhboxw0aea2ls" path="res://Prefabs/monster_model_manager.tscn" id="1_ohq1e"]
 [ext_resource type="Texture2D" uid="uid://cfkkgy6jnqii8" path="res://Visuals/Incremental/Room/ParquetScene2D3D.png" id="4_wxdeo"]
 [ext_resource type="Texture2D" uid="uid://dtyn83p28v7xm" path="res://Visuals/Incremental/Room/PlafondScene2D3D.png" id="5_dtb4o"]
 [ext_resource type="Texture2D" uid="uid://baca5q7bagqta" path="res://Visuals/Incremental/Room/CotéGaucheDroiteScene2D3D.png" id="5_gujf1"]
@@ -11,7 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://dbhuwbol6iufh" path="res://Visuals/Incremental/Room/Fun/4TV.png" id="9_shlo3"]
 [ext_resource type="Script" uid="uid://beemeoxvtf3c1" path="res://Scripts/UI/Tools/LightToolUI.gd" id="9_utkdh"]
 [ext_resource type="Texture2D" uid="uid://xufpoifsnua1" path="res://Visuals/Tools/Clean/AutoRobot.png" id="10_ohq1e"]
-[ext_resource type="Texture2D" uid="uid://dvtqg0fdm5g3r" path="res://Visuals/creature/kowaii.png" id="10_shlo3"]
 [ext_resource type="Texture2D" uid="uid://dbs0meefupjrw" path="res://Visuals/Incremental/Room/Food/1Gamelle.png" id="10_xgpqk"]
 [ext_resource type="Texture2D" uid="uid://clejoxj4m1qwy" path="res://Visuals/Incremental/Room/Sleep/3LampAuto.png" id="10_ypfhe"]
 [ext_resource type="Script" uid="uid://dtq6f3js88ymb" path="res://Scripts/UI/Tools/FunToolUI.gd" id="11_ih37b"]
@@ -33,6 +33,9 @@ albedo_texture = ExtResource("7_qnuqv")
 
 [node name="IncrementalScene" type="Node3D" unique_id=423854651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
+
+[node name="MonsterModelManager" parent="." unique_id=662822867 instance=ExtResource("1_ohq1e")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.1300087, 0, -0.54292154)
 
 [node name="SubViewportCamera" type="SubViewport" parent="." unique_id=1707367874]
 size = Vector2i(1920, 1080)
@@ -67,13 +70,8 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -0.56, 0, 1, -2.4478377e-08, 
 mesh = SubResource("PlaneMesh_4kxuq")
 surface_material_override/0 = SubResource("StandardMaterial3D_dtb4o")
 
-[node name="Monster" type="Sprite3D" parent="." unique_id=980329716]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003, 0.313, 0.097)
-pixel_size = 0.0007
-texture = ExtResource("10_shlo3")
-
 [node name="FoodAutomation" type="Sprite3D" parent="." unique_id=296216364 node_paths=PackedStringArray("sprite")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24463654, 0.374, -0.72700626)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2482214, 0.374, -0.72700626)
 pixel_size = 0.0007
 texture = ExtResource("7_utkdh")
 script = ExtResource("7_ohq1e")

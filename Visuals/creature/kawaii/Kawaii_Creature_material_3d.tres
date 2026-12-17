@@ -1,6 +1,14 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://dg348voxvrbit"]
 
 [ext_resource type="Texture2D" uid="uid://lkqymti8n4vg" path="res://Visuals/creature/kawaii/NanoGroup5-3DAsset-KawaiiCreature_Texture-Color-Map.png" id="1_s38gd"]
+[ext_resource type="Shader" uid="uid://ycv2rb4exlth" path="res://Scripts/outline.gdshader" id="2_kmk7r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q78ic"]
+render_priority = 0
+shader = ExtResource("2_kmk7r")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/thickness = 0.04
 
 [resource]
+next_pass = SubResource("ShaderMaterial_q78ic")
 albedo_texture = ExtResource("1_s38gd")

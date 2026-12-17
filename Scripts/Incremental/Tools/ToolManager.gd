@@ -1,6 +1,8 @@
 extends Node
 
 signal on_tool_changed(toolType : Monster.MonsterStatType)
+signal on_tool_used(toolType : Monster.MonsterStatType)
+signal on_upgraded_to_raw_meat_tool
 
 var MonsterStatTools: Dictionary[Monster.MonsterStatType, Tool]
 
@@ -23,6 +25,7 @@ func get_tool_by_type(type : Monster.MonsterStatType) -> Tool:
 	return MonsterStatTools[type]
 
 func try_interact_with(type : Monster.MonsterStatType) -> void:
+	on_tool_used.emit(type)
 	if(type == Monster.MonsterStatType.RESTFULNESS):
 		lightTool.toggle()
 		funTool.reset()
@@ -64,3 +67,6 @@ func tool_changed(type : Monster.MonsterStatType) -> void:
 	if(type == Monster.MonsterStatType.CLEANLINESS):
 		cleanTool.start()
 		MonsterStatTools[type] = cleanTool
+
+func has_acquired_raw_meat_tool():
+	on_upgraded_to_raw_meat_tool.emit()

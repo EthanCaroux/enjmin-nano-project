@@ -15,3 +15,6 @@ func _ready() -> void:
 func increase_flipometre() -> void:
 	value = minf(value + 1.0, max_value)
 	emitter.set_parameter("Flipometre", value)
+
+func force_max_flipometre() -> void:
+	emitter.set_parameter("Flipometre", max_value)

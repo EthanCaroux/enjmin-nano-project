@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://ct3viwgluabi5" path="res://Prefabs/Interactables/interactable_tv.tscn" id="7_csd4b"]
 [ext_resource type="PackedScene" uid="uid://cb5ysswnwvgrv" path="res://Prefabs/Interactables/interactable_lightbulb.tscn" id="8_4mvcx"]
 [ext_resource type="PackedScene" uid="uid://512ngblv4hmj" path="res://Prefabs/Interactables/interactable_curtains.tscn" id="9_2norl"]
-[ext_resource type="PackedScene" uid="uid://e80e22achvu" path="res://Scenes/IncrementalScene.tscn" id="10_pjxf3"]
+[ext_resource type="PackedScene" uid="uid://e80e22achvu" path="res://Scenes/Testing/IncrementalScene.tscn" id="10_pjxf3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vwlnn"]
 sky_top_color = Color(0.09292873, 0.15647829, 0.22505194, 1)
@@ -30,31 +30,33 @@ ssao_intensity = 6.75
 
 [sub_resource type="Compositor" id="Compositor_cs8a0"]
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_uk12x"]
+viewport_path = NodePath("SubViewport_UI")
+
 [sub_resource type="ViewportTexture" id="ViewportTexture_hqxbx"]
 viewport_path = NodePath("SubViewport_UI")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_3ldin"]
-viewport_path = NodePath("SubViewport_UI")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7d3dq"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ldin"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_hqxbx")
+albedo_texture = SubResource("ViewportTexture_uk12x")
 emission_enabled = true
-emission_texture = SubResource("ViewportTexture_3ldin")
+emission_texture = SubResource("ViewportTexture_hqxbx")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_yg1ar"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_7d3dq"]
 viewport_path = NodePath("../../../../IncrementalScene/SubViewportCamera")
 
 [node name="3dControllerTestScene" type="Node3D" unique_id=1045989738]
 
-[node name="GameManager" type="Node" parent="." unique_id=990633746 node_paths=PackedStringArray("player_controller", "audio_ambience_manager", "interactables", "phone_interactable", "lightbulb_interactable")]
+[node name="GameManager" type="Node" parent="." unique_id=990633746 node_paths=PackedStringArray("player_controller", "monster_model", "audio_ambience_manager", "interactables", "phone_interactable", "lightbulb_interactable")]
 script = ExtResource("1_uk12x")
-tutorial_duration = 2.0
+tutorial_duration = 30.0
 player_controller = NodePath("../PlayerController")
+monster_model = NodePath("../IncrementalScene/MonsterModelManager")
 audio_ambience_manager = NodePath("../Lighting/SoundAmbience")
 interactables = [NodePath("../Interactables/Television"), NodePath("../Interactables/Curtains"), NodePath("../Interactables/Lightbulb")]
 phone_interactable = NodePath("../Interactables/Phone")
 lightbulb_interactable = NodePath("../Interactables/Lightbulb")
+END_SCREEN_PATH = "uid://bpebvjialhoxj"
 metadata/_custom_type_script = "uid://q45une6x2o6b"
 
 [node name="PlayerController" parent="." unique_id=1863820526 node_paths=PackedStringArray("camera_positions", "camera_position_screen", "camera_position_screen_zoomed") instance=ExtResource("2_hqxbx")]
@@ -123,10 +125,14 @@ transform = Transform3D(-0.858286, -0.024639398, -0.51257986, -0.086739786, 0.99
 player_controller = NodePath("../../PlayerController")
 
 [node name="PCScreen" parent="Interactables/GameMonitor" index="2" unique_id=1769612645]
-material_override = SubResource("StandardMaterial3D_7d3dq")
+material_override = SubResource("StandardMaterial3D_3ldin")
 
 [node name="BackgroundTexture" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI" parent_id_path=PackedInt32Array(841829914, 2127670864) index="0" unique_id=2081541051]
-texture = SubResource("ViewportTexture_yg1ar")
+texture = SubResource("ViewportTexture_7d3dq")
+
+[node name="Lose" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/LoseScreen" parent_id_path=PackedInt32Array(841829914, 2127670864, 1036213171) index="1" unique_id=721093596]
+event_name = ""
+event_guid = "{00000000-0000-0000-0000-000000000000}"
 
 [node name="Phone" parent="Interactables" unique_id=857944213 instance=ExtResource("6_dmtsl")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 1.126993, 1.0727794, -1.7589213)

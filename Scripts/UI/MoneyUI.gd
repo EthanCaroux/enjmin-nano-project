@@ -27,6 +27,7 @@ func _tick(delta : float) -> void:
 
 	
 	if(difference >0) and soundAdd != null:
-		soundAdd.play()
+		pass
+		# soundAdd.play()
 	elif(difference <0) and soundLose != null:
 		soundLose.play()

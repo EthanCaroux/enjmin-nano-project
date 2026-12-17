@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bhboxw0aea2ls"]
+
+[ext_resource type="Script" uid="uid://bdexx8tjgkyke" path="res://Scripts/Monster/MonsterModelManager.gd" id="1_ce2mt"]
+[ext_resource type="PackedScene" uid="uid://dsjytarxmv3qn" path="res://Visuals/creature/kawaii/model_kawaii.tscn" id="2_foljq"]
+[ext_resource type="PackedScene" uid="uid://dkgh33ubibuqi" path="res://Visuals/creature/kowaii/model_kowaii.tscn" id="3_m4qbi"]
+
+[node name="MonsterModelManager" type="Node3D" unique_id=662822867 node_paths=PackedStringArray("monster_kawaii", "monster_kowaii", "anim_kawaii", "anim_kowaii")]
+script = ExtResource("1_ce2mt")
+monster_kawaii = NodePath("Model_Kawaii")
+monster_kowaii = NodePath("Model_Kowaii")
+anim_kawaii = NodePath("Model_Kawaii/AnimationPlayer")
+anim_kowaii = NodePath("Model_Kowaii/AnimationPlayer")
+metadata/_custom_type_script = "uid://bdexx8tjgkyke"
+
+[node name="Model_Kawaii" parent="." unique_id=792469407 instance=ExtResource("2_foljq")]
+transform = Transform3D(-0.23503107, 0, 0.08520798, 0, 0.25, 0, -0.08520798, 0, -0.23503107, 0, 0, 0)
+visible = false
+
+[node name="Model_Kowaii" parent="." unique_id=122142442 instance=ExtResource("3_m4qbi")]
+transform = Transform3D(-0.058239765, 0, -0.03883465, 0, 0.07, 0, 0.03883465, 0, -0.058239765, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Model_Kowaii/Armature" parent_id_path=PackedInt32Array(122142442, 620257219) index="0" unique_id=1511379247]
+bones/1/position = Vector3(4.81043e-08, 0.42465195, 1.3877726)
+bones/3/rotation = Quaternion(0.5016078, 0.071950816, 0.14010964, 0.85063624)
+bones/4/rotation = Quaternion(-0.46749347, -0.057647232, 0.017077036, 0.8819496)
+bones/5/rotation = Quaternion(-0.235069, -0.06822938, -0.054332644, 0.9680575)
+bones/6/rotation = Quaternion(-0.61588514, -0.054636285, 0.090966634, 0.78065705)
+bones/7/rotation = Quaternion(-0.031009577, -0.007692981, 0.013029762, 0.99940455)
+bones/8/rotation = Quaternion(-0.006623905, 5.2833e-07, -5.5188497e-07, 0.99997807)
+bones/10/rotation = Quaternion(0.5016077, -0.071950786, -0.14010964, 0.8506362)
+bones/11/rotation = Quaternion(-0.46749347, 0.057647225, -0.017077055, 0.8819496)
+bones/12/rotation = Quaternion(-0.23506899, 0.06822937, 0.05433266, 0.9680576)
+bones/13/rotation = Quaternion(-0.6158852, 0.054636285, -0.09096666, 0.78065705)
+bones/14/rotation = Quaternion(-0.031009587, 0.007693006, -0.013029751, 0.99940455)
+bones/15/rotation = Quaternion(-0.006623897, -5.2462633e-07, 5.5378405e-07, 0.99997807)
+bones/22/rotation = Quaternion(0.7912221, 0.28028643, -0.10433559, 0.53340536)
+bones/23/rotation = Quaternion(-0.3651871, -0.106813364, 0.05583427, 0.92309904)
+bones/24/rotation = Quaternion(-0.17334735, -0.024342613, 0.08561217, 0.9808306)
+bones/25/rotation = Quaternion(-0.5272407, -0.04380355, 0.00093867996, 0.84858567)
+bones/28/rotation = Quaternion(0.79122204, -0.2802865, 0.104335785, 0.5334053)
+bones/29/rotation = Quaternion(-0.36518696, 0.1068133, -0.055834316, 0.9230991)
+bones/30/rotation = Quaternion(-0.17334744, 0.024342604, -0.08561223, 0.98083067)
+bones/31/rotation = Quaternion(-0.52724063, 0.043803554, -0.0009386537, 0.8485857)
+bones/38/rotation = Quaternion(-0.03777602, -8.322773e-07, -5.35179e-08, 0.9992863)
+bones/42/rotation = Quaternion(0.99950176, -0.0032690577, -0.005519526, 0.030904515)
+bones/43/rotation = Quaternion(0.062309977, -0.03046936, -0.0070097875, 0.997567)
+bones/44/rotation = Quaternion(-0.010829062, 0.051960766, -0.004954882, 0.99857813)
+bones/45/rotation = Quaternion(-0.033778165, 0.04907472, 0.0012967692, 0.99822295)
+
+[editable path="Model_Kawaii"]
+[editable path="Model_Kowaii"]
