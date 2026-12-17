@@ -65,6 +65,3 @@ func tool_changed(type : Monster.MonsterStatType) -> void:
 	if(type == Monster.MonsterStatType.CLEANLINESS):
 		cleanTool.start()
 		MonsterStatTools[type] = cleanTool
-
-func has_acquired_raw_meat_tool():
-	on_upgraded_to_raw_meat_tool.emit()
