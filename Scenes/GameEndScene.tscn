@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://bpebvjialhoxj"]
 
-[ext_resource type="Script" uid="uid://cttm7hult83m1" path="res://Scripts/UI/Menus/GameEndMenu.gd" id="1_7aq2v"]
+[ext_resource type="Script" uid="uid://cttm7hult83m1" path="res://Scripts/UI/Screens/GameEndMenu.gd" id="1_7aq2v"]
 [ext_resource type="Texture2D" uid="uid://bqyklepgemvjb" path="res://Visuals/Endings/fakescreen_badending1.png" id="1_ly27f"]
 [ext_resource type="Texture2D" uid="uid://ckfto8hi6fg27" path="res://Visuals/Endings/fakescreen_badending2.png" id="3_xhwm0"]
 [ext_resource type="Texture2D" uid="uid://dui2yeojekfrg" path="res://Visuals/Endings/fakescreen_goodending.png" id="4_2nylt"]
 
-[node name="GameEndScene" type="Control" unique_id=1411148025 node_paths=PackedStringArray("ending_image", "restart_button", "quit_button")]
+[sub_resource type="LabelSettings" id="LabelSettings_xhwm0"]
+font_size = 64
+
+[node name="GameEndScene" type="Control" unique_id=1411148025 node_paths=PackedStringArray("ending_image", "restart_button", "quit_button", "text_kawaii", "text_kowaii")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,6 +21,8 @@ main_scene_path = "uid://cn8w0s602sa51"
 ending_image = NodePath("FakescreenImage")
 restart_button = NodePath("Button_TryAgain")
 quit_button = NodePath("Button_Quit")
+text_kawaii = NodePath("Label_Kawaii")
+text_kowaii = NodePath("Label_Kowaii")
 
 [node name="FakescreenImage" type="TextureRect" parent="." unique_id=448376631]
 layout_mode = 1
@@ -59,3 +64,39 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 48
 text = "Quit Game"
+
+[node name="Label_Kawaii" type="Label" parent="." unique_id=741907690]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -583.0
+offset_top = 250.0
+offset_right = -23.0
+offset_bottom = 751.0
+grow_horizontal = 0
+text = "Oh no!
+Your KOWAIIPET just died!"
+label_settings = SubResource("LabelSettings_xhwm0")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Label_Kowaii" type="Label" parent="." unique_id=1188947592]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -583.0
+offset_top = 250.0
+offset_right = -23.0
+offset_bottom = 751.0
+grow_horizontal = 0
+text = "YOU DIED
+THE CREATURE
+CAUGHT YOU"
+label_settings = SubResource("LabelSettings_xhwm0")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
