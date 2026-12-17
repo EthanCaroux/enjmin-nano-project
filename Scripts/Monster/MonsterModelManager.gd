@@ -8,8 +8,8 @@ enum MonsterTypes {
 
 enum MonsterAnims {
 	Play,
-	Bark,
-	Bite
+	Eat,
+	Sleep
 }
 
 var monster_type : MonsterTypes = MonsterTypes.Kawaii
@@ -17,9 +17,26 @@ var monster_type : MonsterTypes = MonsterTypes.Kawaii
 @export var monster_size_scale : Vector2 = Vector2(1, 1.5)
 var current_growth_state : int
 var last_growth : float
+var is_sad : bool = false
 
 @export var monster_kawaii : Node3D
 @export var monster_kowaii : Node3D
+
+@export var kawaii_mouth : MeshInstance3D
+@export var kawaii_eye_left : MeshInstance3D
+@export var kawaii_eye_right : MeshInstance3D
+
+@export var kawaii_material_mouth_idle : Material
+@export var kawaii_material_mouth_idle_sad : Material
+@export var kawaii_material_mouth_bite : Material
+@export var kawaii_material_mouth_happy : Material
+@export var kawaii_material_mouth_sleep : Material
+
+@export var kawaii_material_eye_idle : Material
+@export var kawaii_material_eye_idle_sad : Material
+@export var kawaii_material_eye_bite : Material
+@export var kawaii_material_eye_happy : Material
+@export var kawaii_material_eye_sleep : Material
 
 @export var anim_kawaii : AnimationPlayer
 @export var anim_kowaii : AnimationPlayer
@@ -45,33 +62,53 @@ func handle_growth():
 func on_tool_used(tool_type : Monster.MonsterStatType):
 	match tool_type:
 		Monster.MonsterStatType.SATIATION:
-			play_animation(MonsterAnims.Bite)
+			play_animation(MonsterAnims.Eat)
 		Monster.MonsterStatType.CLEANLINESS:
-			play_animation(MonsterAnims.Bark)
+			play_animation(MonsterAnims.Play)
 		Monster.MonsterStatType.FUN:
 			play_animation(MonsterAnims.Play)
 		Monster.MonsterStatType.RESTFULNESS:
-			play_animation(MonsterAnims.Bark)
+			play_animation(MonsterAnims.Sleep)
 		Monster.MonsterStatType.SATISFACTION:
 			play_animation(MonsterAnims.Play)
 
+func set_kawaii_face(mouth : Material, eyes : Material) -> void:
+	kawaii_mouth.material_override = mouth
+	kawaii_eye_left.material_override = eyes
+	kawaii_eye_right.material_override = eyes
+
+func set_kawaii_idle_face() -> void:
+	if is_sad:
+		set_kawaii_face(kawaii_material_mouth_idle_sad, kawaii_material_eye_idle_sad)
+	else:
+		set_kawaii_face(kawaii_material_mouth_idle, kawaii_material_eye_idle)
+
 func play_animation(type : MonsterAnims):
 	if monster_type == MonsterTypes.Kawaii:
-		anim_kawaii.play("HAPPY")
+		match type:
+			MonsterAnims.Play:
+				set_kawaii_face(kawaii_material_mouth_happy, kawaii_material_eye_happy)
+				anim_kawaii.play("HAPPY")
+			MonsterAnims.Eat:
+				set_kawaii_face(kawaii_material_mouth_bite, kawaii_material_eye_bite)
+				anim_kawaii.play("BITE")
+			MonsterAnims.Sleep:
+				set_kawaii_face(kawaii_material_mouth_sleep, kawaii_material_eye_sleep)
+				anim_kawaii.play("SLEEP")
 	else:
 		match type:
 			MonsterAnims.Play:
 				anim_kowaii.play("PLAY")
-			MonsterAnims.Bark:
-				anim_kowaii.play("BARK")
-			MonsterAnims.Bite:
+			MonsterAnims.Eat:
 				anim_kowaii.play("BITE")
+			MonsterAnims.Sleep:
+				anim_kowaii.play("BARK")
 
 func _on_anim_finished(anim_name: StringName, player: AnimationPlayer) -> void:
-	# Guard against IDLE finishing itself, which would cause a replay loop
-	# if IDLE isn't set to loop.
 	if anim_name == &"IDLE":
 		return
+	if player == anim_kawaii:
+		set_kawaii_idle_face()
 	player.play("IDLE")
 
 # Changes visible model and starts playing its anim
@@ -82,6 +119,7 @@ func switch_monster_type(value : MonsterTypes):
 			monster_kowaii.visible = false
 			monster_kawaii.visible = true
 			anim_kawaii.play("IDLE")
+			set_kawaii_idle_face()
 	
 		MonsterTypes.Kowaii:
 			monster_kawaii.visible = false

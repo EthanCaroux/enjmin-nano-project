@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://djhcouvsrk7xq"]
 
-[ext_resource type="PackedScene" uid="uid://dwjscxyvbsw8p" path="res://Visuals/creature/kawaii/NanoGroupe5-Asset-Mesh-KawaiiCreature_v2.glb" id="1_0gb3h"]
+[ext_resource type="PackedScene" uid="uid://c5mosigo581o0" path="res://Visuals/creature/kawaii/NanoGroupe5-Asset-Mesh-KawaiiCreature_v2.glb" id="1_0gb3h"]
 [ext_resource type="Material" uid="uid://doo1nvon5wn2o" path="res://Visuals/creature/kawaii/mouth_idle_sad.tres" id="2_n3c0q"]
 [ext_resource type="Texture2D" uid="uid://lkqymti8n4vg" path="res://Visuals/creature/kawaii/NanoGroup5-3DAsset-KawaiiCreature_Texture-Color-Map.png" id="3_hyjdb"]
 [ext_resource type="Material" uid="uid://t5cuvvuhi8fl" path="res://Visuals/creature/kawaii/eye_idle_sad.tres" id="4_awlj6"]
@@ -86,25 +86,25 @@ blend_shape_mode = 0
 
 [node name="NanoGroupe5-Asset-Mesh-KawaiiCreature_v2" unique_id=213143149 instance=ExtResource("1_0gb3h")]
 
-[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(584791024) index="0" unique_id=1414786351]
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(502562811) index="0" unique_id=1419318564]
 bones/1/rotation = Quaternion(0.9751452, 2.641286e-08, -1.16246355e-07, -0.22156717)
 bones/4/position = Vector3(-0.51351357, 0.7506363, -0.5281579)
-bones/4/rotation = Quaternion(-0.65358657, 0.40366098, 0.08349871, 0.6347523)
+bones/4/rotation = Quaternion(-0.6764898, 0.22836205, -0.09089016, 0.69422716)
 bones/5/position = Vector3(0.5102395, 0.75063634, -0.528158)
-bones/5/rotation = Quaternion(-0.51421493, -0.013557704, -0.41198352, 0.7521095)
+bones/5/rotation = Quaternion(-0.6269829, 0.17368062, -0.26998496, 0.7098137)
 bones/6/rotation = Quaternion(0.933888, -0.22731099, 0.042475358, -0.2727247)
 bones/7/rotation = Quaternion(0.7379332, -0.075571544, 0.36617053, 0.56183875)
 bones/8/rotation = Quaternion(0.72552246, -0.029938169, 0.5944463, -0.34547725)
 bones/9/rotation = Quaternion(0.4234931, 0.08065052, 0.7140612, 0.5516029)
 
-[node name="bouche" parent="Armature/Skeleton3D" index="0" unique_id=1672080985]
+[node name="bouche" parent="Armature/Skeleton3D" index="0" unique_id=350354455]
 mesh = SubResource("ArrayMesh_cmmyn")
 
-[node name="Cube" parent="Armature/Skeleton3D" index="1" unique_id=1693676969]
+[node name="Cube" parent="Armature/Skeleton3D" index="1" unique_id=308199750]
 mesh = SubResource("ArrayMesh_4mj22")
 
-[node name="oeuil droit" parent="Armature/Skeleton3D" index="2" unique_id=827021747]
+[node name="oeuil droit" parent="Armature/Skeleton3D" index="2" unique_id=1315941118]
 mesh = SubResource("ArrayMesh_2ll4k")
 
-[node name="oeuil gauche" parent="Armature/Skeleton3D" index="3" unique_id=46698135]
+[node name="oeuil gauche" parent="Armature/Skeleton3D" index="3" unique_id=1289102763]
 mesh = SubResource("ArrayMesh_pfpna")
