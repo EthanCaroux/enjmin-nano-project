@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ewhjo")
 VALUE_PER_TICK = 30.0
-MONEY_GENERATED_PER_TICK = 150.0
+MONEY_GENERATED_PER_TICK = 200.0
 COOLDOWN = 15.0
 COST = 800
 SHOP_IMAGE = ExtResource("1_yjg5b")

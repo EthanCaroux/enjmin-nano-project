@@ -9,5 +9,5 @@ script = ExtResource("1_uq0hi")
 DECAY_CURVE_OVER_GROWTH = ExtResource("1_ct8dx")
 SATISFACTION_DECAY_CURVE_OVER_STAT = ExtResource("2_n8b2y")
 NAME = "Satiation"
-STARTING_VALUE = 51.0
+STARTING_VALUE = 70.0
 metadata/_custom_type_script = "uid://cmnk2j1jtv3y6"
