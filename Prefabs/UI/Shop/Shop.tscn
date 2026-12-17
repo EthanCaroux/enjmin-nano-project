@@ -52,6 +52,13 @@ texture = ExtResource("12_fagdh")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r8qnq"]
 texture = ExtResource("15_yp81t")
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7ssij"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mwff"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bsaa2"]
+bg_color = Color(1, 1, 1, 0.5568628)
+
 [node name="Shop" type="Control" unique_id=1857711841]
 z_index = 7
 layout_mode = 3
@@ -473,12 +480,21 @@ texture = ExtResource("17_so5p4")
 expand_mode = 3
 
 [node name="Button" type="Button" parent="ShopUI/TamaDisplay" unique_id=640850066]
-layout_mode = 0
-offset_left = 67.0
-offset_top = 38.0
-offset_right = 245.0
-offset_bottom = 103.0
-text = "Back To Tama"
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -458.5
+offset_top = -231.0
+offset_right = 459.5
+offset_bottom = 231.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7ssij")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_0mwff")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bsaa2")
 
 [node name="ButtonAudio" type="Node3D" parent="ShopUI/TamaDisplay/Button" unique_id=593957267]
 script = ExtResource("21_ow187")
