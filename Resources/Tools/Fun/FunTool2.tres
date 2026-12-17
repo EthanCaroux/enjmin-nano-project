@@ -7,12 +7,7 @@
 
 [resource]
 script = ExtResource("3_ykb0k")
-INCENTIVE_MIN = 3
-INCENTIVE_MAX = 8
-MINIMUM_SPENT_TIME = 2.0
-MAXIMUM_SPENT_TIME = 5.0
-VALUE = 100.0
-MONEY_GENERATED = 100.0
+VALUE_PER_CLICK = 10.0
 UPGRADE = ExtResource("3_pwp3t")
 NAME = "Squeaky Toy"
 UPGRADE_COST = 1250.0

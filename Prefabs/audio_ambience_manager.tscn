@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://pbmxcjdx4c8v"]
+
+[ext_resource type="Script" uid="uid://cjwq1q08p4x3o" path="res://Scripts/Audio/AudioAmbienceManager.gd" id="1_t07ol"]
+
+[node name="SoundAmbience" type="Node3D" unique_id=332609319 node_paths=PackedStringArray("emitter", "emitter_screamer", "emitter_lofi")]
+script = ExtResource("1_t07ol")
+emitter = NodePath("Ambience")
+emitter_screamer = NodePath("SoundScreamer")
+emitter_lofi = NodePath("MusicLofi")
+
+[node name="SoundScreamer" type="FmodEventEmitter3D" parent="." unique_id=1684106502]
+event_name = "event:/EVENTS/Jumpscare"
+event_guid = "{b856df2a-3f1d-4376-9af8-a61ec12f9317}"
+
+[node name="MusicLofi" type="FmodEventEmitter3D" parent="." unique_id=368160541]
+event_name = "event:/MUSIC/LoFi"
+event_guid = "{e9476824-b0fb-4b29-aab6-e7b99a4a3bec}"
+
+[node name="Ambience" type="FmodEventEmitter3D" parent="." unique_id=210906910]
+event_name = "event:/AMBS/Ambs"
+event_guid = "{7e06f1b1-03dd-4579-bbe8-225aac75733d}"
+fmod_parameters/Flipometre/id = 5877050755565614356
+fmod_parameters/Flipometre = 0.0
+fmod_parameters/Flipometre/variant_type = 3
+
+[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=1870626652]
+bank_paths = ["res://Audio/FMODBanks/Desktop/Master.bank"]

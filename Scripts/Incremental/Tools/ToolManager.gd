@@ -37,9 +37,7 @@ func try_interact_with(type : Monster.MonsterStatType) -> void:
 				foodTool.start_cooldown()
 	if(type == Monster.MonsterStatType.FUN):
 		if(lightTool.onOff):
-			if(!funTool.playing):
-				foodTool.reset()
-				funTool.click_fun()
+			funTool.click_fun()
 	if(type == Monster.MonsterStatType.CLEANLINESS):
 		if(!cleanTool.bowl_filled):
 			cleanTool.start_cooldown()
@@ -67,6 +65,3 @@ func tool_changed(type : Monster.MonsterStatType) -> void:
 	if(type == Monster.MonsterStatType.CLEANLINESS):
 		cleanTool.start()
 		MonsterStatTools[type] = cleanTool
-
-func has_acquired_raw_meat_tool():
-	on_upgraded_to_raw_meat_tool.emit()

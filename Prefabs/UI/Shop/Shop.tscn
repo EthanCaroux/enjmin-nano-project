@@ -20,7 +20,9 @@
 [ext_resource type="Resource" uid="uid://dsbkn6k886efp" path="res://Resources/Automatics/AutomaticClean.tres" id="16_wkvyd"]
 [ext_resource type="Resource" uid="uid://dqapbntb2h31c" path="res://Resources/Automatics/AutomaticFun.tres" id="17_05jnm"]
 [ext_resource type="Texture2D" uid="uid://bclb2n1xpka12" path="res://Visuals/Shop/TamaDisplay/House.png" id="17_so5p4"]
-[ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="21_ow187"]
+[ext_resource type="Texture2D" uid="uid://4fw0af2hd3eo" path="res://Visuals/Shop/Market/RightBottomScreen/Buble.png" id="21_035le"]
+[ext_resource type="Script" uid="uid://c3eox3rdhralw" path="res://addons/fmod/AUDIOButtonPlay.gd" id="21_ow187"]
+[ext_resource type="Script" uid="uid://vwq7crirn5wi" path="res://Scripts/UI/Menus/DistressBubbleUI.gd" id="22_lf71y"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mti6b"]
 texture = ExtResource("2_qcrqr")
@@ -51,6 +53,13 @@ texture = ExtResource("12_fagdh")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r8qnq"]
 texture = ExtResource("15_yp81t")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7ssij"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mwff"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bsaa2"]
+bg_color = Color(1, 1, 1, 0.5568628)
 
 [node name="Shop" type="Control" unique_id=1857711841]
 z_index = 7
@@ -338,14 +347,17 @@ expand_mode = 1
 
 [node name="TitleLabel" type="Label" parent="ShopUI/MarketDisplay/MarketSign" unique_id=2039511570]
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-offset_left = -257.0
-offset_top = 138.0
-offset_right = 247.0
-offset_bottom = 249.0
+anchor_bottom = 0.5
+offset_left = -252.0
+offset_top = -55.5
+offset_right = 252.0
+offset_bottom = 55.5
 grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("6_wibru")
 theme_override_font_sizes/font_size = 110
@@ -472,13 +484,64 @@ grow_vertical = 2
 texture = ExtResource("17_so5p4")
 expand_mode = 3
 
+[node name="TitleLabel" type="Label" parent="ShopUI/TamaDisplay" unique_id=532934239]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -374.0
+offset_top = -131.0
+offset_right = -7.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_wibru")
+theme_override_font_sizes/font_size = 110
+text = "Back"
+
+[node name="Buble" type="Sprite2D" parent="ShopUI/TamaDisplay" unique_id=122809855 node_paths=PackedStringArray("spriteToManipulate")]
+position = Vector2(236.12, 172.675)
+scale = Vector2(0.81, 0.81)
+texture = ExtResource("21_035le")
+script = ExtResource("22_lf71y")
+spriteToManipulate = NodePath(".")
+
+[node name="TitleLabel" type="Label" parent="ShopUI/TamaDisplay/Buble" unique_id=1436509333]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -283.30862
+offset_top = -302.51236
+offset_right = -247.50603
+offset_bottom = -191.51236
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_wibru")
+theme_override_font_sizes/font_size = 110
+text = "!"
+
 [node name="Button" type="Button" parent="ShopUI/TamaDisplay" unique_id=640850066]
-layout_mode = 0
-offset_left = 67.0
-offset_top = 38.0
-offset_right = 245.0
-offset_bottom = 103.0
-text = "Back To Tama"
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -458.5
+offset_top = -231.0
+offset_right = 459.5
+offset_bottom = 231.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7ssij")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_0mwff")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bsaa2")
 
 [node name="ButtonAudio" type="Node3D" parent="ShopUI/TamaDisplay/Button" unique_id=593957267]
 script = ExtResource("21_ow187")

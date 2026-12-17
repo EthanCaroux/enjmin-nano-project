@@ -1,6 +1,6 @@
 extends Node3D
 
-@export var camera : Camera3D
+@export var camera : PlayerController
 var RAY_LENGTH : float = 1000
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -9,7 +9,29 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	var result = probe()
-	change_cursor(result)
+	var over_interactable := _is_hovering_interactable(result)
+	CursorManager.request_pointer(self, over_interactable or camera.is_over_clickable_edge())
+
+func _exit_tree() -> void:
+	CursorManager.request_pointer(self, false)
+
+func _is_hovering_interactable(result : Dictionary) -> bool:
+	if result.is_empty() or not result.collider is Interactable:
+		return false
+	var collider : Interactable = result.collider
+	if not collider.shows_interact_cursor:
+		return false
+	if collider.is_not_player_enableable:
+		return collider.active
+	return true
+
+func try_interact() -> void:
+	# Edge clicks belong to the camera controller
+	if camera.is_over_clickable_edge():
+		return
+	var result = probe()
+	if not result.is_empty() and result.collider is Interactable:
+		result.collider.player_interact()
 
 func probe() -> Dictionary:
 	var space_state = get_world_3d().direct_space_state
@@ -21,20 +43,3 @@ func probe() -> Dictionary:
 	query.collide_with_areas = true
 
 	return space_state.intersect_ray(query)
-
-func change_cursor(result : Dictionary) -> void:
-	var shows_hand_cursor : bool = false
-
-	if not result.is_empty():
-		var collider = result.collider
-		if collider is Interactable:
-			shows_hand_cursor = collider.shows_interact_cursor
-			if shows_hand_cursor and collider.is_not_player_enableable:
-				shows_hand_cursor = collider.active
-
-	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if shows_hand_cursor else Input.CURSOR_ARROW)
-
-func try_interact() -> void:
-	var result = probe()
-	if not result.is_empty() and result.collider is Interactable:
-		result.collider.player_interact()

@@ -4,6 +4,8 @@ extends Resource
 var time_passed : float = 0
 var growth : float
 
+signal on_transformation
+
 #Monster Health Stats
 enum MonsterStatType {
 	SATIATION,
@@ -36,12 +38,20 @@ var satisfaction_decay : float
 @export_group("Value Curves over Satisfaction")
 @export var money_boost_over_satisfaction_curve : Curve
 
+@export_group("Transformation")
+@export var growth_value_to_transform : float
+@export var TRANSFORMATION_TEXT : String = "Wow je me transforme"
+@export var TRANSFORMATION_TEXT_TIME : float = 4.0
+
+var has_transformed : bool
+var ready_to_transform : bool
+
 func start() -> void:
 	reset()
-
 	MonsterAllStats.merge(MonsterRegularStats)
 	MonsterAllStats.merge(MonsterHealthStats)
 	IncrementalGameManager.on_tick.connect(_tick)
+	IncrementalGameManager.on_process.connect(_process)
 	
 func reset() -> void:
 	for key in MonsterHealthStats.keys():
@@ -49,13 +59,13 @@ func reset() -> void:
 		
 	for key in MonsterRegularStats.keys():
 		MonsterRegularStats[key].reset()
+	
+	time_passed = 0
+	has_transformed = false
+	ready_to_transform = false
 
 # Similar to process; but instead of being called every frame it's called depending on game speed
 func _tick(delta : float) -> void:
-	#Monster Growth
-	time_passed += delta
-	growth = growth_over_time_curve.sample(time_passed)
-	
 	#Base Values
 	base_money_value = base_money_over_growth_curve.sample(growth)
 	base_satisfaction_decay_value = base_satisfaction_decay_over_growth_curve.sample(growth)
@@ -72,6 +82,19 @@ func _tick(delta : float) -> void:
 	
 	generate_money()
 	tick_stats()
+
+func _process(delta : float) -> void:
+	#Monster Growth
+	time_passed += delta
+	growth = growth_over_time_curve.sample(time_passed)
+	
+	if(growth_value_to_transform <= growth and !ready_to_transform):
+		ready_to_transform = true
+	
+	if(ready_to_transform and IncrementalGameManager.shop_is_up and !has_transformed):
+		on_transformation.emit()
+		BannerManager.display_on_banner(TRANSFORMATION_TEXT,TRANSFORMATION_TEXT_TIME)
+		has_transformed = true
 
 #stats decay increases as growth increases
 func tick_stats() -> void : 

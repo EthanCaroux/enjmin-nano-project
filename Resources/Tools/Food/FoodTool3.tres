@@ -7,9 +7,9 @@
 
 [resource]
 script = ExtResource("3_dpnek")
-VALUE = 30.0
-MONEY_GENERATED = 50.0
-COOLDOWN = 4.0
+VALUE = 35.0
+MONEY_GENERATED = 325.0
+COOLDOWN = 3.0
 UPGRADE = ExtResource("3_v7bov")
 NAME = "Wet Dog Food"
 UPGRADE_COST = 1500.0

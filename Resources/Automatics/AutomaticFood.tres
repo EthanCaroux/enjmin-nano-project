@@ -5,8 +5,11 @@
 
 [resource]
 script = ExtResource("1_72r7a")
-NAME = "AutomaticFood"
-COST = 20
+MONEY_GENERATED_PER_TICK = 100.0
+COOLDOWN = 8.0
+NAME = "Food Dispencer"
+COST = 120
 SHOP_IMAGE = ExtResource("1_k68ph")
+BOUGHT_SHOP_IMAGE = ExtResource("1_k68ph")
 SCENE_SPRITE_FULL = ExtResource("1_k68ph")
 metadata/_custom_type_script = "uid://ld3ixssmf3pf"

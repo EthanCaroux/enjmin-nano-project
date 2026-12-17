@@ -69,26 +69,18 @@ func end_tutorial_mode() -> void:
 func _unhandled_input(event) -> void:
 	if is_in_ending_mode:
 		return
-	
+
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		if event is InputEventKey:
-			if event.is_action_pressed("ui_cancel"):
-				get_tree().quit()
-	
-	# Has moved the mouse
-	if event is InputEventMouseMotion:
-		# What edge of the screen was touched
-		var value : TouchedEdge = get_touched_edge(event.position)
-		
-		# Cursor isnt outside window
-		var in_window : bool = is_cursor_in_window(event.position)
-		
-		# Ensure player has left the edge they previously touched
-		var left_edge : bool = last_touched_edge == TouchedEdge.NONE
-		
-		if (in_window and left_edge):
-			on_touched_edge(value)
-	
+		if event is InputEventKey and event.is_action_pressed("ui_cancel"):
+			get_tree().quit()
+
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		var edge := get_available_edge_under_mouse()
+		if edge != TouchedEdge.NONE:
+			on_touched_edge(edge)
+			get_viewport().set_input_as_handled()
+			return
+
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_LEFT:
 			on_touched_edge(TouchedEdge.LEFT)
@@ -97,10 +89,13 @@ func _unhandled_input(event) -> void:
 		elif event.keycode == KEY_DOWN:
 			on_touched_edge(TouchedEdge.BOTTOM)
 
-
 func _process(delta : float) -> void:
 	viewport_size = get_viewport().get_visible_rect().size
 	update_camera(delta)
+	CursorManager.request_pointer(self, get_available_edge_under_mouse() != TouchedEdge.NONE)
+
+func _exit_tree() -> void:
+	CursorManager.request_pointer(self, false)
 
 func update_camera(delta : float) -> void:
 	var target : Node3D = current_camera_target 
@@ -141,25 +136,40 @@ func on_touched_edge(touched_edge: TouchedEdge) -> void:
 	
 	update_hud()
 
-func get_touched_edge(mouse_pos) -> TouchedEdge:
-	var touched_edge : TouchedEdge = TouchedEdge.NONE
-	
-	# Left edge
-	if (mouse_pos.x < mouse_screen_border_size_sides):
+func get_touched_edge(mouse_pos : Vector2) -> TouchedEdge:
+	if mouse_pos.x < mouse_screen_border_size_sides:
 		return TouchedEdge.LEFT
-		
-	# Right edge
-	elif (mouse_pos.x > viewport_size.x - mouse_screen_border_size_sides):
+	elif mouse_pos.x > viewport_size.x - mouse_screen_border_size_sides:
 		return TouchedEdge.RIGHT
-		
-	# Bottom edge
-	elif (mouse_pos.y > viewport_size.y - mouse_screen_border_size_bottom):
+	elif mouse_pos.y > viewport_size.y - mouse_screen_border_size_bottom:
 		return TouchedEdge.BOTTOM
-		
-	if last_touched_edge != TouchedEdge.NONE and touched_edge == TouchedEdge.NONE:
-		last_touched_edge = TouchedEdge.NONE
-	
-	return touched_edge
+	return TouchedEdge.NONE
+
+func is_edge_available(edge : TouchedEdge) -> bool:
+	# Mirrors the logic in on_touched_edge and update_hud so hover and click agree
+	if is_in_screen_mode:
+		return edge == TouchedEdge.BOTTOM
+	if camera_wrap_around:
+		return edge == TouchedEdge.LEFT or edge == TouchedEdge.RIGHT
+	match edge:
+		TouchedEdge.LEFT:
+			return current_camera_position > 0
+		TouchedEdge.RIGHT:
+			return current_camera_position < camera_positions.size() - 1
+	return false
+
+func get_available_edge_under_mouse() -> TouchedEdge:
+	if is_in_tutorial_mode or is_in_ending_mode:
+		return TouchedEdge.NONE
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		return TouchedEdge.NONE
+	var edge := get_touched_edge(get_viewport().get_mouse_position())
+	if edge != TouchedEdge.NONE and is_edge_available(edge):
+		return edge
+	return TouchedEdge.NONE
+
+func is_over_clickable_edge() -> bool:
+	return get_available_edge_under_mouse() != TouchedEdge.NONE
 
 func toggle_screen_mode(active : bool):
 	if is_in_tutorial_mode:
@@ -185,9 +195,12 @@ func update_hud():
 	if is_in_tutorial_mode:
 		return
 	
-	var visible_left : bool = !is_in_screen_mode && current_camera_position > 0
-	var visible_right : bool = !is_in_screen_mode && current_camera_position < camera_positions.size()-1
-	playerHUD.update_edges_available(visible_left, visible_right, is_in_screen_mode)
+	if !camera_wrap_around:
+		var visible_left : bool = !is_in_screen_mode && current_camera_position > 0
+		var visible_right : bool = !is_in_screen_mode && current_camera_position < camera_positions.size()-1
+		playerHUD.update_edges_available(visible_left, visible_right, is_in_screen_mode)
+	else:
+		playerHUD.update_edges_available(!is_in_screen_mode, !is_in_screen_mode, is_in_screen_mode)
 
 func is_cursor_in_window(mouse_position) -> bool:
 	var win := get_window()

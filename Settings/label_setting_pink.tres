@@ -1,0 +1,10 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://cjhr21iphcegv"]
+
+[ext_resource type="FontFile" uid="uid://dbna2ggyhwnkn" path="res://Visuals/Fonts/KOMIKAX_.ttf" id="1_x6j1b"]
+
+[resource]
+font = ExtResource("1_x6j1b")
+font_size = 64
+font_color = Color(0.972549, 0.6117647, 0.654902, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)

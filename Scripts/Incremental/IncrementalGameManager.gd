@@ -17,6 +17,8 @@ var tick_cooldown : float = 1
 # Items
 var StationaryItems : Array[Automatic]
 
+var shop_is_up : bool
+
 func _ready() -> void:
 	if(FollowsGameManager) :
 		return
@@ -33,6 +35,13 @@ func setup(value : float) -> void:
 	monster.start()
 	tick_cooldown = value
 	tick_timer = tick_cooldown
+
+func reset() -> void:
+	money = 0
+	monster.reset()
+	for item in StationaryItems :
+		item.reset()
+	StationaryItems.clear()
 
 func tick(delta: float) -> void:
 	on_process.emit(delta)
