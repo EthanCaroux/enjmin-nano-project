@@ -1,7 +1,8 @@
 extends Node
 
-@export var emitter : FmodEventEmitter2D
+@export var emitter : FmodEventEmitter3D
 @export var emitter_screamer : FmodEventEmitter3D
+@export var emitter_lofi : FmodEventEmitter3D
 @export var max_value := 6.0
 
 var value := 2
@@ -11,7 +12,8 @@ enum AmbienceMode {
 	Onboarding,
 	Kawaii,
 	Kowaii,
-	Screamer
+	Screamer,
+	GoodEnding
 }
 
 func _ready() -> void:
@@ -21,6 +23,7 @@ func _ready() -> void:
 	emitter.set_parameter("Flipometre", value)
 
 func set_mode(mode : AmbienceMode):
+	emitter_lofi.stop()
 	match mode:
 		AmbienceMode.MainMenu:
 			value = 1
@@ -33,3 +36,6 @@ func set_mode(mode : AmbienceMode):
 		AmbienceMode.Screamer:
 			value = 0
 			emitter_screamer.play()
+		AmbienceMode.GoodEnding:
+			value = 0
+			emitter_lofi.play()
