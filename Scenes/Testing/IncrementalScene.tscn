@@ -35,7 +35,8 @@ albedo_texture = ExtResource("7_qnuqv")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
 
 [node name="MonsterModelManager" parent="." unique_id=662822867 instance=ExtResource("1_ohq1e")]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.1300087, 0, -0.54292154)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.12975311, -0.0027227402, -0.5412297)
+visible = false
 
 [node name="SubViewportCamera" type="SubViewport" parent="." unique_id=1707367874]
 size = Vector2i(1920, 1080)
@@ -71,7 +72,7 @@ mesh = SubResource("PlaneMesh_4kxuq")
 surface_material_override/0 = SubResource("StandardMaterial3D_dtb4o")
 
 [node name="FoodAutomation" type="Sprite3D" parent="." unique_id=296216364 node_paths=PackedStringArray("sprite")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2482214, 0.374, -0.72700626)
+transform = Transform3D(0.5172429, 0, 0, 0, 0.5172429, 0, 0, 0, 1, 0.81416035, 0.20653304, 0.0245291)
 pixel_size = 0.0007
 texture = ExtResource("7_utkdh")
 script = ExtResource("7_ohq1e")
@@ -79,7 +80,7 @@ sprite = NodePath(".")
 STAT_TO_TARGET = 0
 
 [node name="FunAutomation" type="Sprite3D" parent="." unique_id=976373372 node_paths=PackedStringArray("sprite")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.734, 0.239, -0.61)
+transform = Transform3D(1.6612767, 0, 0, 0, 1.6612767, 0, 0, 0, 1, 0.61037254, 0.3755965, -0.61)
 pixel_size = 0.0007
 texture = ExtResource("9_shlo3")
 script = ExtResource("7_ohq1e")
