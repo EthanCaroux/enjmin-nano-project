@@ -17,6 +17,7 @@ func _init() -> void:
 	TARGETED_STAT = STAT_TO_TARGET
 
 func click_fun() -> void:
+	BannerManager.display_on_banner("lalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalalala", 2.0)
 	IncrementalGameManager.gain_money(MONEY_GENERATED_PER_CLICK)
 	IncrementalGameManager.monster.get_stat_by_type(TARGETED_STAT).add(VALUE_PER_CLICK)
 
