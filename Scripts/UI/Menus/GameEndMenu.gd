@@ -7,13 +7,15 @@ extends Control
 @export var restart_button: Button
 @export var quit_button: Button
 
-
 func _ready() -> void:
 	restart_button.pressed.connect(_on_restart_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
 	_show_ending_image(GameManager.current_ending)
 
 func _show_ending_image(ending : GameManager.EndingTypes) -> void:
+	if not ending_image:
+		return
+		
 	var index := ending as int
 	if index < 0 or index >= ending_images.size():
 		return

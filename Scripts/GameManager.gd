@@ -24,6 +24,7 @@ var lightbulb_blink_timer
 @export var interactables : Array[Interactable]
 @export var phone_interactable : InteractableModelAndLight
 @export var lightbulb_interactable : InteractableLightbulb
+@export var true_end_screen : TrueEndScreen
 
 @export_category("Ending")
 @export_file("*.tscn")  var END_SCREEN_PATH : String
@@ -36,10 +37,10 @@ enum EndingTypes {
 
 func _ready() -> void:
 	IncrementalGameManager.setup(tick_cooldown)
-	AudioAmbienceManager.set_mode(AudioAmbienceManager.AmbienceMode.Kawaii)
 	tick_timer = tick_cooldown
 	rand_interact_timer = trigger_random_interactable_cooldown
 	lightbulb_blink_timer = trigger_lightbulb_blink
+	pause_timers = false
 	
 	# Start tutorial with a short delay for setup
 	get_tree().create_timer(0.1).timeout.connect(start_tutorial)
@@ -79,15 +80,22 @@ func start_tutorial():
 	is_in_tutorial = true
 	player_controller.start_tutorial_mode()
 	get_tree().create_timer(tutorial_duration).timeout.connect(end_tutorial)
+	AudioAmbienceManager.set_mode(AudioAmbienceManager.AmbienceMode.Onboarding)
 
 func end_tutorial():
 	is_in_tutorial = false
 	player_controller.end_tutorial_mode()
 	phone_interactable.interact()
+	AudioAmbienceManager.set_mode(AudioAmbienceManager.AmbienceMode.Kawaii)
 
-func go_to_ending(ending: EndingTypes) -> void:
-	current_ending = ending
-	get_tree().change_scene_to_file(END_SCREEN_PATH)
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_1:
+			game_end(EndingTypes.BadKawaii)
+		elif event.keycode == KEY_2:
+			game_end(EndingTypes.BadKowaii)
+		elif event.keycode == KEY_3:
+			game_end(EndingTypes.Good)
 
 func game_end_auto():
 	if monster_model.monster_is_kawaii():
@@ -96,15 +104,18 @@ func game_end_auto():
 		game_end(EndingTypes.BadKowaii)
 
 func game_end(ending: EndingTypes) -> void:
+	pause_timers = true
+	current_ending = ending
 	match ending:
 		EndingTypes.BadKawaii:
 			AudioAmbienceManager.set_mode(AudioAmbienceManager.AmbienceMode.MainMenu)
-			go_to_ending(ending)
+			get_tree().change_scene_to_file(END_SCREEN_PATH)
 
 		EndingTypes.BadKowaii:
 			AudioAmbienceManager.set_mode(AudioAmbienceManager.AmbienceMode.Screamer)
-			go_to_ending(ending)
+			get_tree().change_scene_to_file(END_SCREEN_PATH)
 
 		EndingTypes.Good:
-			player_controller.is_in_ending_mode = true
-			AudioAmbienceManager.set_mode(AudioAmbienceManager.AmbienceMode.Screamer)
+			player_controller.set_to_ending_mode()
+			AudioAmbienceManager.set_mode(AudioAmbienceManager.AmbienceMode.GoodEnding)
+			true_end_screen.activate()
