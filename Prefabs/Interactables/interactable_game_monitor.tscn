@@ -249,7 +249,7 @@ sub_viewport = NodePath("SubViewport_UI")
 model_outline = NodePath("Model/Monitor_Outline")
 model_normal = NodePath("Model/Monitor_Normal")
 screen_quad = NodePath("PCScreen")
-fake_cursor = NodePath("SubViewport_UI/IncrementalUI/CanvasLayer/FakeCursor")
+fake_cursor = NodePath("SubViewport_UI/IncrementalUI/Game/CanvasLayer/FakeCursor")
 cursor_arrow = ExtResource("2_xrjic")
 cursor_hand = ExtResource("3_cc0gy")
 active = true
@@ -282,7 +282,7 @@ size = Vector2i(1920, 1080)
 
 [node name="IncrementalUI" parent="SubViewport_UI" unique_id=2127670864 instance=ExtResource("5_cc0gy")]
 
-[node name="BackgroundTexture" parent="SubViewport_UI/IncrementalUI" index="0" unique_id=2081541051]
+[node name="BackgroundTexture" parent="SubViewport_UI/IncrementalUI/Game" parent_id_path=PackedInt32Array(2127670864, 889330784) index="0" unique_id=2081541051]
 texture = SubResource("ViewportTexture_cc0gy")
 
 [editable path="SubViewport_UI/IncrementalUI"]

@@ -32,19 +32,19 @@ ssao_intensity = 6.75
 
 [sub_resource type="Compositor" id="Compositor_cs8a0"]
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_3ldin"]
+viewport_path = NodePath("SubViewport_UI")
+
 [sub_resource type="ViewportTexture" id="ViewportTexture_7d3dq"]
 viewport_path = NodePath("SubViewport_UI")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_yg1ar"]
-viewport_path = NodePath("SubViewport_UI")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dmtsl"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yg1ar"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_7d3dq")
+albedo_texture = SubResource("ViewportTexture_3ldin")
 emission_enabled = true
-emission_texture = SubResource("ViewportTexture_yg1ar")
+emission_texture = SubResource("ViewportTexture_7d3dq")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_csd4b"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_dmtsl"]
 viewport_path = NodePath("../../../../IncrementalScene/SubViewportCamera")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ha841"]
@@ -1312,15 +1312,17 @@ camera_position_screen = NodePath("../CameraPositions/CamPosScreen")
 camera_position_screen_zoomed = NodePath("../CameraPositions/CamPosScreenZoomed")
 camera_position_ending = NodePath("../CameraPositions/CamPosTrueEnding")
 
-[node name="GameManager" type="Node" parent="." unique_id=990633746 node_paths=PackedStringArray("player_controller", "monster_model", "interactables", "phone_interactable", "lightbulb_interactable", "true_end_screen")]
+[node name="GameManager" type="Node" parent="." unique_id=990633746 node_paths=PackedStringArray("player_controller", "monster_model", "interruptions", "phone_interactable", "lightbulb_interactable", "true_end_screen", "interruption_manager")]
 script = ExtResource("1_uk12x")
 tutorial_duration = 30.0
 player_controller = NodePath("../PlayerController")
 monster_model = NodePath("../IncrementalScene/MonsterModelManager")
-interactables = [NodePath("../Interactables/Television"), NodePath("../Interactables/Curtains"), NodePath("../Interactables/Lightbulb")]
+interruptions = [NodePath("../Interactables/Phone"), NodePath("../Interactables/Television"), NodePath("../Interactables/Curtains")]
+interruption_texts = Array[String](["HANG  OFF THE PHONE\\nDONT ANSWER TO ANYBODY", "TURN OFF THE TELEVISION\\nDONT BE DISTRACTED", "CLOSE THE CURTAINS\\nDONT LOOK OUTSIDE"])
 phone_interactable = NodePath("../Interactables/Phone")
 lightbulb_interactable = NodePath("../Interactables/Lightbulb")
 true_end_screen = NodePath("../TrueEndingScene")
+interruption_manager = NodePath("../Interactables/GameMonitor/SubViewport_UI/IncrementalUI")
 END_SCREEN_PATH = "uid://bpebvjialhoxj"
 metadata/_custom_type_script = "uid://q45une6x2o6b"
 
@@ -1375,12 +1377,12 @@ transform = Transform3D(-0.858286, -0.024639398, -0.51257986, -0.086739786, 0.99
 player_controller = NodePath("../../PlayerController")
 
 [node name="PCScreen" parent="Interactables/GameMonitor" index="2" unique_id=1769612645]
-material_override = SubResource("StandardMaterial3D_dmtsl")
+material_override = SubResource("StandardMaterial3D_yg1ar")
 
-[node name="BackgroundTexture" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI" parent_id_path=PackedInt32Array(841829914, 2127670864) index="0" unique_id=2081541051]
-texture = SubResource("ViewportTexture_csd4b")
+[node name="BackgroundTexture" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/Game" parent_id_path=PackedInt32Array(841829914, 2127670864, 889330784) index="0" unique_id=2081541051]
+texture = SubResource("ViewportTexture_dmtsl")
 
-[node name="Lose" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/LoseScreen" parent_id_path=PackedInt32Array(841829914, 2127670864, 1036213171) index="1" unique_id=721093596]
+[node name="Lose" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/Game/LoseScreen" parent_id_path=PackedInt32Array(841829914, 2127670864, 1036213171) index="1" unique_id=721093596]
 event_name = ""
 event_guid = "{00000000-0000-0000-0000-000000000000}"
 
@@ -1397,6 +1399,7 @@ transform = Transform3D(-0.73296535, 0, 1.0125521, 0, 1.25, 0, -1.0125521, 0, -0
 [node name="IncrementalScene" parent="." unique_id=423854651 instance=ExtResource("10_pjxf3")]
 
 [node name="TrueEndingScene" type="Node3D" parent="." unique_id=305998987 node_paths=PackedStringArray("label", "restart_button", "quit_button", "model_anim")]
+visible = false
 script = ExtResource("10_7d3dq")
 main_scene_path = "uid://cn8w0s602sa51"
 label = NodePath("GameEndUI/Label")
