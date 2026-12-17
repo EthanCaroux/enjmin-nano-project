@@ -20,7 +20,7 @@ var audio_played : bool = false
 
 func _ready() -> void:
 	stat = IncrementalGameManager.monster.get_stat_by_type(STAT_TO_DISPLAY)
-	IncrementalGameManager.on_tick.connect(_tick)
+	IncrementalGameManager.on_process.connect(_tick)
 	
 	_refresh()
 	ratio = target_ratio
