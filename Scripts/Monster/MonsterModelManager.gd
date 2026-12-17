@@ -28,7 +28,7 @@ var last_growth : float
 func _ready() -> void:
 	switch_monster_type(MonsterTypes.Kawaii)
 	ToolManager.on_tool_used.connect(on_tool_used)
-	ToolManager.on_upgraded_to_raw_meat_tool.connect(switch_to_kowaii)
+	IncrementalGameManager.monster.on_transformation.connect(switch_to_kowaii)
 	
 	anim_kawaii.animation_finished.connect(_on_anim_finished.bind(anim_kawaii))
 	anim_kowaii.animation_finished.connect(_on_anim_finished.bind(anim_kowaii))

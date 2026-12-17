@@ -8,9 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://ct3viwgluabi5" path="res://Prefabs/Interactables/interactable_tv.tscn" id="7_csd4b"]
 [ext_resource type="PackedScene" uid="uid://cb5ysswnwvgrv" path="res://Prefabs/Interactables/interactable_lightbulb.tscn" id="8_4mvcx"]
 [ext_resource type="PackedScene" uid="uid://512ngblv4hmj" path="res://Prefabs/Interactables/interactable_curtains.tscn" id="9_2norl"]
-[ext_resource type="Script" uid="uid://dmcmqd1cubbfs" path="res://Scripts/TrueEndScreen.gd" id="10_7d3dq"]
+[ext_resource type="Script" uid="uid://dmcmqd1cubbfs" path="res://Scripts/UI/Screens/TrueEndScreen.gd" id="10_7d3dq"]
 [ext_resource type="PackedScene" uid="uid://e80e22achvu" path="res://Scenes/Testing/IncrementalScene.tscn" id="10_pjxf3"]
-[ext_resource type="Script" uid="uid://cttm7hult83m1" path="res://Scripts/UI/Menus/GameEndMenu.gd" id="11_hqxbx"]
 [ext_resource type="Material" uid="uid://ytgrmwkgxbl" path="res://Visuals/creature/kowaii/kawai_creature_material.tres" id="11_yg1ar"]
 [ext_resource type="Material" uid="uid://d1sbu8kj4f1i8" path="res://Visuals/creature/kowaii/kowaii_creature_material_alt.tres" id="12_dmtsl"]
 
@@ -33,19 +32,19 @@ ssao_intensity = 6.75
 
 [sub_resource type="Compositor" id="Compositor_cs8a0"]
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_3ldin"]
+viewport_path = NodePath("SubViewport_UI")
+
 [sub_resource type="ViewportTexture" id="ViewportTexture_7d3dq"]
 viewport_path = NodePath("SubViewport_UI")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_yg1ar"]
-viewport_path = NodePath("SubViewport_UI")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dmtsl"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yg1ar"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_7d3dq")
+albedo_texture = SubResource("ViewportTexture_3ldin")
 emission_enabled = true
-emission_texture = SubResource("ViewportTexture_yg1ar")
+emission_texture = SubResource("ViewportTexture_7d3dq")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_csd4b"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_dmtsl"]
 viewport_path = NodePath("../../../../IncrementalScene/SubViewportCamera")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ha841"]
@@ -1313,14 +1312,17 @@ camera_position_screen = NodePath("../CameraPositions/CamPosScreen")
 camera_position_screen_zoomed = NodePath("../CameraPositions/CamPosScreenZoomed")
 camera_position_ending = NodePath("../CameraPositions/CamPosTrueEnding")
 
-[node name="GameManager" type="Node" parent="." unique_id=990633746 node_paths=PackedStringArray("player_controller", "monster_model", "interactables", "phone_interactable", "lightbulb_interactable", "true_end_screen")]
+[node name="GameManager" type="Node" parent="." unique_id=990633746 node_paths=PackedStringArray("player_controller", "monster_model", "interruptions", "phone_interactable", "lightbulb_interactable", "true_end_screen", "interruption_manager")]
 script = ExtResource("1_uk12x")
+tutorial_duration = 30.0
 player_controller = NodePath("../PlayerController")
 monster_model = NodePath("../IncrementalScene/MonsterModelManager")
-interactables = [NodePath("../Interactables/Television"), NodePath("../Interactables/Curtains"), NodePath("../Interactables/Lightbulb")]
+interruptions = [NodePath("../Interactables/Phone"), NodePath("../Interactables/Television"), NodePath("../Interactables/Curtains")]
+interruption_texts = Array[String](["HANG  OFF THE PHONE\\nDONT ANSWER TO ANYBODY", "TURN OFF THE TELEVISION\\nDONT BE DISTRACTED", "CLOSE THE CURTAINS\\nDONT LOOK OUTSIDE"])
 phone_interactable = NodePath("../Interactables/Phone")
 lightbulb_interactable = NodePath("../Interactables/Lightbulb")
 true_end_screen = NodePath("../TrueEndingScene")
+interruption_manager = NodePath("../Interactables/GameMonitor/SubViewport_UI/IncrementalUI")
 END_SCREEN_PATH = "uid://bpebvjialhoxj"
 metadata/_custom_type_script = "uid://q45une6x2o6b"
 
@@ -1375,12 +1377,12 @@ transform = Transform3D(-0.858286, -0.024639398, -0.51257986, -0.086739786, 0.99
 player_controller = NodePath("../../PlayerController")
 
 [node name="PCScreen" parent="Interactables/GameMonitor" index="2" unique_id=1769612645]
-material_override = SubResource("StandardMaterial3D_dmtsl")
+material_override = SubResource("StandardMaterial3D_yg1ar")
 
-[node name="BackgroundTexture" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI" parent_id_path=PackedInt32Array(841829914, 2127670864) index="0" unique_id=2081541051]
-texture = SubResource("ViewportTexture_csd4b")
+[node name="BackgroundTexture" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/Game" parent_id_path=PackedInt32Array(841829914, 2127670864, 889330784) index="0" unique_id=2081541051]
+texture = SubResource("ViewportTexture_dmtsl")
 
-[node name="Lose" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/LoseScreen" parent_id_path=PackedInt32Array(841829914, 2127670864, 1036213171) index="1" unique_id=721093596]
+[node name="Lose" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/Game/LoseScreen" parent_id_path=PackedInt32Array(841829914, 2127670864, 1036213171) index="1" unique_id=721093596]
 event_name = ""
 event_guid = "{00000000-0000-0000-0000-000000000000}"
 
@@ -1397,12 +1399,14 @@ transform = Transform3D(-0.73296535, 0, 1.0125521, 0, 1.25, 0, -1.0125521, 0, -0
 [node name="IncrementalScene" parent="." unique_id=423854651 instance=ExtResource("10_pjxf3")]
 
 [node name="TrueEndingScene" type="Node3D" parent="." unique_id=305998987 node_paths=PackedStringArray("label", "restart_button", "quit_button", "model_anim")]
+visible = false
 script = ExtResource("10_7d3dq")
 main_scene_path = "uid://cn8w0s602sa51"
 label = NodePath("GameEndUI/Label")
 restart_button = NodePath("GameEndUI/Button_TryAgain")
 quit_button = NodePath("GameEndUI/Button_Quit")
 model_anim = NodePath("Model_Kowaii_Irl/AnimationPlayer")
+chars_per_second = 50.0
 
 [node name="Model_Kowaii_Irl" type="Node3D" parent="TrueEndingScene" unique_id=1304018338]
 transform = Transform3D(0.17096363, 0, -0.11312136, 0, 0.205, 0, 0.11312136, 0, 0.17096363, -1.6131097, 0, 0.16329563)
@@ -1750,16 +1754,13 @@ skeleton = NodePath("..")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="TrueEndingScene/Model_Kowaii_Irl" unique_id=1502722466]
 libraries/ = SubResource("AnimationLibrary_5w4po")
 
-[node name="GameEndUI" type="Control" parent="TrueEndingScene" unique_id=1411148025 node_paths=PackedStringArray("restart_button", "quit_button")]
+[node name="GameEndUI" type="Control" parent="TrueEndingScene" unique_id=1411148025]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("11_hqxbx")
-restart_button = NodePath("Button_TryAgain")
-quit_button = NodePath("Button_Quit")
 
 [node name="Button_TryAgain" type="Button" parent="TrueEndingScene/GameEndUI" unique_id=1479955219]
 layout_mode = 1

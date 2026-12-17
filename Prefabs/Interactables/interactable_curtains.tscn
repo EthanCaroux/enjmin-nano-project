@@ -89,7 +89,7 @@ model_inactive = NodePath("Model/Curtains_Closed")
 light_source = NodePath("WindowLight")
 sound_on = NodePath("Sound_On")
 sound_off = NodePath("Sound_Off")
-active = true
+is_not_player_enableable = true
 
 [node name="Model" type="CollisionShape3D" parent="." unique_id=372208612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.677191, 1.005528, -4.1274424)
