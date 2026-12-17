@@ -185,9 +185,12 @@ func update_hud():
 	if is_in_tutorial_mode:
 		return
 	
-	var visible_left : bool = !is_in_screen_mode && current_camera_position > 0
-	var visible_right : bool = !is_in_screen_mode && current_camera_position < camera_positions.size()-1
-	playerHUD.update_edges_available(visible_left, visible_right, is_in_screen_mode)
+	if !camera_wrap_around:
+		var visible_left : bool = !is_in_screen_mode && current_camera_position > 0
+		var visible_right : bool = !is_in_screen_mode && current_camera_position < camera_positions.size()-1
+		playerHUD.update_edges_available(visible_left, visible_right, is_in_screen_mode)
+	else:
+		playerHUD.update_edges_available(!is_in_screen_mode, !is_in_screen_mode, is_in_screen_mode)
 
 func is_cursor_in_window(mouse_position) -> bool:
 	var win := get_window()
