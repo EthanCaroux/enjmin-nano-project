@@ -17,7 +17,7 @@ func start() -> void:
 	pass
 
 func reset() -> void:
-	pass
+	activated = false
 
 func try_buy() -> void:
 	if(IncrementalGameManager.money > COST and !activated):

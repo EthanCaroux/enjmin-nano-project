@@ -59,6 +59,10 @@ func reset() -> void:
 		
 	for key in MonsterRegularStats.keys():
 		MonsterRegularStats[key].reset()
+	
+	time_passed = 0
+	has_transformed = false
+	ready_to_transform = false
 
 # Similar to process; but instead of being called every frame it's called depending on game speed
 func _tick(delta : float) -> void:

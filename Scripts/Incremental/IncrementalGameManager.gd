@@ -36,6 +36,13 @@ func setup(value : float) -> void:
 	tick_cooldown = value
 	tick_timer = tick_cooldown
 
+func reset() -> void:
+	money = 0
+	monster.reset()
+	for item in StationaryItems :
+		item.reset()
+	StationaryItems.clear()
+
 func tick(delta: float) -> void:
 	on_process.emit(delta)
 	if(monster == null) : return

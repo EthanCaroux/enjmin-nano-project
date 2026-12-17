@@ -6,8 +6,6 @@ extends Control
 @export var ending_image: TextureRect
 @export var restart_button: Button
 @export var quit_button: Button
-@export var text_kawaii : Label
-@export var text_kowaii : Label
 
 func _ready() -> void:
 	restart_button.pressed.connect(_on_restart_pressed)
@@ -22,10 +20,9 @@ func _show_ending_image(ending : GameManager.EndingTypes) -> void:
 	if index < 0 or index >= ending_images.size():
 		return
 	ending_image.texture = ending_images[index]
-	text_kawaii.visible = ending == GameManager.EndingTypes.BadKawaii
-	text_kowaii.visible = ending == GameManager.EndingTypes.BadKowaii
 
 func _on_restart_pressed() -> void:
+	IncrementalGameManager.reset()
 	get_tree().paused = false
 	get_tree().change_scene_to_file(main_scene_path)
 

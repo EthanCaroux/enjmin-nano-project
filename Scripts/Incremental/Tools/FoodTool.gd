@@ -48,8 +48,6 @@ func ready_to_use() -> bool :
 
 func upgrade_tool() -> void:
 	if(IncrementalGameManager.money >= UPGRADE_COST and TOOL_UPGRADE != null):
-		if UPGRADE.NAME == "Raw Meat":
-			ToolManager.has_acquired_raw_meat_tool()
 		IncrementalGameManager.gain_money(-UPGRADE_COST)
 		ToolManager.foodTool = UPGRADE
 		ToolManager.on_tool_changed.emit(TARGETED_STAT)
