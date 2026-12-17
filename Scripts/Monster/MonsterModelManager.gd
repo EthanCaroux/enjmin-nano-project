@@ -87,6 +87,7 @@ func switch_monster_type(value : MonsterTypes):
 			monster_kawaii.visible = false
 			monster_kowaii.visible = true
 			anim_kowaii.play("IDLE")
+			AudioAmbienceManager.set_mode(AudioAmbienceManager.AmbienceMode.Kowaii)
 
 func switch_to_kowaii():
 	switch_monster_type(MonsterTypes.Kowaii)

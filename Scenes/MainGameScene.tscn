@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://q45une6x2o6b" path="res://Scripts/GameManager.gd" id="1_uk12x"]
 [ext_resource type="PackedScene" uid="uid://1ge5b3unth3l" path="res://Prefabs/Player/player_controller.tscn" id="2_hqxbx"]
 [ext_resource type="PackedScene" uid="uid://bb7nwq1e8gdt3" path="res://Visuals/Room/room.tscn" id="3_3ldin"]
-[ext_resource type="Script" uid="uid://cjwq1q08p4x3o" path="res://Scripts/Audio/AudioAmbienceManager.gd" id="4_7d3dq"]
 [ext_resource type="PackedScene" uid="uid://dler3a6byw3ly" path="res://Prefabs/Interactables/interactable_game_monitor.tscn" id="5_yg1ar"]
 [ext_resource type="PackedScene" uid="uid://bhm1vyse7tssm" path="res://Prefabs/Interactables/interactable_phone.tscn" id="6_dmtsl"]
 [ext_resource type="PackedScene" uid="uid://ct3viwgluabi5" path="res://Prefabs/Interactables/interactable_tv.tscn" id="7_csd4b"]
@@ -30,29 +29,27 @@ ssao_intensity = 6.75
 
 [sub_resource type="Compositor" id="Compositor_cs8a0"]
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_7hgva"]
+viewport_path = NodePath("SubViewport_UI")
+
 [sub_resource type="ViewportTexture" id="ViewportTexture_uk12x"]
 viewport_path = NodePath("SubViewport_UI")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_hqxbx"]
-viewport_path = NodePath("SubViewport_UI")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ldin"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hqxbx"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_uk12x")
+albedo_texture = SubResource("ViewportTexture_7hgva")
 emission_enabled = true
-emission_texture = SubResource("ViewportTexture_hqxbx")
+emission_texture = SubResource("ViewportTexture_uk12x")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_7d3dq"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_3ldin"]
 viewport_path = NodePath("../../../../IncrementalScene/SubViewportCamera")
 
 [node name="3dControllerTestScene" type="Node3D" unique_id=1045989738]
 
-[node name="GameManager" type="Node" parent="." unique_id=990633746 node_paths=PackedStringArray("player_controller", "monster_model", "audio_ambience_manager", "interactables", "phone_interactable", "lightbulb_interactable")]
+[node name="GameManager" type="Node" parent="." unique_id=990633746 node_paths=PackedStringArray("player_controller", "monster_model", "interactables", "phone_interactable", "lightbulb_interactable")]
 script = ExtResource("1_uk12x")
-tutorial_duration = 30.0
 player_controller = NodePath("../PlayerController")
 monster_model = NodePath("../IncrementalScene/MonsterModelManager")
-audio_ambience_manager = NodePath("../Lighting/SoundAmbience")
 interactables = [NodePath("../Interactables/Television"), NodePath("../Interactables/Curtains"), NodePath("../Interactables/Lightbulb")]
 phone_interactable = NodePath("../Interactables/Phone")
 lightbulb_interactable = NodePath("../Interactables/Lightbulb")
@@ -89,16 +86,6 @@ light_energy = 0.2
 area_range = 217.055
 area_size = Vector2(0.955, 1.035)
 
-[node name="SoundAmbience" type="FmodEventEmitter2D" parent="Lighting" unique_id=1165551166 node_paths=PackedStringArray("emitter")]
-event_name = "event:/AMBS/Ambs"
-event_guid = "{7e06f1b1-03dd-4579-bbe8-225aac75733d}"
-autoplay = true
-fmod_parameters/Flipometre/id = 5877050755565614356
-fmod_parameters/Flipometre = 0.0
-fmod_parameters/Flipometre/variant_type = 3
-script = ExtResource("4_7d3dq")
-emitter = NodePath(".")
-
 [node name="CameraPositions" type="Node3D" parent="." unique_id=1281760282]
 
 [node name="CamPosDesk" type="Node3D" parent="CameraPositions" unique_id=701548277]
@@ -125,10 +112,10 @@ transform = Transform3D(-0.858286, -0.024639398, -0.51257986, -0.086739786, 0.99
 player_controller = NodePath("../../PlayerController")
 
 [node name="PCScreen" parent="Interactables/GameMonitor" index="2" unique_id=1769612645]
-material_override = SubResource("StandardMaterial3D_3ldin")
+material_override = SubResource("StandardMaterial3D_hqxbx")
 
 [node name="BackgroundTexture" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI" parent_id_path=PackedInt32Array(841829914, 2127670864) index="0" unique_id=2081541051]
-texture = SubResource("ViewportTexture_7d3dq")
+texture = SubResource("ViewportTexture_3ldin")
 
 [node name="Lose" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/LoseScreen" parent_id_path=PackedInt32Array(841829914, 2127670864, 1036213171) index="1" unique_id=721093596]
 event_name = ""

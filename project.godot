@@ -28,6 +28,7 @@ UiAnimations="*uid://cxvlprr6uyofg"
 IncrementalGameManager="*uid://dpbfm3nd7ujhg"
 ToolManager="*uid://bjvv7tp4onfg4"
 CursorManager="*uid://bb7fkyfan41yx"
+AudioAmbienceManager="*uid://dar8gppw73x07"
 
 [display]
 

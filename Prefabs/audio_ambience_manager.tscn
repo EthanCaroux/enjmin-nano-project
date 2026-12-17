@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://pbmxcjdx4c8v"]
+
+[ext_resource type="Script" uid="uid://cjwq1q08p4x3o" path="res://Scripts/Audio/AudioAmbienceManager.gd" id="1_t07ol"]
+
+[node name="SoundAmbience" type="FmodEventEmitter2D" unique_id=1201818022 node_paths=PackedStringArray("emitter", "emitter_screamer")]
+event_name = "event:/AMBS/Ambs"
+event_guid = "{7e06f1b1-03dd-4579-bbe8-225aac75733d}"
+autoplay = true
+fmod_parameters/Flipometre/id = 5877050755565614356
+fmod_parameters/Flipometre = 0.0
+fmod_parameters/Flipometre/variant_type = 3
+script = ExtResource("1_t07ol")
+emitter = NodePath(".")
+emitter_screamer = NodePath("FmodEventEmitter3D")
+max_value = null
+
+[node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="." unique_id=1684106502]
+event_name = "event:/EVENTS/Jumpscare"
+event_guid = "{b856df2a-3f1d-4376-9af8-a61ec12f9317}"
+
+[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=1870626652]
+bank_paths = ["res://Audio/FMODBanks/Desktop/Master.bank"]
