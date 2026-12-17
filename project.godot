@@ -27,6 +27,7 @@ FmodManager="*uid://cds10pm7hwn3p"
 UiAnimations="*uid://cxvlprr6uyofg"
 IncrementalGameManager="*uid://dpbfm3nd7ujhg"
 ToolManager="*uid://bjvv7tp4onfg4"
+CursorManager="*uid://bb7fkyfan41yx"
 
 [display]
 
@@ -34,8 +35,10 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/size/mode=3
 window/size/resizable=false
+window/size/borderless=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/stretch/scale_mode="integer"
 
 [dotnet]
 
