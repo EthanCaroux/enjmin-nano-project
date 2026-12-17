@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://2s2401u03wv3"]
+
+[ext_resource type="Script" uid="uid://bh4vnw700j2ql" path="res://Prefabs/Singletons/BannerManager.gd" id="1_djttd"]
+
+[node name="BannerManager" type="Control" unique_id=1882874553 node_paths=PackedStringArray("RESTING_POSITION", "PIVOT_TO_MOVE", "BANNER_PANEL", "BannerLabel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_djttd")
+RESTING_POSITION = NodePath("Panel/RestPosition")
+PIVOT_TO_MOVE = NodePath("Panel/Control2")
+BANNER_SPEED = 800
+BANNER_PANEL = NodePath("Panel")
+BannerLabel = NodePath("Panel/Control2/Label2")
+
+[node name="Panel" type="Panel" parent="." unique_id=415207289]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -90.0
+offset_right = 960.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RestPosition" type="Control" parent="Panel" unique_id=984159921]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+
+[node name="Control2" type="Control" parent="Panel" unique_id=1436046942]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -21.519997
+offset_right = 39.999992
+offset_bottom = 18.480003
+grow_vertical = 2
+
+[node name="Label2" type="Label" parent="Panel/Control2" unique_id=605534512]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -3499.0
+offset_top = -69.91
+offset_right = -38.999992
+offset_bottom = 67.09
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 100
+text = "Wow"
+horizontal_alignment = 2

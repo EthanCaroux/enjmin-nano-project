@@ -100,8 +100,8 @@ script = ExtResource("1_w20t4")
 model_active = NodePath("Model/TV_On")
 model_inactive = NodePath("Model/TV_Off")
 light_source = NodePath("TVLight")
-sound_on = NodePath("Sound_Start")
-sound_off = NodePath("Sound_Stop")
+sound_on = NodePath("")
+sound_off = NodePath("")
 is_not_player_enableable = true
 
 [node name="Model" type="CollisionShape3D" parent="." unique_id=1452437246]
@@ -119,14 +119,6 @@ mesh = SubResource("PlaneMesh_3uc41")
 [node name="TV_Off" type="MeshInstance3D" parent="Model" unique_id=170287530]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.225, 0)
 mesh = SubResource("ArrayMesh_j31x8")
-
-[node name="Sound_Start" type="FmodEventEmitter3D" parent="." unique_id=956948524]
-event_name = "event:/EVENTS/TV_On"
-event_guid = "{8670c765-3fb1-4793-8de7-f5ef989d7619}"
-
-[node name="Sound_Stop" type="FmodEventEmitter3D" parent="." unique_id=1203870434]
-event_name = "event:/EVENTS/TV_Off"
-event_guid = "{98854454-5a10-424e-83c2-b7a4103852a2}"
 
 [node name="TVLight" type="AreaLight3D" parent="." unique_id=1316659590]
 transform = Transform3D(-1, -2.5639205e-08, 8.357854e-08, 0, 0.9560271, 0.2932783, -8.742278e-08, 0.2932783, -0.9560271, -2.0611399e-08, -0.10633826, 0.23576695)

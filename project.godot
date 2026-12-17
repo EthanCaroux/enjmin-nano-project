@@ -29,6 +29,7 @@ IncrementalGameManager="*uid://dpbfm3nd7ujhg"
 ToolManager="*uid://bjvv7tp4onfg4"
 CursorManager="*uid://bb7fkyfan41yx"
 AudioAmbienceManager="*uid://pbmxcjdx4c8v"
+BannerManager="*uid://2s2401u03wv3"
 
 [display]
 

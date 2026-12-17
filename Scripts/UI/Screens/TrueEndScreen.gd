@@ -21,11 +21,14 @@ func _ready() -> void:
 	quit_button.pressed.connect(_on_quit_pressed)
 
 func activate():
+	print ("activated")
 	visibility_all(true)
 	model_anim.play("IDLE")
 	reveal_label()
 
 func reveal_label() -> void:
+	print("revealing label")
+	
 	# Stop any reveal that is still running
 	if _reveal_tween and _reveal_tween.is_valid():
 		_reveal_tween.kill()
