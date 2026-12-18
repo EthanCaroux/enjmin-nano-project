@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cn1po1rmr64n2" path="res://Scripts/Incremental/Automation/AutomaticFun.gd" id="1_ewhjo"]
 [ext_resource type="Texture2D" uid="uid://cqa8a3qlsd6ms" path="res://Visuals/Tools/Fun/TV.png" id="1_yjg5b"]
+[ext_resource type="Texture2D" uid="uid://bhjeljg5hi6in" path="res://Visuals/Tools/Fun/TV_gray.png" id="2_5i5fh"]
 [ext_resource type="Texture2D" uid="uid://dbhuwbol6iufh" path="res://Visuals/Incremental/Room/Fun/4TV.png" id="2_87cir"]
 
 [resource]
@@ -11,6 +12,7 @@ MONEY_GENERATED_PER_TICK = 400.0
 COOLDOWN = 15.0
 COST = 2000
 SHOP_IMAGE = ExtResource("1_yjg5b")
+CANT_AFFORD_SHOP_IMAGE = ExtResource("2_5i5fh")
 BOUGHT_SHOP_IMAGE = ExtResource("1_yjg5b")
 SCENE_SPRITE_FULL = ExtResource("2_87cir")
 metadata/_custom_type_script = "uid://cn1po1rmr64n2"

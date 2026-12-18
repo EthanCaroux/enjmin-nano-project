@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="FunTool" format=3 uid="uid://bgf31ionvmvnc"]
 
 [ext_resource type="Texture2D" uid="uid://cc8jnye8ki7qj" path="res://Visuals/Incremental/Room/Fun/PlaisirLVL2.png" id="1_pwp3t"]
+[ext_resource type="Texture2D" uid="uid://xdqid4ptcl3y" path="res://Visuals/Tools/Fun/Pingouin_gray.png" id="1_ykb0k"]
 [ext_resource type="Texture2D" uid="uid://c3ucn1aatjmnh" path="res://Visuals/Tools/Fun/Pingouin.png" id="2_ykb0k"]
 [ext_resource type="Resource" uid="uid://crxg8h3llnvjp" path="res://Resources/Tools/Fun/FunTool3.tres" id="3_pwp3t"]
 [ext_resource type="Script" uid="uid://dc52y0svsh0x5" path="res://Scripts/Incremental/Tools/FunTool.gd" id="3_ykb0k"]
@@ -13,5 +14,6 @@ UPGRADE = ExtResource("3_pwp3t")
 NAME = "Squeaky Toy"
 UPGRADE_COST = 2000.0
 TOOL_IMAGE = ExtResource("2_ykb0k")
+CANT_AFFORD_TOOL_IMAGE = ExtResource("1_ykb0k")
 SCENE_SPRITE_FULL = ExtResource("1_pwp3t")
 metadata/_custom_type_script = "uid://dc52y0svsh0x5"

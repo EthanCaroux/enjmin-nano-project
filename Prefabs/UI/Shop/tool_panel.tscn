@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://ubi0s8cfkty5" path="res://Visuals/Shop/Objects/Foot.png" id="6_2f0we"]
 [ext_resource type="Texture2D" uid="uid://ctet3tqv20gvi" path="res://Visuals/Shop/Objects/Automatisation.png" id="7_g2t22"]
 [ext_resource type="Texture2D" uid="uid://clejoxj4m1qwy" path="res://Visuals/Incremental/Room/Sleep/3LampAuto.png" id="8_osel5"]
-[ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="11_mr6v8"]
+[ext_resource type="Script" uid="uid://c3eox3rdhralw" path="res://addons/fmod/AUDIOButtonPlay.gd" id="11_mr6v8"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_62yky"]
 texture = ExtResource("1_oludc")
@@ -150,10 +150,10 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -236.0
-offset_top = 52.0
-offset_right = -127.0
-offset_bottom = 161.0
+offset_left = -239.0
+offset_top = 51.0
+offset_right = -112.0
+offset_bottom = 178.0
 grow_horizontal = 0
 texture = ExtResource("8_osel5")
 expand_mode = 3
@@ -165,10 +165,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -125.0
-offset_top = -144.0
-offset_right = -31.0
-offset_bottom = -50.0
+offset_left = -222.0
+offset_top = -171.0
+offset_right = -128.0
+offset_bottom = -77.0
 grow_horizontal = 0
 grow_vertical = 0
 texture = ExtResource("7_g2t22")
@@ -181,9 +181,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 154.5
+offset_left = 158.5
 offset_top = -98.0
-offset_right = 385.5
+offset_right = 389.5
 offset_bottom = -30.0
 grow_horizontal = 2
 grow_vertical = 0
