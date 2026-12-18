@@ -61,10 +61,10 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_rm56d")
 group_game_ui = NodePath("Game")
-group_interruption_ui = NodePath("Interruption")
-label_hint = NodePath("Interruption/InterruptionLabel")
-sound_start = NodePath("Interruption/Sound_Start")
-sound_stop = NodePath("Interruption/Sound_Stop")
+group_interruption_ui = NodePath("CanvasLayer/Interruption")
+label_hint = NodePath("CanvasLayer/Interruption/InterruptionLabel")
+sound_start = NodePath("CanvasLayer/Interruption/Sound_Start")
+sound_stop = NodePath("CanvasLayer/Interruption/Sound_Stop")
 
 [node name="Game" type="Control" parent="." unique_id=889330784]
 layout_mode = 1
@@ -335,17 +335,20 @@ offset_bottom = 40.0
 mouse_filter = 2
 texture = ExtResource("12_d7lyn")
 
-[node name="Interruption" type="Control" parent="." unique_id=1601951339]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=693562580]
+layer = 3
+
+[node name="Interruption" type="Control" parent="CanvasLayer" unique_id=1601951339]
 visible = false
 z_index = 50
-layout_mode = 1
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VHSBackground" type="TextureRect" parent="Interruption" unique_id=1670323366]
+[node name="VHSBackground" type="TextureRect" parent="CanvasLayer/Interruption" unique_id=1670323366]
 modulate = Color(0.41215247, 0.41215247, 0.41215247, 1)
 layout_mode = 1
 anchors_preset = 15
@@ -355,7 +358,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("14_qd11g")
 
-[node name="InterruptionLabel" type="Label" parent="Interruption" unique_id=423237715]
+[node name="InterruptionLabel" type="Label" parent="CanvasLayer/Interruption" unique_id=423237715]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -370,7 +373,7 @@ label_settings = SubResource("LabelSettings_3uc41")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="Interruption" unique_id=852011654]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Interruption" unique_id=852011654]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -382,11 +385,11 @@ offset_bottom = 612.0
 grow_horizontal = 2
 texture = ExtResource("15_fbt1k")
 
-[node name="Sound_Start" type="FmodEventEmitter3D" parent="Interruption" unique_id=1887519991]
+[node name="Sound_Start" type="FmodEventEmitter3D" parent="CanvasLayer/Interruption" unique_id=1887519991]
 event_name = "event:/EVENTS/TV_On"
 event_guid = "{8670c765-3fb1-4793-8de7-f5ef989d7619}"
 
-[node name="Sound_Stop" type="FmodEventEmitter3D" parent="Interruption" unique_id=1867859366]
+[node name="Sound_Stop" type="FmodEventEmitter3D" parent="CanvasLayer/Interruption" unique_id=1867859366]
 event_name = "event:/EVENTS/TV_Off"
 event_guid = "{98854454-5a10-424e-83c2-b7a4103852a2}"
 
