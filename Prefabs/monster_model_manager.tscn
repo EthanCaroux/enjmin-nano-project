@@ -105,7 +105,7 @@ kawaii_material_eye_bite = ExtResource("3_foljq")
 kawaii_material_eye_happy = ExtResource("10_m2mnx")
 kawaii_material_eye_sleep = ExtResource("11_165qj")
 anim_kawaii = NodePath("Model_Kawaii/AnimationPlayer")
-anim_kowaii = NodePath("Model_Kowaii/AnimationPlayer")
+anim_kowaii = NodePath("Model_Kowaii2/AnimationPlayer")
 metadata/_custom_type_script = "uid://bdexx8tjgkyke"
 
 [node name="Model_Kawaii" parent="." unique_id=213143149 instance=ExtResource("2_ce2mt")]
