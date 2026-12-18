@@ -37,19 +37,19 @@ ssao_intensity = 6.75
 
 [sub_resource type="Compositor" id="Compositor_cs8a0"]
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_4mvcx"]
+viewport_path = NodePath("SubViewport_UI")
+
 [sub_resource type="ViewportTexture" id="ViewportTexture_2norl"]
 viewport_path = NodePath("SubViewport_UI")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_pjxf3"]
-viewport_path = NodePath("SubViewport_UI")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cm0q7"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pjxf3"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_2norl")
+albedo_texture = SubResource("ViewportTexture_4mvcx")
 emission_enabled = true
-emission_texture = SubResource("ViewportTexture_pjxf3")
+emission_texture = SubResource("ViewportTexture_2norl")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_ic3u8"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_cm0q7"]
 viewport_path = NodePath("../../../../IncrementalScene/SubViewportCamera")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ha841"]
@@ -1391,10 +1391,10 @@ transform = Transform3D(-0.858286, -0.024639398, -0.51257986, -0.086739786, 0.99
 player_controller = NodePath("../../PlayerController")
 
 [node name="PCScreen" parent="Interactables/GameMonitor" index="2" unique_id=1769612645]
-material_override = SubResource("StandardMaterial3D_cm0q7")
+material_override = SubResource("StandardMaterial3D_pjxf3")
 
-[node name="BackgroundTexture" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/Game" parent_id_path=PackedInt32Array(841829914, 2127670864, 889330784) index="0" unique_id=2081541051]
-texture = SubResource("ViewportTexture_ic3u8")
+[node name="BackgroundTexture" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/Game" parent_id_path=PackedInt32Array(841829914, 2127670864, 889330784) index="1" unique_id=2081541051]
+texture = SubResource("ViewportTexture_cm0q7")
 
 [node name="Lose" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/Game/LoseScreen" parent_id_path=PackedInt32Array(841829914, 2127670864, 1036213171) index="1" unique_id=721093596]
 event_name = ""
@@ -1404,7 +1404,7 @@ event_guid = "{00000000-0000-0000-0000-000000000000}"
 volume = 1.0
 
 [node name="Sound_Start" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/Interruption" parent_id_path=PackedInt32Array(841829914, 2127670864, 1601951339) index="3" unique_id=1887519991]
-event_name = "event:/UI/ScreenFreeze"
+event_name = ""
 event_guid = "{d939e80b-cae2-42f9-b222-eb14d3dcff4b}"
 
 [node name="Sound_Stop" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/Interruption" parent_id_path=PackedInt32Array(841829914, 2127670864, 1601951339) index="4" unique_id=1867859366]

@@ -4,7 +4,7 @@
 [ext_resource type="Material" uid="uid://35khij8kgo07" path="res://Visuals/creature/kawaii/mouth_idle.tres" id="2_786km"]
 [ext_resource type="PackedScene" uid="uid://djhcouvsrk7xq" path="res://Visuals/creature/kawaii/model_kawaii_face.tscn" id="2_ce2mt"]
 [ext_resource type="Material" uid="uid://bxrr5gihujw6g" path="res://Visuals/creature/kawaii/eye_bite.tres" id="3_foljq"]
-[ext_resource type="PackedScene" uid="uid://c4jh26eahdvve" path="res://Visuals/creature/kowaii/model_kowaii_irl.tscn" id="3_m4qbi"]
+[ext_resource type="PackedScene" uid="uid://dkgh33ubibuqi" path="res://Visuals/creature/kowaii/model_kowaii.tscn" id="3_m4qbi"]
 [ext_resource type="Material" uid="uid://doo1nvon5wn2o" path="res://Visuals/creature/kawaii/mouth_idle_sad.tres" id="3_s7vxc"]
 [ext_resource type="Material" uid="uid://ql7cmwce3mfd" path="res://Visuals/creature/kawaii/mouth_bite.tres" id="4_y5e5l"]
 [ext_resource type="Material" uid="uid://d0erhm52f7bpk" path="res://Visuals/creature/kawaii/mouth_happy.tres" id="5_nd82q"]
@@ -13,6 +13,7 @@
 [ext_resource type="Material" uid="uid://t5cuvvuhi8fl" path="res://Visuals/creature/kawaii/eye_idle_sad.tres" id="8_hfm7m"]
 [ext_resource type="Material" uid="uid://2aknk21dy6rw" path="res://Visuals/creature/kawaii/eye_happy.tres" id="10_m2mnx"]
 [ext_resource type="Material" uid="uid://cv4akepd8hkef" path="res://Visuals/creature/kawaii/eye_sleep.tres" id="11_165qj"]
+[ext_resource type="PackedScene" uid="uid://c4jh26eahdvve" path="res://Visuals/creature/kowaii/model_kowaii_irl.tscn" id="14_s7vxc"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_m4qbi"]
 load_path = "res://.godot/imported/NanoGroupe5-3DAsset-KawaiiCreature_mouth3.PNG-652a50df435f0c43aab537532810b6a9.s3tc.ctex"
@@ -89,7 +90,7 @@ blend_shape_mode = 0
 script = ExtResource("1_ce2mt")
 monster_size_scale = Vector2(0.5, 1.5)
 monster_kawaii = NodePath("Model_Kawaii")
-monster_kowaii = NodePath("Model_Kowaii")
+monster_kowaii = NodePath("Model_Kowaii2")
 kawaii_mouth = NodePath("Model_Kawaii/Armature/Skeleton3D/bouche")
 kawaii_eye_left = NodePath("Model_Kawaii/Armature/Skeleton3D/oeuil gauche")
 kawaii_eye_right = NodePath("Model_Kawaii/Armature/Skeleton3D/oeuil droit")
@@ -110,24 +111,29 @@ metadata/_custom_type_script = "uid://bdexx8tjgkyke"
 [node name="Model_Kawaii" parent="." unique_id=213143149 instance=ExtResource("2_ce2mt")]
 transform = Transform3D(-0.23492315, 0, 0.08550505, 0, 0.25, 0, -0.08550505, 0, -0.23492315, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Model_Kawaii/Armature" parent_id_path=PackedInt32Array(213143149, 502562811) index="0" unique_id=1419318564]
+[node name="Skeleton3D" parent="Model_Kawaii/Armature" parent_id_path=PackedInt32Array(213143149, 1215757108) index="0" unique_id=1546934580]
 bones/4/rotation = Quaternion(-0.68216234, 0.29590455, -0.023536673, 0.6682373)
 bones/5/rotation = Quaternion(-0.58108824, 0.06867714, -0.3582399, 0.7275191)
 bones/7/rotation = Quaternion(0.667, -0.008337847, 0.30477276, 0.67981994)
 bones/9/rotation = Quaternion(0.35596588, 0.0154309645, 0.6415374, 0.67932314)
 
-[node name="bouche" parent="Model_Kawaii/Armature/Skeleton3D" index="0" unique_id=350354455]
+[node name="bouche" parent="Model_Kawaii/Armature/Skeleton3D" index="0" unique_id=1196835012]
 mesh = SubResource("ArrayMesh_i56ta")
 
-[node name="oeuil droit" parent="Model_Kawaii/Armature/Skeleton3D" index="2" unique_id=1315941118]
+[node name="oeuil droit" parent="Model_Kawaii/Armature/Skeleton3D" index="2" unique_id=1163336893]
 mesh = SubResource("ArrayMesh_hixy0")
 
-[node name="oeuil gauche" parent="Model_Kawaii/Armature/Skeleton3D" index="3" unique_id=1289102763]
+[node name="oeuil gauche" parent="Model_Kawaii/Armature/Skeleton3D" index="3" unique_id=71113817]
 mesh = SubResource("ArrayMesh_l005h")
 
-[node name="Model_Kowaii" parent="." unique_id=122142442 instance=ExtResource("3_m4qbi")]
+[node name="Model_Kowaii2" parent="." unique_id=122142442 instance=ExtResource("3_m4qbi")]
+transform = Transform3D(-0.06239975, 0, -0.041608557, 0, 0.075, 0, 0.041608557, 0, -0.06239975, 0, 0, 0)
+visible = false
+
+[node name="Model_Kowaii" parent="." unique_id=658350049 instance=ExtResource("14_s7vxc")]
 transform = Transform3D(-0.058239765, 0, -0.03883465, 0, 0.07, 0, 0.03883465, 0, -0.058239765, 0, 0, 0)
 visible = false
 
 [editable path="Model_Kawaii"]
+[editable path="Model_Kowaii2"]
 [editable path="Model_Kowaii"]
