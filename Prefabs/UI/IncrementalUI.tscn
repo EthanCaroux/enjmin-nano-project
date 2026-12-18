@@ -74,6 +74,70 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="CanvasLayer3" type="CanvasLayer" parent="Game" unique_id=1805642822]
+layer = 0
+
+[node name="General Stats" type="Control" parent="Game/CanvasLayer3" unique_id=868983850]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 340.0
+offset_top = 113.0
+offset_right = 380.0
+offset_bottom = 153.0
+
+[node name="Money" type="Label" parent="Game/CanvasLayer3/General Stats" unique_id=772422633 node_paths=PackedStringArray("label", "number_pop_position", "soundAdd", "soundLose")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 1299.0
+offset_top = 194.0
+offset_right = 1449.0
+offset_bottom = 269.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("10_7apnn")
+theme_override_font_sizes/font_size = 60
+script = ExtResource("6_rm56d")
+label = NodePath(".")
+number_pop_position = NodePath("PopPosition")
+soundAdd = NodePath("MoneyWin")
+soundLose = NodePath("MoneyLose")
+
+[node name="PopPosition" type="Control" parent="Game/CanvasLayer3/General Stats/Money" unique_id=29863524]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+offset_transform_position = Vector2(51.81, 0)
+
+[node name="MoneyWin" type="FmodEventEmitter3D" parent="Game/CanvasLayer3/General Stats/Money" unique_id=528909554]
+event_name = "event:/UI/Minigame/Need/ScoreUP"
+event_guid = "{37eea95e-82f9-448c-81c1-acecf20aa989}"
+
+[node name="MoneyLose" type="FmodEventEmitter3D" parent="Game/CanvasLayer3/General Stats/Money" unique_id=56543773]
+event_name = "event:/UI/Minigame/Need/ScoreDown"
+event_guid = "{ab226c1e-e461-4534-88b4-cb7ef594fe2e}"
+
+[node name="ColorRect" type="ColorRect" parent="Game/CanvasLayer3/General Stats/Money" unique_id=37453583]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(5.2329674, 9.011863)
+color = Color(1, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="Game/CanvasLayer3/General Stats" unique_id=2118128241]
+layout_mode = 0
+offset_left = 1183.0
+offset_top = 167.0
+offset_right = 1283.0
+offset_bottom = 267.0
+texture = ExtResource("11_07ypc")
+expand_mode = 1
+
 [node name="BackgroundTexture" type="TextureRect" parent="Game" unique_id=2081541051]
 layout_mode = 1
 anchors_preset = 15
@@ -175,63 +239,13 @@ script = ExtResource("9_3ykr2")
 event_name = "event:/UI/Click"
 event_guid = "{885ba064-3015-4607-9aff-4bb606ea9c24}"
 
-[node name="Shop" parent="Game" unique_id=1857711841 instance=ExtResource("5_fbt1k")]
+[node name="CanvasLayer2" type="CanvasLayer" parent="Game" unique_id=773896199]
+
+[node name="Shop" parent="Game/CanvasLayer2" unique_id=1857711841 instance=ExtResource("5_fbt1k")]
 visible = false
 top_level = true
-layout_mode = 1
 offset_top = 6.0
 offset_bottom = 6.0
-
-[node name="General Stats" type="Control" parent="Game" unique_id=868983850]
-anchors_preset = 0
-offset_left = 340.0
-offset_top = 113.0
-offset_right = 380.0
-offset_bottom = 153.0
-
-[node name="Money" type="Label" parent="Game/General Stats" unique_id=772422633 node_paths=PackedStringArray("label", "number_pop_position", "soundAdd", "soundLose")]
-layout_mode = 1
-offset_left = 1299.0
-offset_top = 194.0
-offset_right = 1449.0
-offset_bottom = 269.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 15
-theme_override_fonts/font = ExtResource("10_7apnn")
-theme_override_font_sizes/font_size = 60
-script = ExtResource("6_rm56d")
-label = NodePath(".")
-number_pop_position = NodePath("PopPosition")
-soundAdd = NodePath("MoneyWin")
-soundLose = NodePath("MoneyLose")
-
-[node name="PopPosition" type="Control" parent="Game/General Stats/Money" unique_id=29863524]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 40.0
-grow_horizontal = 0
-offset_transform_position = Vector2(51.81, 0)
-
-[node name="MoneyWin" type="FmodEventEmitter3D" parent="Game/General Stats/Money" unique_id=528909554]
-event_name = "event:/UI/Minigame/Need/ScoreUP"
-event_guid = "{37eea95e-82f9-448c-81c1-acecf20aa989}"
-
-[node name="MoneyLose" type="FmodEventEmitter3D" parent="Game/General Stats/Money" unique_id=56543773]
-event_name = "event:/UI/Minigame/Need/ScoreDown"
-event_guid = "{ab226c1e-e461-4534-88b4-cb7ef594fe2e}"
-
-[node name="TextureRect" type="TextureRect" parent="Game/General Stats" unique_id=2118128241]
-layout_mode = 0
-offset_left = 1183.0
-offset_top = 167.0
-offset_right = 1283.0
-offset_bottom = 267.0
-texture = ExtResource("11_07ypc")
-expand_mode = 1
 
 [node name="ActionButtons" type="Control" parent="Game" unique_id=1019742228]
 anchors_preset = 0
@@ -310,6 +324,7 @@ visible = false
 layout_mode = 0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Game" unique_id=1933762338]
+layer = 2
 
 [node name="FakeCursor" type="TextureRect" parent="Game/CanvasLayer" unique_id=1216282256]
 offset_right = 40.0
@@ -372,7 +387,7 @@ event_guid = "{8670c765-3fb1-4793-8de7-f5ef989d7619}"
 event_name = "event:/EVENTS/TV_Off"
 event_guid = "{98854454-5a10-424e-83c2-b7a4103852a2}"
 
-[connection signal="pressed" from="Game/ShopButtons/Button" to="Game/Shop" method="_on_back_button_pressed"]
+[connection signal="pressed" from="Game/ShopButtons/Button" to="Game/CanvasLayer2/Shop" method="_on_back_button_pressed"]
 [connection signal="pressed" from="Game/ActionButtons/FoodButton" to="Game/ActionButtons/FoodButton" method="start_tool"]
 [connection signal="pressed" from="Game/ActionButtons/FunButton" to="Game/ActionButtons/FunButton" method="start_tool"]
 [connection signal="pressed" from="Game/ActionButtons/RestButton" to="Game/LightPanel" method="toggle_light"]
