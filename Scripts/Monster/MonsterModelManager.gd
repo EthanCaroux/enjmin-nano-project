@@ -52,7 +52,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	handle_growth()
-
+	
 # Checks if monster has grown
 func handle_growth():
 	var current_growth = IncrementalGameManager.monster.growth / 100
@@ -120,6 +120,7 @@ func switch_monster_type(value : MonsterTypes):
 			monster_kawaii.visible = true
 			anim_kawaii.play("IDLE")
 			set_kawaii_idle_face()
+			AudioAmbienceManager.set_mode(AudioAmbienceManager.AmbienceMode.Kawaii)
 	
 		MonsterTypes.Kowaii:
 			monster_kawaii.visible = false

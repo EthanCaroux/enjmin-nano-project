@@ -149,6 +149,7 @@ func _game_end(ending: EndingTypes) -> void:
 	
 	has_ended = true
 	current_ending = ending
+	
 	match ending:
 		EndingTypes.BadKawaii:
 			AudioAmbienceManager.set_mode(AudioAmbienceManager.AmbienceMode.MainMenu)
@@ -162,3 +163,5 @@ func _game_end(ending: EndingTypes) -> void:
 			player_controller.set_to_ending_mode()
 			AudioAmbienceManager.set_mode(AudioAmbienceManager.AmbienceMode.GoodEnding)
 			true_end_screen.activate()
+	
+	monster_model.switch_monster_type(MonsterModelManager.MonsterTypes.Kawaii)
