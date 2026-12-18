@@ -2,6 +2,7 @@ class_name FoodToolButtonUI
 extends Node
 
 var tool : FoodTool
+@export var show_cooldown = false
 @export var cooldown_bar : TextureProgressBar
 @export var button : Button
 var STAT_TO_DISPLAY : Monster.MonsterStatType = Monster.MonsterStatType.SATIATION
@@ -23,7 +24,7 @@ func update_tool(toolType : Monster.MonsterStatType) -> void :
 		reset()
 
 func _process(delta: float) -> void:
-	if(tool.tool_timer > 0):
+	if(tool.tool_timer > 0 and show_cooldown):
 		cooldown_bar.value = tool.tool_timer
 		cooldown_bar.visible = true
 	else:
