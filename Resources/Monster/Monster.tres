@@ -30,4 +30,5 @@ base_money_over_growth_curve = ExtResource("8_2mqro")
 money_boost_over_satisfaction_curve = ExtResource("11_0qq1g")
 growth_value_to_transform = 55.0
 TRANSFORMATION_TEXT = "EVOLUTION ANOMALY DETECTED"
+TRANSFORMATION_TEXT_TIME = 5.0
 metadata/_custom_type_script = "uid://dagt88wxtrl7l"

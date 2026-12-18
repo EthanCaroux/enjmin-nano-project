@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://2s2401u03wv3"]
 
 [ext_resource type="Script" uid="uid://bh4vnw700j2ql" path="res://Prefabs/Singletons/BannerManager.gd" id="1_djttd"]
+[ext_resource type="FontFile" uid="uid://c5xkegqdb61lw" path="res://Visuals/Fonts/The Last Shuriken.ttf" id="2_if78w"]
 
 [node name="BannerManager" type="Control" unique_id=1882874553 node_paths=PackedStringArray("RESTING_POSITION", "PIVOT_TO_MOVE", "BANNER_PANEL", "BannerLabel")]
 layout_mode = 3
@@ -68,6 +69,7 @@ offset_right = -38.999992
 offset_bottom = 67.09
 grow_horizontal = 0
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_if78w")
 theme_override_font_sizes/font_size = 100
 text = "Wow"
 horizontal_alignment = 2
