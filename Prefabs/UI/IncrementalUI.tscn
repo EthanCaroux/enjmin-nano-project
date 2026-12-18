@@ -290,6 +290,7 @@ script = ExtResource("9_3ykr2")
 [node name="Rest" type="FmodEventEmitter3D" parent="Game/ActionButtons/RestButton/ButtonAudio" unique_id=1847193732]
 event_name = "event:/UI/Minigame/Sleep"
 event_guid = "{b4fd4524-b8dc-4fa1-a4ee-903a60a6d5bf}"
+volume = 0.0
 
 [node name="ToolCooldownBar" parent="Game/ActionButtons/RestButton" unique_id=369469666 instance=ExtResource("8_7apnn")]
 visible = false
