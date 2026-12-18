@@ -1,11 +1,11 @@
 class_name UIAnimations
 extends Node
 
-func display_number(value : int, position: Vector2):
+func display_number(value : int, position: Vector2, money = null):
 	var number = Label.new()
-	number.global_position = position
+	number.position = position
 	number.text = str(value)
-	number.z_index = 5
+	number.z_index = 0
 	number.label_settings = LabelSettings.new()
 	
 	var color = Color.BLACK
@@ -19,7 +19,12 @@ func display_number(value : int, position: Vector2):
 	number.label_settings.outline_color = Color.WHITE
 	number.label_settings.outline_size = 10
 	
-	call_deferred("add_child", number)
+	if !money:
+		call_deferred("add_child", number)
+	else:
+		#call_deferred("add_child", number)
+		money.call_deferred("add_child", number)
+	
 	
 	await number.resized
 	number.pivot_offset = Vector2(number.size /2)

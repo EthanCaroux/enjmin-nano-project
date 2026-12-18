@@ -19,7 +19,7 @@ func _tick(delta : float) -> void:
 	
 	if(difference != 0):
 		if(pop):
-			UiAnimations.display_number(difference, number_pop_position.global_position)
+			UiAnimations.display_number(difference, number_pop_position.position, %Money)
 		label.text = "%d" % IncrementalGameManager.money
 		
 	last_value = IncrementalGameManager.money
