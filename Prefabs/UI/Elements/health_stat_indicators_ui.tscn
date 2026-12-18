@@ -15,12 +15,14 @@ texture = ExtResource("1_2eani")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mti6b"]
 texture = ExtResource("2_no2ru")
+modulate_color = Color(1, 1, 1, 0.43529412)
 
 [node name="HealthStatIndicatorsUI" type="Control" unique_id=1976691548]
 layout_mode = 3
 anchors_preset = 0
 
 [node name="Panel" type="Panel" parent="." unique_id=1505579217]
+visible = false
 layout_mode = 1
 offset_left = -1.0
 offset_top = -65.0
@@ -30,10 +32,10 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_4kxuq")
 
 [node name="NeedsPanel" type="Panel" parent="." unique_id=1816573697]
 layout_mode = 1
-offset_left = -1.0
-offset_top = -65.0
-offset_right = 719.0
-offset_bottom = 335.0
+offset_left = 25.06
+offset_top = -33.02
+offset_right = 745.06
+offset_bottom = 366.98
 theme_override_styles/panel = SubResource("StyleBoxTexture_mti6b")
 
 [node name="SleepIcon" type="TextureProgressBar" parent="NeedsPanel" unique_id=1354874952 node_paths=PackedStringArray("sound")]
