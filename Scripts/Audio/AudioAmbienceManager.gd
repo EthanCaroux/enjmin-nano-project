@@ -17,10 +17,12 @@ enum AmbienceMode {
 }
 
 func _ready() -> void:
+	while FmodServer.banks_still_loading():
+		await get_tree().process_frame
+	
+	emitter.set_parameter("Flipometre", value)
 	if not emitter.started:
 		emitter.play()
-	await get_tree().process_frame
-	emitter.set_parameter("Flipometre", value)
 
 func set_mode(mode : AmbienceMode):
 	emitter_lofi.stop()

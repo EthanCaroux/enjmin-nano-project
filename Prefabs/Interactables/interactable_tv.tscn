@@ -100,8 +100,8 @@ script = ExtResource("1_w20t4")
 model_active = NodePath("Model/TV_On")
 model_inactive = NodePath("Model/TV_Off")
 light_source = NodePath("TVLight")
-sound_on = NodePath("")
-sound_off = NodePath("")
+sound_on = NodePath("TVon")
+sound_off = NodePath("TVoff")
 is_not_player_enableable = true
 
 [node name="Model" type="CollisionShape3D" parent="." unique_id=1452437246]
@@ -125,3 +125,12 @@ transform = Transform3D(-1, -2.5639205e-08, 8.357854e-08, 0, 0.9560271, 0.293278
 light_color = Color(0.958415, 1.0492504e-05, 0.6168534, 1)
 light_energy = 2.0
 area_range = 15.0
+
+[node name="TVon" type="FmodEventEmitter3D" parent="." unique_id=87964818]
+event_name = "event:/EVENTS/TV_On"
+event_guid = "{8670c765-3fb1-4793-8de7-f5ef989d7619}"
+transform = Transform3D(1, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1, 0, 0, 0)
+
+[node name="TVoff" type="FmodEventEmitter3D" parent="." unique_id=1975380990]
+event_name = "event:/EVENTS/TV_Off"
+event_guid = "{98854454-5a10-424e-83c2-b7a4103852a2}"
