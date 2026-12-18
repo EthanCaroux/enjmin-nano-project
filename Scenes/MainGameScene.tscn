@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://cn8w0s602sa51"]
 
+[ext_resource type="PackedScene" uid="uid://pbmxcjdx4c8v" path="res://Prefabs/audio_ambience_manager.tscn" id="1_csd4b"]
 [ext_resource type="Script" uid="uid://q45une6x2o6b" path="res://Scripts/GameManager.gd" id="1_uk12x"]
 [ext_resource type="PackedScene" uid="uid://1ge5b3unth3l" path="res://Prefabs/Player/player_controller.tscn" id="2_hqxbx"]
 [ext_resource type="PackedScene" uid="uid://bb7nwq1e8gdt3" path="res://Visuals/Room/room.tscn" id="3_3ldin"]
@@ -15,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://bdqg6u17gs3on" path="res://Visuals/UI/button_normal.png" id="13_dmtsl"]
 [ext_resource type="Texture2D" uid="uid://ntit0ish5ih1" path="res://Visuals/UI/button_hover.png" id="14_csd4b"]
 [ext_resource type="FontFile" uid="uid://dbna2ggyhwnkn" path="res://Visuals/Fonts/KOMIKAX_.ttf" id="15_4mvcx"]
+[ext_resource type="Script" uid="uid://3o6hbyusxmbr" path="res://Scenes/ambience.gd" id="17_4mvcx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vwlnn"]
 sky_top_color = Color(0.09292873, 0.15647829, 0.22505194, 1)
@@ -35,19 +37,19 @@ ssao_intensity = 6.75
 
 [sub_resource type="Compositor" id="Compositor_cs8a0"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_dmtsl"]
-viewport_path = NodePath("SubViewport_UI")
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_csd4b"]
-viewport_path = NodePath("SubViewport_UI")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4mvcx"]
-resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_dmtsl")
-emission_enabled = true
-emission_texture = SubResource("ViewportTexture_csd4b")
-
 [sub_resource type="ViewportTexture" id="ViewportTexture_2norl"]
+viewport_path = NodePath("SubViewport_UI")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_pjxf3"]
+viewport_path = NodePath("SubViewport_UI")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cm0q7"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_2norl")
+emission_enabled = true
+emission_texture = SubResource("ViewportTexture_pjxf3")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ic3u8"]
 viewport_path = NodePath("../../../../IncrementalScene/SubViewportCamera")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ha841"]
@@ -1313,6 +1315,8 @@ font_size = 32
 
 [node name="3dControllerTestScene" type="Node3D" unique_id=1045989738]
 
+[node name="SoundAmbience" parent="." unique_id=332609319 instance=ExtResource("1_csd4b")]
+
 [node name="PlayerController" parent="." unique_id=1863820526 node_paths=PackedStringArray("camera_positions", "camera_position_screen", "camera_position_screen_zoomed", "camera_position_ending") instance=ExtResource("2_hqxbx")]
 transform = Transform3D(-0.2646733, -0.17692001, 0.9479703, 0.04798028, 0.97939324, 0.19618061, -0.9631438, 0.09740763, -0.2507305, 0.9955819, 1.2510042, 0.26258072)
 current = true
@@ -1387,14 +1391,25 @@ transform = Transform3D(-0.858286, -0.024639398, -0.51257986, -0.086739786, 0.99
 player_controller = NodePath("../../PlayerController")
 
 [node name="PCScreen" parent="Interactables/GameMonitor" index="2" unique_id=1769612645]
-material_override = SubResource("StandardMaterial3D_4mvcx")
+material_override = SubResource("StandardMaterial3D_cm0q7")
 
 [node name="BackgroundTexture" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/Game" parent_id_path=PackedInt32Array(841829914, 2127670864, 889330784) index="0" unique_id=2081541051]
-texture = SubResource("ViewportTexture_2norl")
+texture = SubResource("ViewportTexture_ic3u8")
 
 [node name="Lose" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/Game/LoseScreen" parent_id_path=PackedInt32Array(841829914, 2127670864, 1036213171) index="1" unique_id=721093596]
 event_name = ""
 event_guid = "{00000000-0000-0000-0000-000000000000}"
+
+[node name="Rest" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/Game/ActionButtons/RestButton/ButtonAudio" parent_id_path=PackedInt32Array(841829914, 2127670864, 128242326) index="0" unique_id=1847193732]
+volume = 1.0
+
+[node name="Sound_Start" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/Interruption" parent_id_path=PackedInt32Array(841829914, 2127670864, 1601951339) index="3" unique_id=1887519991]
+event_name = "event:/UI/ScreenFreeze"
+event_guid = "{d939e80b-cae2-42f9-b222-eb14d3dcff4b}"
+
+[node name="Sound_Stop" parent="Interactables/GameMonitor/SubViewport_UI/IncrementalUI/Interruption" parent_id_path=PackedInt32Array(841829914, 2127670864, 1601951339) index="4" unique_id=1867859366]
+event_name = "event:/UI/Click"
+event_guid = "{885ba064-3015-4607-9aff-4bb606ea9c24}"
 
 [node name="Phone" parent="Interactables" unique_id=857944213 instance=ExtResource("6_dmtsl")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 1.126993, 1.0727794, -1.7589213)
@@ -1858,6 +1873,15 @@ Let’s have fun! :)"
 label_settings = SubResource("LabelSettings_3uc41")
 horizontal_alignment = 2
 autowrap_mode = 3
+
+[node name="Ambience" type="FmodEventEmitter3D" parent="." unique_id=225214836]
+event_name = "event:/AMBS/Ambs"
+event_guid = "{7e06f1b1-03dd-4579-bbe8-225aac75733d}"
+autoplay = true
+fmod_parameters/Flipometre/id = 5877050755565614356
+fmod_parameters/Flipometre = 0.0
+fmod_parameters/Flipometre/variant_type = 3
+script = ExtResource("17_4mvcx")
 
 [editable path="Interactables/GameMonitor"]
 [editable path="Interactables/GameMonitor/SubViewport_UI/IncrementalUI"]
