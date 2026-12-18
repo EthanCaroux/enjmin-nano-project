@@ -16,6 +16,13 @@ font_color = Color(0.972549, 0.6117647, 0.654902, 1)
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_kwka2"]
+font = ExtResource("7_d02cl")
+font_size = 64
+font_color = Color(0.97, 0.97, 0.97, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
 [node name="GameEndScene" type="Control" unique_id=1411148025 node_paths=PackedStringArray("ending_image", "restart_button", "quit_button", "text_kawaii", "text_kowaii")]
 layout_mode = 3
 anchors_preset = 15
@@ -110,6 +117,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Label_Kawaii" type="Label" parent="." unique_id=741907690]
+visible = false
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -129,8 +137,9 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 215.0
 grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "THE CREATURE FOUND YOU."
-label_settings = ExtResource("8_xbh4h")
+label_settings = SubResource("LabelSettings_kwka2")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3

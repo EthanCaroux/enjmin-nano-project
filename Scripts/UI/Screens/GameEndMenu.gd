@@ -22,6 +22,11 @@ func _show_ending_image(ending : GameManager.EndingTypes) -> void:
 	if index < 0 or index >= ending_images.size():
 		return
 	ending_image.texture = ending_images[index]
+	
+	if(GameManager.EndingTypes.BadKowaii):
+		text_kowaii.visible = true
+	if(GameManager.EndingTypes.BadKawaii):
+		text_kawaii.visible = true
 
 func _on_restart_pressed() -> void:
 	IncrementalGameManager.reset()
