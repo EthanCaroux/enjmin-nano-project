@@ -22,7 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://bclb2n1xpka12" path="res://Visuals/Shop/TamaDisplay/House.png" id="17_so5p4"]
 [ext_resource type="Texture2D" uid="uid://4fw0af2hd3eo" path="res://Visuals/Shop/Market/RightBottomScreen/Buble.png" id="21_035le"]
 [ext_resource type="Script" uid="uid://c3eox3rdhralw" path="res://addons/fmod/AUDIOButtonPlay.gd" id="21_ow187"]
-[ext_resource type="Script" uid="uid://vwq7crirn5wi" path="res://Scripts/UI/Menus/DistressBubbleUI.gd" id="22_lf71y"]
+[ext_resource type="Script" path="res://Scripts/UI/Menus/DistressBubbleUI.gd" id="22_lf71y"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mti6b"]
 texture = ExtResource("2_qcrqr")

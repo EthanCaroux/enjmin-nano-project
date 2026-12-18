@@ -8,11 +8,11 @@
 [resource]
 script = ExtResource("3_dpnek")
 VALUE = 35.0
-MONEY_GENERATED = 325.0
+MONEY_GENERATED = 150.0
 COOLDOWN = 3.0
 UPGRADE = ExtResource("3_v7bov")
 NAME = "Wet Dog Food"
-UPGRADE_COST = 1500.0
+UPGRADE_COST = 2500.0
 TOOL_IMAGE = ExtResource("2_dpnek")
 SCENE_SPRITE_FULL = ExtResource("1_v7bov")
 metadata/_custom_type_script = "uid://b3rgog6sp54ll"
