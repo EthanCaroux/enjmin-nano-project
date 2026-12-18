@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dc52y0svsh0x5" path="res://Scripts/Incremental/Tools/FunTool.gd" id="1_2g8cn"]
 [ext_resource type="Texture2D" uid="uid://bm2djshibge8d" path="res://Visuals/Tools/Fun/Tennis.png" id="1_70jqt"]
 [ext_resource type="Texture2D" uid="uid://ds7gepl5wxm6x" path="res://Visuals/Incremental/Room/Fun/PlaisirLVL1.png" id="1_q6mie"]
+[ext_resource type="Texture2D" uid="uid://bvxqjb63x6avs" path="res://Visuals/Tools/Fun/tennis_gray.png" id="1_urfvj"]
 [ext_resource type="Resource" uid="uid://bgf31ionvmvnc" path="res://Resources/Tools/Fun/FunTool2.tres" id="3_4innw"]
 
 [resource]
@@ -13,5 +14,6 @@ UPGRADE = ExtResource("3_4innw")
 NAME = "Tennis Ball"
 UPGRADE_COST = 300.0
 TOOL_IMAGE = ExtResource("1_70jqt")
+CANT_AFFORD_TOOL_IMAGE = ExtResource("1_urfvj")
 SCENE_SPRITE_FULL = ExtResource("1_q6mie")
 metadata/_custom_type_script = "uid://dc52y0svsh0x5"
