@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="FunTool" format=3 uid="uid://crxg8h3llnvjp"]
 
 [ext_resource type="Texture2D" uid="uid://ct0ybm7c3dp3f" path="res://Visuals/Incremental/Room/Fun/PlaisirLVL3.png" id="1_fbb8s"]
+[ext_resource type="Texture2D" uid="uid://dgdx34kh0fbdj" path="res://Visuals/Tools/Fun/Skull_gray.png" id="1_rws1h"]
 [ext_resource type="Texture2D" uid="uid://v3dratyfn6c6" path="res://Visuals/Tools/Fun/Skull.png" id="2_rws1h"]
 [ext_resource type="Script" uid="uid://dc52y0svsh0x5" path="res://Scripts/Incremental/Tools/FunTool.gd" id="3_stnwq"]
 
@@ -9,5 +10,6 @@ script = ExtResource("3_stnwq")
 VALUE_PER_CLICK = 5.0
 NAME = "Curious Ball"
 TOOL_IMAGE = ExtResource("2_rws1h")
+CANT_AFFORD_TOOL_IMAGE = ExtResource("1_rws1h")
 SCENE_SPRITE_FULL = ExtResource("1_fbb8s")
 metadata/_custom_type_script = "uid://dc52y0svsh0x5"

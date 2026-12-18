@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="FoodTool" format=3 uid="uid://mwr4uu6pa7k6"]
 
+[ext_resource type="Texture2D" uid="uid://dgqn8hdkii0uv" path="res://Visuals/Tools/Food/Tuna_gray.png" id="1_dpnek"]
 [ext_resource type="Texture2D" uid="uid://ckxyje7lknlhv" path="res://Visuals/Incremental/Room/Food/3Paté.png" id="1_v7bov"]
 [ext_resource type="Texture2D" uid="uid://bsduk8s1g8ayc" path="res://Visuals/Tools/Food/Tuna.png" id="2_dpnek"]
 [ext_resource type="Script" uid="uid://b3rgog6sp54ll" path="res://Scripts/Incremental/Tools/FoodTool.gd" id="3_dpnek"]
@@ -14,5 +15,6 @@ UPGRADE = ExtResource("3_v7bov")
 NAME = "Wet Dog Food"
 UPGRADE_COST = 2500.0
 TOOL_IMAGE = ExtResource("2_dpnek")
+CANT_AFFORD_TOOL_IMAGE = ExtResource("1_dpnek")
 SCENE_SPRITE_FULL = ExtResource("1_v7bov")
 metadata/_custom_type_script = "uid://b3rgog6sp54ll"

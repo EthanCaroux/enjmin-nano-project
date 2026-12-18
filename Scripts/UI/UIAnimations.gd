@@ -15,9 +15,9 @@ func display_number(value : int, position: Vector2):
 		color = Color.RED
 	
 	number.label_settings.font_color = color
-	number.label_settings.font_size = 20
+	number.label_settings.font_size = 50
 	number.label_settings.outline_color = Color.WHITE
-	number.label_settings.outline_size = 5
+	number.label_settings.outline_size = 10
 	
 	call_deferred("add_child", number)
 	

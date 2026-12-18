@@ -11,7 +11,9 @@
 [ext_resource type="Script" uid="uid://cqvp0iwdhvele" path="res://Scripts/UI/MoneyUI.gd" id="6_rm56d"]
 [ext_resource type="Script" uid="uid://d4any1y1a1bel" path="res://Scripts/UI/Tools/FoodToolButtonUI.gd" id="7_07ypc"]
 [ext_resource type="PackedScene" uid="uid://bypvjwsyd8k7d" path="res://Prefabs/tool_cooldown_bar.tscn" id="8_7apnn"]
-[ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="9_3ykr2"]
+[ext_resource type="Script" uid="uid://c3eox3rdhralw" path="res://addons/fmod/AUDIOButtonPlay.gd" id="9_3ykr2"]
+[ext_resource type="FontFile" uid="uid://c5xkegqdb61lw" path="res://Visuals/Fonts/The Last Shuriken.ttf" id="10_7apnn"]
+[ext_resource type="Texture2D" uid="uid://cjt2yoej434hs" path="res://Visuals/Shop/Market/RightTopScreen/pink-realistic-heart-isolate-on-transparente-background-symbol-love-3d-heart-icon-png.webp" id="11_07ypc"]
 [ext_resource type="Script" uid="uid://ddykix21fqbv7" path="res://Scripts/UI/Tools/FunToolButtonUI.gd" id="11_m2v8r"]
 [ext_resource type="Texture2D" uid="uid://bobk87d1yr2a5" path="res://Visuals/Cursors/Souris.png" id="12_d7lyn"]
 [ext_resource type="Texture2D" uid="uid://bbqafaly63it1" path="res://Visuals/tv.jpg" id="14_qd11g"]
@@ -114,6 +116,7 @@ event_name = "event:/UI/Minigame/Lose"
 event_guid = "{f4e6c374-1b0f-42cc-ac0c-25864a05f233}"
 
 [node name="TimerDisplay" type="Label" parent="Game" unique_id=600593008 node_paths=PackedStringArray("label")]
+visible = false
 layout_mode = 0
 offset_left = 1118.0
 offset_top = 10.0
@@ -187,15 +190,16 @@ offset_right = 380.0
 offset_bottom = 153.0
 
 [node name="Money" type="Label" parent="Game/General Stats" unique_id=772422633 node_paths=PackedStringArray("label", "number_pop_position", "soundAdd", "soundLose")]
-layout_mode = 0
-offset_left = 1197.0
-offset_top = 197.0
-offset_right = 1430.0
-offset_bottom = 266.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 50
-text = "Money : 0"
+layout_mode = 1
+offset_left = 1299.0
+offset_top = 194.0
+offset_right = 1449.0
+offset_bottom = 269.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("10_7apnn")
+theme_override_font_sizes/font_size = 60
 script = ExtResource("6_rm56d")
 label = NodePath(".")
 number_pop_position = NodePath("PopPosition")
@@ -219,6 +223,15 @@ event_guid = "{37eea95e-82f9-448c-81c1-acecf20aa989}"
 [node name="MoneyLose" type="FmodEventEmitter3D" parent="Game/General Stats/Money" unique_id=56543773]
 event_name = "event:/UI/Minigame/Need/ScoreDown"
 event_guid = "{ab226c1e-e461-4534-88b4-cb7ef594fe2e}"
+
+[node name="TextureRect" type="TextureRect" parent="Game/General Stats" unique_id=2118128241]
+layout_mode = 0
+offset_left = 1183.0
+offset_top = 167.0
+offset_right = 1283.0
+offset_bottom = 267.0
+texture = ExtResource("11_07ypc")
+expand_mode = 1
 
 [node name="ActionButtons" type="Control" parent="Game" unique_id=1019742228]
 anchors_preset = 0
