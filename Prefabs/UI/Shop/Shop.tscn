@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://ckkf0u6bkhbd0" path="res://Scripts/UI/MonsterStatUI.gd" id="7_035le"]
 [ext_resource type="Texture2D" uid="uid://ej4rjxy5bbxx" path="res://Visuals/Shop/StatDisplay/Rope.png" id="8_lf71y"]
 [ext_resource type="Texture2D" uid="uid://bacl3mrk3piyo" path="res://Visuals/Shop/StatDisplay/Pocket.png" id="9_ri555"]
+[ext_resource type="Texture2D" uid="uid://cjt2yoej434hs" path="res://Visuals/Shop/Market/RightTopScreen/pink-realistic-heart-isolate-on-transparente-background-symbol-love-3d-heart-icon-png.webp" id="10_035le"]
 [ext_resource type="Script" uid="uid://cqvp0iwdhvele" path="res://Scripts/UI/MoneyUI.gd" id="10_ikoh1"]
 [ext_resource type="Texture2D" uid="uid://bxff75e34uj5j" path="res://Visuals/Shop/Market/Market Panel/Fond jaune Market.png" id="11_w3gj0"]
 [ext_resource type="Texture2D" uid="uid://sojnd3o4dobp" path="res://Visuals/Shop/Market/Market Panel/MarketPanel.png" id="12_fagdh"]
@@ -20,7 +21,7 @@
 [ext_resource type="Resource" uid="uid://dqapbntb2h31c" path="res://Resources/Automatics/AutomaticFun.tres" id="17_05jnm"]
 [ext_resource type="Texture2D" uid="uid://bclb2n1xpka12" path="res://Visuals/Shop/TamaDisplay/House.png" id="17_so5p4"]
 [ext_resource type="Texture2D" uid="uid://4fw0af2hd3eo" path="res://Visuals/Shop/Market/RightBottomScreen/Buble.png" id="21_035le"]
-[ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="21_ow187"]
+[ext_resource type="Script" uid="uid://c3eox3rdhralw" path="res://addons/fmod/AUDIOButtonPlay.gd" id="21_ow187"]
 [ext_resource type="Script" uid="uid://vwq7crirn5wi" path="res://Scripts/UI/Screens/DistressBubbleUI.gd" id="21_wibru"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mti6b"]
@@ -122,6 +123,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bro3p")
 
 [node name="KowaigotchiPanel" type="Panel" parent="ShopUI/StatDisplay" unique_id=518594579]
+visible = false
 layout_mode = 1
 offset_left = 50.0
 offset_top = 86.0
@@ -263,27 +265,38 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 81.0
-offset_top = -307.0
-offset_right = 400.0
-offset_bottom = 11.0
+offset_left = 39.0
+offset_top = -513.0
+offset_right = 519.0
+offset_bottom = -33.0
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_ehe3h")
+
+[node name="TextureRect" type="TextureRect" parent="ShopUI/StatDisplay/Wallet" unique_id=1945948659]
+layout_mode = 0
+offset_left = 139.0
+offset_top = 177.0
+offset_right = 339.0
+offset_bottom = 377.0
+texture = ExtResource("10_035le")
+expand_mode = 1
 
 [node name="MoneyLabel" type="Label" parent="ShopUI/StatDisplay/Wallet" unique_id=1137196574 node_paths=PackedStringArray("label")]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -121.5
-offset_top = 183.0
-offset_right = 107.5
-offset_bottom = 258.0
+offset_left = -136.0
+offset_top = 257.0
+offset_right = 130.0
+offset_bottom = 332.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
 theme_override_fonts/font = ExtResource("6_wibru")
 theme_override_font_sizes/font_size = 36
-text = "Money
+text = "0
 "
 horizontal_alignment = 1
 vertical_alignment = 1
