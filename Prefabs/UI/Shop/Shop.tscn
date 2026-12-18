@@ -17,12 +17,11 @@
 [ext_resource type="Resource" uid="uid://6e34yn082l3r" path="res://Resources/Automatics/AutomaticFood.tres" id="15_qcrqr"]
 [ext_resource type="Texture2D" uid="uid://btyj36chd17j1" path="res://Visuals/Shop/TamaDisplay/Background.png" id="15_yp81t"]
 [ext_resource type="Texture2D" uid="uid://18gf24b02g54" path="res://Visuals/Shop/TamaDisplay/Ellipse.png" id="16_vabs4"]
-[ext_resource type="Resource" uid="uid://dsbkn6k886efp" path="res://Resources/Automatics/AutomaticClean.tres" id="16_wkvyd"]
 [ext_resource type="Resource" uid="uid://dqapbntb2h31c" path="res://Resources/Automatics/AutomaticFun.tres" id="17_05jnm"]
 [ext_resource type="Texture2D" uid="uid://bclb2n1xpka12" path="res://Visuals/Shop/TamaDisplay/House.png" id="17_so5p4"]
 [ext_resource type="Texture2D" uid="uid://4fw0af2hd3eo" path="res://Visuals/Shop/Market/RightBottomScreen/Buble.png" id="21_035le"]
-[ext_resource type="Script" uid="uid://c3eox3rdhralw" path="res://addons/fmod/AUDIOButtonPlay.gd" id="21_ow187"]
-[ext_resource type="Script" uid="uid://vwq7crirn5wi" path="res://Scripts/UI/Menus/DistressBubbleUI.gd" id="22_lf71y"]
+[ext_resource type="Script" uid="uid://c88hfw80o6cr7" path="res://addons/fmod/AUDIOButtonPlay.gd" id="21_ow187"]
+[ext_resource type="Script" uid="uid://vwq7crirn5wi" path="res://Scripts/UI/Screens/DistressBubbleUI.gd" id="22_lf71y"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mti6b"]
 texture = ExtResource("2_qcrqr")
@@ -159,6 +158,7 @@ text = "Statistiques"
 vertical_alignment = 1
 
 [node name="StatLabel" type="Label" parent="ShopUI/StatDisplay/StatPanel" unique_id=237471700 node_paths=PackedStringArray("label")]
+visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -178,6 +178,7 @@ label = NodePath(".")
 pop = false
 
 [node name="StatLabel2" type="Label" parent="ShopUI/StatDisplay/StatPanel" unique_id=1251352417 node_paths=PackedStringArray("label")]
+visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -195,9 +196,9 @@ vertical_alignment = 1
 script = ExtResource("7_035le")
 label = NodePath(".")
 pop = false
-STAT_TO_DISPLAY = 1
 
 [node name="StatLabel3" type="Label" parent="ShopUI/StatDisplay/StatPanel" unique_id=916147681 node_paths=PackedStringArray("label")]
+visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -218,6 +219,7 @@ pop = false
 STAT_TO_DISPLAY = 2
 
 [node name="StatLabel4" type="Label" parent="ShopUI/StatDisplay/StatPanel" unique_id=1761833364 node_paths=PackedStringArray("label")]
+visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -376,7 +378,7 @@ offset_right = 396.0
 offset_bottom = -42.0
 grow_horizontal = 2
 grow_vertical = 2
-automatic = ExtResource("15_qcrqr")
+STAT_TO_DISPLAY = 3
 
 [node name="ToolPanel2" parent="ShopUI/MarketDisplay" unique_id=1919360635 instance=ExtResource("14_ed2mw")]
 layout_mode = 1
@@ -391,8 +393,7 @@ offset_right = 396.0
 offset_bottom = 134.0
 grow_horizontal = 2
 grow_vertical = 2
-STAT_TO_DISPLAY = 1
-automatic = ExtResource("16_wkvyd")
+automatic = ExtResource("15_qcrqr")
 
 [node name="ToolPanel3" parent="ShopUI/MarketDisplay" unique_id=482365119 instance=ExtResource("14_ed2mw")]
 layout_mode = 1
@@ -409,21 +410,6 @@ grow_horizontal = 2
 grow_vertical = 2
 STAT_TO_DISPLAY = 2
 automatic = ExtResource("17_05jnm")
-
-[node name="ToolPanel4" parent="ShopUI/MarketDisplay" unique_id=624498326 instance=ExtResource("14_ed2mw")]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -381.0
-offset_top = 247.0
-offset_right = 396.0
-offset_bottom = 492.0
-grow_horizontal = 2
-grow_vertical = 2
-STAT_TO_DISPLAY = 3
 
 [node name="TamaDisplay" type="Panel" parent="ShopUI" unique_id=1581225053]
 layout_mode = 1

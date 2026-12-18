@@ -9,14 +9,14 @@ var MonsterStatTools: Dictionary[Monster.MonsterStatType, Tool]
 @export var lightTool : LightTool
 @export var funTool : FunTool
 @export var foodTool : FoodTool
-@export var cleanTool : CleanTool
+#@export var cleanTool : CleanTool
 
 func _ready() -> void:
 	on_tool_changed.connect(tool_changed)
 	MonsterStatTools[lightTool.TARGETED_STAT] = lightTool
 	MonsterStatTools[funTool.TARGETED_STAT] = funTool
 	MonsterStatTools[foodTool.TARGETED_STAT] = foodTool
-	MonsterStatTools[cleanTool.TARGETED_STAT] = cleanTool
+	#MonsterStatTools[cleanTool.TARGETED_STAT] = cleanTool
 	
 	for key in MonsterStatTools.keys():
 		MonsterStatTools[key].start()
@@ -38,9 +38,9 @@ func try_interact_with(type : Monster.MonsterStatType) -> void:
 	if(type == Monster.MonsterStatType.FUN):
 		if(lightTool.onOff):
 			funTool.click_fun()
-	if(type == Monster.MonsterStatType.CLEANLINESS):
-		if(!cleanTool.bowl_filled):
-			cleanTool.start_cooldown()
+	#if(type == Monster.MonsterStatType.CLEANLINESS):
+		#if(!cleanTool.bowl_filled):
+			#cleanTool.start_cooldown()
 
 func try_upgrade_tool(type : Monster.MonsterStatType) -> void:
 	if(type == Monster.MonsterStatType.RESTFULNESS):
@@ -49,8 +49,8 @@ func try_upgrade_tool(type : Monster.MonsterStatType) -> void:
 		foodTool.upgrade_tool()
 	if(type == Monster.MonsterStatType.FUN):
 		funTool.upgrade_tool()
-	if(type == Monster.MonsterStatType.CLEANLINESS):
-		cleanTool.upgrade_tool()
+	#if(type == Monster.MonsterStatType.CLEANLINESS):
+		#cleanTool.upgrade_tool()
 		
 func tool_changed(type : Monster.MonsterStatType) -> void:
 	if(type == Monster.MonsterStatType.RESTFULNESS):
@@ -62,6 +62,6 @@ func tool_changed(type : Monster.MonsterStatType) -> void:
 	if(type == Monster.MonsterStatType.FUN):
 		funTool.start()
 		MonsterStatTools[type] = funTool
-	if(type == Monster.MonsterStatType.CLEANLINESS):
-		cleanTool.start()
-		MonsterStatTools[type] = cleanTool
+	#if(type == Monster.MonsterStatType.CLEANLINESS):
+		#cleanTool.start()
+		#MonsterStatTools[type] = cleanTool

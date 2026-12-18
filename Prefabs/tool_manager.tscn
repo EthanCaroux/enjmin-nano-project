@@ -4,11 +4,9 @@
 [ext_resource type="Resource" uid="uid://bfogfa6c71hkh" path="res://Resources/Tools/Light/LightTool1.tres" id="2_hv5q0"]
 [ext_resource type="Resource" uid="uid://dy2kqgjmw55o2" path="res://Resources/Tools/Fun/FunTool1.tres" id="3_vqoms"]
 [ext_resource type="Resource" uid="uid://c5ixueivqo6ib" path="res://Resources/Tools/Food/FoodTool1.tres" id="4_jf1po"]
-[ext_resource type="Resource" uid="uid://cf2peho4ajltn" path="res://Resources/Tools/Clean/CleanTool1.tres" id="5_oc355"]
 
 [node name="ToolManager" type="Node" unique_id=644661104]
 script = ExtResource("1_txpwv")
 lightTool = ExtResource("2_hv5q0")
 funTool = ExtResource("3_vqoms")
 foodTool = ExtResource("4_jf1po")
-cleanTool = ExtResource("5_oc355")
