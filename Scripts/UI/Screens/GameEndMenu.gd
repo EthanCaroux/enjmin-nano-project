@@ -23,10 +23,12 @@ func _show_ending_image(ending : GameManager.EndingTypes) -> void:
 		return
 	ending_image.texture = ending_images[index]
 	
-	if(GameManager.EndingTypes.BadKowaii):
+	#TODO : Make this cleaner
+	if(IncrementalGameManager.monster.has_transformed):
 		text_kowaii.visible = true
-	if(GameManager.EndingTypes.BadKawaii):
+	else:
 		text_kawaii.visible = true
+		
 
 func _on_restart_pressed() -> void:
 	IncrementalGameManager.reset()
