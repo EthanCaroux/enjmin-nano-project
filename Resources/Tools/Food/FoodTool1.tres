@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_48y1o")
 VALUE = 10.0
-MONEY_GENERATED = 50.0
+MONEY_GENERATED = 20.0
 COOLDOWN = 3.0
 UPGRADE = ExtResource("3_8xcdc")
 NAME = "Carrot"
