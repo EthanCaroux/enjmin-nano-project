@@ -1,0 +1,273 @@
+[gd_scene format=3 uid="uid://dsk856086oe8w"]
+
+[ext_resource type="Script" uid="uid://cw18uah0j4wxg" path="res://Scripts/UI/Screens/MainMenu/MainMenu.gd" id="1_744d7"]
+[ext_resource type="Texture2D" uid="uid://c66huboxjvjgd" path="res://Visuals/UI/MainMenu/NanoGroupe5-2DAsset-TitleScreen_1.1-BG_Exp_1.0.png" id="1_g18y6"]
+[ext_resource type="Texture2D" uid="uid://bdqg6u17gs3on" path="res://Visuals/UI/button_normal.png" id="2_t6w0q"]
+[ext_resource type="Texture2D" uid="uid://ntit0ish5ih1" path="res://Visuals/UI/button_hover.png" id="3_k8um8"]
+[ext_resource type="FontFile" uid="uid://dbna2ggyhwnkn" path="res://Visuals/Fonts/KOMIKAX_.ttf" id="4_jex3y"]
+[ext_resource type="Texture2D" uid="uid://b72iys72sk7qm" path="res://Visuals/UI/MainMenu/OnboardingPage1.png" id="5_k8um8"]
+[ext_resource type="Texture2D" uid="uid://bty6144dbivwj" path="res://Visuals/UI/MainMenu/OnboardingPage2.png" id="6_jex3y"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4kxuq"]
+texture = ExtResource("1_g18y6")
+
+[sub_resource type="LabelSettings" id="LabelSettings_744d7"]
+font = ExtResource("4_jex3y")
+font_size = 96
+font_color = Color(0.972549, 0.6117647, 0.654902, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t6w0q"]
+texture = ExtResource("5_k8um8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jex3y"]
+texture = ExtResource("6_jex3y")
+
+[node name="MainMenu" type="Control" unique_id=560637197 node_paths=PackedStringArray("Slide1", "Slide2")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_744d7")
+Slide1 = NodePath("Slide1")
+Slide2 = NodePath("Slide2")
+main_scene_path = "uid://cn8w0s602sa51"
+
+[node name="Panel" type="Panel" parent="." unique_id=1495867265]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_4kxuq")
+
+[node name="Control" type="Control" parent="Panel" unique_id=1149850524]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = -143.0
+offset_right = -8.0
+offset_bottom = -103.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Button_Play" type="TextureButton" parent="Panel/Control" unique_id=492368922]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.70400006
+anchor_top = 0.87000006
+anchor_right = 0.70400006
+anchor_bottom = 0.87000006
+offset_left = -280.16
+offset_top = -262.8
+offset_right = 924.84
+offset_bottom = 93.2
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("2_t6w0q")
+texture_pressed = ExtResource("2_t6w0q")
+texture_hover = ExtResource("3_k8um8")
+texture_disabled = ExtResource("2_t6w0q")
+texture_focused = ExtResource("2_t6w0q")
+
+[node name="Text_Button" type="Label" parent="Panel/Control/Button_Play" unique_id=1024710109]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 78.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play"
+label_settings = SubResource("LabelSettings_744d7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button_Settings" type="TextureButton" parent="Panel/Control" unique_id=1135752864]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.70400006
+anchor_top = 0.87000006
+anchor_right = 0.70400006
+anchor_bottom = 0.87000006
+offset_left = -280.16
+offset_top = -262.8
+offset_right = 924.84
+offset_bottom = 93.2
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("2_t6w0q")
+texture_pressed = ExtResource("2_t6w0q")
+texture_hover = ExtResource("3_k8um8")
+texture_disabled = ExtResource("2_t6w0q")
+texture_focused = ExtResource("2_t6w0q")
+
+[node name="Text_Button" type="Label" parent="Panel/Control/Button_Settings" unique_id=1129955710]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 78.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Settings"
+label_settings = SubResource("LabelSettings_744d7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button_Quit" type="TextureButton" parent="Panel/Control" unique_id=1220082423]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.70400006
+anchor_top = 0.87000006
+anchor_right = 0.70400006
+anchor_bottom = 0.87000006
+offset_left = -280.16
+offset_top = -89.8
+offset_right = 924.84
+offset_bottom = 266.2
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("2_t6w0q")
+texture_pressed = ExtResource("2_t6w0q")
+texture_hover = ExtResource("3_k8um8")
+texture_disabled = ExtResource("2_t6w0q")
+texture_focused = ExtResource("2_t6w0q")
+
+[node name="Text_Button" type="Label" parent="Panel/Control/Button_Quit" unique_id=1492495702]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 78.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Quit"
+label_settings = SubResource("LabelSettings_744d7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slide1" type="Panel" parent="." unique_id=1146362453]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_t6w0q")
+
+[node name="Button_Next" type="TextureButton" parent="Slide1" unique_id=258920247]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.70400006
+anchor_top = 0.87000006
+anchor_right = 0.70400006
+anchor_bottom = 0.87000006
+offset_left = -714.68005
+offset_top = -114.6001
+offset_right = 490.31995
+offset_bottom = 241.3999
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("2_t6w0q")
+texture_pressed = ExtResource("2_t6w0q")
+texture_hover = ExtResource("3_k8um8")
+texture_disabled = ExtResource("2_t6w0q")
+texture_focused = ExtResource("2_t6w0q")
+
+[node name="Text_Button" type="Label" parent="Slide1/Button_Next" unique_id=471693867]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 78.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Next"
+label_settings = SubResource("LabelSettings_744d7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slide2" type="Panel" parent="." unique_id=1875771981]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_jex3y")
+
+[node name="Button_Play" type="TextureButton" parent="Slide2" unique_id=305079618]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.70400006
+anchor_top = 0.87000006
+anchor_right = 0.70400006
+anchor_bottom = 0.87000006
+offset_left = -681.68005
+offset_top = -212.6001
+offset_right = 523.31995
+offset_bottom = 143.3999
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("2_t6w0q")
+texture_pressed = ExtResource("2_t6w0q")
+texture_hover = ExtResource("3_k8um8")
+texture_disabled = ExtResource("2_t6w0q")
+texture_focused = ExtResource("2_t6w0q")
+
+[node name="Text_Button" type="Label" parent="Slide2/Button_Play" unique_id=874587424]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 78.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Have fun"
+label_settings = SubResource("LabelSettings_744d7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Settings" type="Panel" parent="." unique_id=1305503088]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EditorProperty" type="EditorProperty" parent="Settings" unique_id=19026423]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+label = "Volume"
+
+[connection signal="pressed" from="Panel/Control/Button_Play" to="." method="slide1"]
+[connection signal="pressed" from="Slide1/Button_Next" to="." method="slide2"]
+[connection signal="pressed" from="Slide2/Button_Play" to="." method="startgame"]
